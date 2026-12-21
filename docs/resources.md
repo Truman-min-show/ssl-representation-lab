@@ -15,7 +15,7 @@
 
 - [Chen 等人的表 4](https://arxiv.org/pdf/2104.02057#page=6) 报告了 SimCLR ViT-B/16 在 ImageNet 上线性探测 73.9%。[该仓库公布的 ViT 模型](https://github.com/facebookresearch/moco-v3/blob/main/CONFIG.md#vit-models) 使用 MoCo v3，不能充当 SimCLR。论文数字不能当作小组实验结果。
 - 可先核验 [SLIP 官方仓库 ViT-Base 表中 SimCLR 行](https://github.com/facebookresearch/SLIP#vit-base) 的 [simclr_base_25ep.pt](https://dl.fbaipublicfiles.com/slip/simclr_base_25ep.pt)。发布方标注 YFCC15M 自然图像、25 轮、ImageNet 线性评估 64.0%。[模型代码](https://github.com/facebookresearch/SLIP/blob/main/models.py) 中 `SIMCLR_VITB16` 对应 `vit_base_patch16_224`。避免误选同表的 SLIP、CLIP 或其他尺寸。链接已响应，文件内容、摘要、授权范围和加载结果仍待核验。
-- 08 先核对课程对预训练数据的约束和模型许可。在 `docs/sources.md` 记录来源、预训练目标与数据、预处理、版本及文件 SHA-256。验证骨干参数覆盖、分类头前 CLS 维度为 768、整图推理可重复。来源或适用性不清时在 GitHub Issue 留证据，03 暂不锁定。若与 MAE 的预训练数据不同，01 和 11 明示混杂因素，不能把差异全部归因于学习目标。
+- **来源限制**　正式实验要求使用 Hugging Face 或 timm 的公开预训练检查点。上面的作者直链只作为核验线索。用 timm 创建网络再加载外部文件，不能证明权重本身由 timm 发布。08 需提供对应的模型卡与版本或 timm 权重标识，核对训练数据和模型许可。若只能取得作者直链，先在 GitHub 记录缺口，获得课程方明确认可后再考虑采用。在 `docs/sources.md` 记录来源、预训练目标与数据、预处理、版本及文件 SHA-256。验证骨干参数覆盖、分类头前 CLS 维度为 768、整图推理可重复。来源或适用性不清时在 GitHub Issue 留证据，03 暂不锁定。若与 MAE 的预训练数据不同，01 和 11 明示混杂因素，不能把差异全部归因于学习目标。
 
 ## 文献和交付
 
