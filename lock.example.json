@@ -1,0 +1,20 @@
+{
+  "protocol": "pr1-v1",
+  "seed": 42,
+  "release_sha256": null,
+  "formula_sha256": null,
+  "weights": {
+    "simclr": null,
+    "mae": null
+  },
+  "datasets": {
+    "im": {
+      "split_sha256": null,
+      "n_val": null
+    },
+    "cf": {
+      "split_sha256": null,
+      "n_val": null
+    }
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "packet": "cf_mae",
+  "operator": null,
+  "lock": {
+    "protocol": "pr1-v1",
+    "seed": 42,
+    "release_sha256": null,
+    "formula_sha256": null,
+    "weights": {
+      "simclr": null,
+      "mae": null
+    },
+    "datasets": {
+      "im": {
+        "split_sha256": null,
+        "n_val": null
+      },
+      "cf": {
+        "split_sha256": null,
+        "n_val": null
+      }
+    }
+  },
+  "runs": [
+    {
+      "id": "cf_mae_raw",
+      "n_val": null,
+      "metrics": {
+        "norm_mean": null,
+        "intra_l2": null,
+        "inter_l2": null,
+        "intra_cos": null,
+        "inter_cos": null,
+        "alignment": null,
+        "uniformity": null,
+        "feat_e10": null,
+        "feat_e50": null,
+        "top1": null,
+        "auc": null,
+        "f1": null,
+        "paired_cos": null,
+        "overlap10": null,
+        "head_e10": null
+      },
+      "evidence": [],
+      "retained": null
+    },
+    {
+      "id": "cf_mae_lp",
+      "n_val": null,
+      "metrics": {
+        "norm_mean": null,
+        "intra_l2": null,
+        "inter_l2": null,
+        "intra_cos": null,
+        "inter_cos": null,
+        "alignment": null,
+        "uniformity": null,
+        "feat_e10": null,
+        "feat_e50": null,
+        "top1": null,
+        "auc": null,
+        "f1": null,
+        "paired_cos": null,
+        "overlap10": null,
+        "head_e10": null
+      },
+      "evidence": [],
+      "retained": null
+    },
+    {
+      "id": "cf_mae_r8",
+      "n_val": null,
+      "metrics": {
+        "norm_mean": null,
+        "intra_l2": null,
+        "inter_l2": null,
+        "intra_cos": null,
+        "inter_cos": null,
+        "alignment": null,
+        "uniformity": null,
+        "feat_e10": null,
+        "feat_e50": null,
+        "top1": null,
+        "auc": null,
+        "f1": null,
+        "paired_cos": null,
+        "overlap10": null,
+        "head_e10": null
+      },
+      "evidence": [],
+      "retained": null
+    },
+    {
+      "id": "cf_mae_r16",
+      "n_val": null,
+      "metrics": {
+        "norm_mean": null,
+        "intra_l2": null,
+        "inter_l2": null,
+        "intra_cos": null,
+        "inter_cos": null,
+        "alignment": null,
+        "uniformity": null,
+        "feat_e10": null,
+        "feat_e50": null,
+        "top1": null,
+        "auc": null,
+        "f1": null,
+        "paired_cos": null,
+        "overlap10": null,
+        "head_e10": null
+      },
+      "evidence": [],
+      "retained": null
+    }
+  ]
+}

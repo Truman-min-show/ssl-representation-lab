@@ -1,0 +1,45 @@
+{
+  "cf_mae": {
+    "owner": "02",
+    "runs": [
+      "cf_mae_raw",
+      "cf_mae_lp",
+      "cf_mae_r8",
+      "cf_mae_r16"
+    ]
+  },
+  "im_simclr": {
+    "owner": "04",
+    "runs": [
+      "im_simclr_raw",
+      "im_simclr_lp",
+      "im_simclr_r8",
+      "im_simclr_r16"
+    ]
+  },
+  "im_mae": {
+    "owner": "06",
+    "runs": [
+      "im_mae_raw",
+      "im_mae_lp",
+      "im_mae_r8",
+      "im_mae_r16"
+    ]
+  },
+  "cf_simclr": {
+    "owner": "07",
+    "runs": [
+      "cf_simclr_raw",
+      "cf_simclr_lp",
+      "cf_simclr_r8",
+      "cf_simclr_r16"
+    ]
+  },
+  "random": {
+    "owner": "10",
+    "runs": [
+      "im_random",
+      "cf_random"
+    ]
+  }
+}
