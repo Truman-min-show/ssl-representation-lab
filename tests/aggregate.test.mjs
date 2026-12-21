@@ -6,7 +6,7 @@ import os from 'node:os';
 import {fileURLToPath} from 'node:url';
 import {spawnSync,execFileSync} from 'node:child_process';
 
-test('Empty, one packet, all packets, missing proof and incompatible versions',t=>{
+test('Empty, one packet, all packets, missing proof and incompatible versions',async t=>{
   const src=fileURLToPath(new URL('../',import.meta.url));
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),'ssl-lab-test-'));
   t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
@@ -17,9 +17,11 @@ test('Empty, one packet, all packets, missing proof and incompatible versions',t
   for(let i=1;i<=11;i++)put('tasks/'+String(i).padStart(2,'0')+'.md','test');
   const run=(ok=true)=>{const r=spawnSync(process.execPath,['check.mjs'],{cwd:dir,env,encoding:'utf8'});assert.equal(r.status,ok?0:1,r.stdout+r.stderr);};
   run();
+  put('notes/1.md','bad number');run(false);fs.unlinkSync(path.join(dir,'notes/1.md'));
+  put('notes/01.md','valid');run();
   const hash='a'.repeat(64), ds={split_sha256:hash,n_val:128};
   const lock={protocol:'pr1-v1',seed:42,release_sha256:hash,formula_sha256:hash,weights:{mae:hash,simclr:hash},datasets:{im:ds,cf:ds}};
-  for(const f of ['assets.py','analysis.py','train.py','hypotheses.md','docs/run.md'])put(f,'test only');
+  for(const f of ['assets.py','analysis.py','train.py','hypotheses.md','docs/run.md','docs/sources.md','docs/metrics.md'])put(f,'test only');
   put('lock.json',lock);
   const plan=JSON.parse(fs.readFileSync(path.join(dir,'packets.json'),'utf8'));
   const docs=[];
@@ -33,9 +35,28 @@ test('Empty, one packet, all packets, missing proof and incompatible versions',t
       doc.runs.push({id,n_val:128,metrics,evidence,retained:'fixture'});
     }
     put('inbox/'+packet+'.json',doc);docs.push(doc);
+    if(!docs.length)run(false); // The findings note must be in the same delivery.
+    put('findings/'+spec.owner+'.md','synthetic results');
     if(docs.length===1)run();
   }
   run();
+  // All six distinct pairs of the four unit vertices have squared distance 8/3.
+  await t.test('Uniformity accepts a regular tetrahedron and both endpoints, rejects outliers',()=>{
+    const points=[[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]].map(p=>p.map(v=>v/Math.sqrt(3)));
+    const kernel=points.flatMap((p,i)=>points.slice(i+1).map(q=>
+      Math.exp(-2*p.reduce((sum,x,j)=>sum+(x-q[j])**2,0))));
+    assert.equal(kernel.length,6);
+    const u=Math.log(kernel.reduce((a,b)=>a+b,0)/kernel.length);
+    assert.ok(Math.abs(u+16/3)<1e-12);
+    const doc=structuredClone(docs[0]),file='inbox/'+doc.packet+'.json';
+    for(const [value,expected] of [[u,true],[-8,true],[0,true],[-8.001,false],[0.001,false]]){
+      doc.runs[0].metrics.uniformity=value;
+      put(file,doc);
+      run(expected);
+    }
+    put(file,docs[0]);
+    run();
+  });
   const lines=f=>fs.readFileSync(path.join(dir,'summary',f),'utf8').trim().split('\n');
   assert.equal(lines('table.csv').length,19);
   assert.equal(lines('rank.csv').length,5);
