@@ -5,7 +5,7 @@
 ## 共同输入
 
 - im 为 ImageNet-mini，1000 类，每类约 100 张，cf 为 CIFAR-100，100 类。统一分层 8∶1∶1，seed=42，按相对样本 ID 排序、去重，检查划分无交叉、类别无缺失。08 提供本地生成索引和标签映射的脚本，不发布原图和受限索引。按全量重划 CIFAR-100 时注明与官方划分不同。所有评估使用同一份验证 ID，保留测试集。
-- 输入 224×224，ImageNet 标准归一化，ViT-B/16，最后层分类头前 CLS 768 维。SimCLR 和 MAE 使用公开预训练权重。两种权重均须确认来源、训练数据、训练目标和权重哈希；SimCLR 原论文 ResNet 不能直接替代。若模型或数据缺失，先报告缺口并推进无依赖任务，不冒名替换。
+- 输入 224×224，ImageNet 标准归一化，ViT-B/16，最后层分类头前 CLS 768 维。SimCLR 和 MAE 均使用 Hugging Face 或 timm 公开预训练检查点，外部直链须先确认课程方认可。两种权重均须确认来源、训练数据、训练目标和权重哈希；SimCLR 原论文 ResNet 不能直接替代。若模型或数据缺失，先报告缺口并推进无依赖任务，不冒名替换。
 - 01 提前保存假设，包括原始几何差异、LP 冻结、LoRA 相对 LP 的扰动、r=16 与 r=8 的差。写明判据及证据不足的情形。只能比较当前权重，不能凭两个不同训练配方归因到损失函数。随机初始化监督训练不能代表预训练后全量微调。
 - 08 提供 assets.py，build_dataset(dataset, split, view, config) 返回含 sample_id、label、image 的数据集，load_backbone(source, config) 返回可输出 CLS 的模型。03 统一训练、选模、测试、恢复和输出，09 提供 analysis.py 的 analyze(run_dir, reference_dir, config) 返回 metrics、evidence、retained 三字段。03 确保各入口与模板和实际预检一致。
 
