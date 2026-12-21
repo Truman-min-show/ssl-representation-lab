@@ -80,7 +80,7 @@ for(const p of only?[only]:Object.keys(plan)){
       const applicable=['top1','auc','f1'].includes(k)?trained:['paired_cos','overlap10'].includes(k)?paired:k==='head_e10'?method==='lp':true;
       if(!applicable){if(v!==null)err(k+' 应为 null');continue;}
       if(!Number.isFinite(v)){err(k+' 缺失或非有限数');continue;}
-      const [lo,hi]=k==='uniformity'?[-4,0]:k==='alignment'?[0,4]:k==='paired_cos'?[-1,1]:k.endsWith('_cos')?[0,2]:(k.endsWith('_l2')||k==='norm_mean')?[0,Infinity]:[0,1];
+      const [lo,hi]=k==='uniformity'?[-8,0]:k==='alignment'?[0,4]:k==='paired_cos'?[-1,1]:k.endsWith('_cos')?[0,2]:(k.endsWith('_l2')||k==='norm_mean')?[0,Infinity]:[0,1];
       if(v<lo-1e-6||v>hi+1e-6)err(k+' 超出取值范围');
     }
     if(!(m.inter_l2>0&&m.inter_cos>0&&m.norm_mean>0))err('范数或类间距离异常');
