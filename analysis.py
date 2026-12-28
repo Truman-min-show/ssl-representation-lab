@@ -264,8 +264,9 @@ def analyze(run_dir, reference_dir, config):
     # Check dependency before writing results; never label another method UMAP.
     from umap import UMAP  # noqa: F401
     out.mkdir(parents=True, exist_ok=True)
+    private = run_dir/"analysis_private"
+    private.mkdir(parents=True, exist_ok=True)
     if paired:
-        private = run_dir/"analysis_private"
         met["paired_cos"] = paired_cosine(x, reference, private/"paired_cosine.npy", block)
         np.save(private/"ordered_ids.npy", i, allow_pickle=False)
     write_csv(out/"stats.csv", ["metric", "value"],
@@ -273,19 +274,24 @@ def analyze(run_dir, reference_dir, config):
               [("intra_pairs", counts[0]), ("inter_pairs", counts[1]),
                ("norm_std", float(np.linalg.norm(x, axis=1).std()))])
     write_spectrum(out/"spectrum.csv", spec)
-    spectrum_plot(spec, out/"spectrum.png", "Centered features")
-    stats_plot(met, out/"stats.png")
+    spectrum_plot(spec, private/"spectrum.png", "Centered features")
+    stats_plot(met, private/"stats.png")
     embedding_plots(x[idx], y[idx], out, config)
     shutil.copyfile(public_meta, out/"run.json")
-    names = ["stats.csv", "spectrum.csv", "tsne.png", "umap.png", "run.json",
-             "stats.png", "spectrum.png"]
+    names = ["stats.csv", "spectrum.csv", "tsne.png", "umap.png", "run.json"]
     if trained:
         shutil.copyfile(run_dir/"curve.csv", out/"curve.csv")
         names.append("curve.csv")
     if head is not None:
         write_spectrum(out/"head_spectrum.csv", head)
-        spectrum_plot(head, out/"head_spectrum.png", "Uncentered LP head")
-        names += ["head_spectrum.csv", "head_spectrum.png"]
+        spectrum_plot(head, private/"head_spectrum.png", "Uncentered LP head")
+        names.append("head_spectrum.csv")
+    # Remove only obsolete diagnostic PNGs from this run on a successful rerun.
+    # Never delete or publish unrelated files from the shared evidence directory.
+    for legacy in ("stats.png", "spectrum.png", "head_spectrum.png"):
+        (out/legacy).unlink(missing_ok=True)
+    if {p.name for p in out.glob("*.png")} != {"tsne.png", "umap.png"}:
+        raise ValueError("public evidence must contain exactly tsne.png and umap.png")
     return dict(metrics=met, evidence=[(out/n).relative_to(root).as_posix() for n in names],
                 retained=retained)
 
