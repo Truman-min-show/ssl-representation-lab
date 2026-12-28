@@ -82,7 +82,7 @@ raw 不含分类、配对、head 指标；random 有分类指标但无配对与 
 
 ## 3. 本地大矩阵、共享小表和图
 
-输出路径 `evidence/<packet>/<run_id>/`。stats.csv 记录指标和同/异类配对数、范数标准差；spectrum.csv 每行是 rank、奇异值、能量比例及累计能量；LP 另有 head_spectrum.csv。tsne.png、umap.png 按共同的样本 ID 和数值类别着色；类数很多时多类别颜色相近，禁止从颜色相似推断类别相同。stats.png 对比类内外平均距离；spectrum.png 和 head_spectrum.png 展示谱及累计能量。run.json、curve.csv 从 03 已清理的输入复制。
+输出路径 `evidence/<packet>/<run_id>/`。stats.csv 记录指标和同/异类配对数、范数标准差；spectrum.csv 每行是 rank、奇异值、能量比例及累计能量；LP 另有 head_spectrum.csv。tsne.png、umap.png 按共同的样本 ID 和数值类别着色；类数很多时多类别颜色相近，禁止从颜色相似推断类别相同。公开目录和返回的 evidence 清单中，PNG **仅允许 tsne.png、umap.png**；上述 CSV 和 run.json、训练组 curve.csv 仍保留（后两者从 03 已清理的输入复制）。诊断图 stats.png（类内外距离）、spectrum.png（特征谱及累计能量）和仅 LP 的 head_spectrum.png（线性头谱）保存到 `run_dir/analysis_private/`，仅供本地分析，不进入公开目录或 evidence 清单。成功重跑时清除旧版本在本次公开目录遗留的三种诊断 PNG；若存在其他非规定 PNG，报错并由负责人核查。
 
 t-SNE 与 UMAP 分别拟合各组的未归一化 CLS；固定 seed、样本、参数及类别颜色，不对齐二维坐标，不能用两个图之间的点位置、方向、尺度直接测量漂移；仅作聚类形态辅助证据。定量结论使用全量特征指标。不同数据集与训练配方的差异不能直接归因为 SSL 目标。
 
