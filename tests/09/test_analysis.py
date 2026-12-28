@@ -121,13 +121,29 @@ class AnalysisTest(unittest.TestCase):
             cfg = dict(repo_root=str(root), packet="cf_mae", run_id=run.name,
                        retained="synthetic", n_val=40, validation_ids=ids, feature_dim=12,
                        plot_ids=ids, tsne_perplexity=5, umap_neighbors=5)
+            public = root/"evidence"/"cf_mae"/run.name
+            public.mkdir(parents=True)
+            # A rerun must also clean the obsolete public diagnostics.
+            diagnostic_pngs = {"stats.png", "spectrum.png", "head_spectrum.png"}
+            for name in diagnostic_pngs:
+                (public/name).write_bytes(b"legacy")
             result = analyze(run,ref,cfg)
             self.assertEqual(set(result["metrics"]),set(KEYS))
             self.assertAlmostEqual(result["metrics"]["paired_cos"],1)
             self.assertAlmostEqual(result["metrics"]["overlap10"],1)
             self.assertAlmostEqual(result["metrics"]["alignment"],0)
             self.assertTrue(all((root/p).is_file() for p in result["evidence"]))
-            self.assertTrue((run/"analysis_private"/"paired_cosine.npy").is_file())
+            private = run/"analysis_private"
+            self.assertTrue((private/"paired_cosine.npy").is_file())
+            expected_public_pngs = {"tsne.png", "umap.png"}
+            self.assertEqual({p.name for p in public.glob("*.png")}, expected_public_pngs)
+            self.assertEqual({Path(p).name for p in result["evidence"] if Path(p).suffix == ".png"}, expected_public_pngs)
+            self.assertEqual({p.name for p in private.glob("*.png")}, diagnostic_pngs)
+            expected_public = expected_public_pngs | {"stats.csv", "spectrum.csv", "head_spectrum.csv", "curve.csv", "run.json"}
+            self.assertEqual({p.name for p in public.iterdir()}, expected_public)
+            self.assertEqual(set(result["evidence"]), {(public/name).relative_to(root).as_posix() for name in expected_public})
+            for png in list(public.glob("*.png")) + list(private.glob("*.png")):
+                self.assertTrue(png.read_bytes().startswith(b"\x89PNG"))
             json.dumps(result,allow_nan=False)
 
 
