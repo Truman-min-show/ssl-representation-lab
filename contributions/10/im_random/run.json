@@ -1,0 +1,44 @@
+{
+  "id": "im_random",
+  "operator": "01",
+  "mode": "trial",
+  "seed": 42,
+  "synthetic": false,
+  "precision": "fp32",
+  "eval_batch": 16,
+  "feature_dim": 768,
+  "n_classes": 1000,
+  "n_val": 10000,
+  "n_test": 10000,
+  "plot_per_class": 2,
+  "analysis": {
+    "block_size": 512,
+    "tsne_perplexity": 30,
+    "umap_neighbors": 15,
+    "umap_min_dist": 0.1
+  },
+  "optimizer": "AdamW",
+  "selection": "last",
+  "batch_size": 128,
+  "weight_decay": 0.01,
+  "lr": 0.0003,
+  "epochs": 30,
+  "micro_batch": 8,
+  "parameters": {
+    "backbone_frozen": 0,
+    "backbone_trainable": 85798656,
+    "head_trainable": 769000
+  },
+  "lora": null,
+  "resumed": false,
+  "manifest_sha256": "f1a3b829ad9fd3fab5c85bcc13a73c6d35504a744657b01073c6804b356015c4",
+  "code_version": "770b6f39f6352ea1118c7901088764db3b5e1572",
+  "final_test": {
+    "auc": 0.795578968968969,
+    "f1": 0.05344617785885244,
+    "top1": 0.0575
+  },
+  "validation_top1": 0.0568,
+  "last_train_top1": 0.990125,
+  "last_train_loss": 0.044420553588867186
+}

@@ -1,0 +1,44 @@
+{
+  "id": "cf_random",
+  "operator": "01",
+  "mode": "trial",
+  "seed": 42,
+  "synthetic": false,
+  "precision": "fp32",
+  "eval_batch": 16,
+  "feature_dim": 768,
+  "n_classes": 100,
+  "n_val": 6000,
+  "n_test": 6000,
+  "plot_per_class": 20,
+  "analysis": {
+    "block_size": 512,
+    "tsne_perplexity": 30,
+    "umap_neighbors": 15,
+    "umap_min_dist": 0.1
+  },
+  "optimizer": "AdamW",
+  "selection": "last",
+  "batch_size": 128,
+  "weight_decay": 0.01,
+  "lr": 0.0003,
+  "epochs": 30,
+  "micro_batch": 8,
+  "parameters": {
+    "backbone_frozen": 0,
+    "backbone_trainable": 85798656,
+    "head_trainable": 76900
+  },
+  "lora": null,
+  "resumed": false,
+  "manifest_sha256": "f1a3b829ad9fd3fab5c85bcc13a73c6d35504a744657b01073c6804b356015c4",
+  "code_version": "archive-44cb7ec2a5fdb161661ec8adb37217f8098100e544aea8261b3fbbca241ed992",
+  "final_test": {
+    "auc": 0.9139002525252523,
+    "f1": 0.3556394181457842,
+    "top1": 0.35833333333333334
+  },
+  "validation_top1": 0.3625,
+  "last_train_top1": 0.9702916666666667,
+  "last_train_loss": 0.09779323323567708
+}
