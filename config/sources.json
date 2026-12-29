@@ -1,0 +1,25 @@
+{
+  "cf": {
+    "source": "https://www.cs.toronto.edu/~kriz/cifar.html",
+    "preview_sha256": "113f8611f5818fca8ff8ae90e6ac74192458679ca999795a6e8a0fd2a43d1aea",
+    "split_sha256": null,
+    "review": null
+  },
+  "im": {
+    "source": "ILSVRC2012 train / im-mini-v1",
+    "split_sha256": null,
+    "review": null
+  },
+  "mae": {
+    "source": "timm/vit_base_patch16_224.mae",
+    "revision": "9085cfddecbe125d73b95d25b7d4eb4832f216fa",
+    "sha256": "78f46071f3e02ef39b9686a54c69b2f36c9d7f2c57f3ea5ca9ffc2d62ce4c3ba",
+    "review": "https://huggingface.co/timm/vit_base_patch16_224.mae/blob/9085cfddecbe125d73b95d25b7d4eb4832f216fa/model.safetensors"
+  },
+  "simclr": {
+    "source": null,
+    "revision": null,
+    "sha256": null,
+    "review": null
+  }
+}

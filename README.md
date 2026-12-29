@@ -55,9 +55,15 @@ flowchart TD
 
 > 我是第 XX 号，请先读 main 分支的 AGENTS.md、docs/github.md、我的任务卡和 docs/handoff.md。核对已有进展，完成可以独立开展的工作并自检。对外提交和正式训练等我授权。最后只列出已交付文件和仍缺的输入。
 
+## 03 · 训练与预检
+
+**当前可做设备和接口预检，尚未开放正式训练。** 先按[运行说明](docs/run.md)安装环境。用 `python train.py list` 查包名，`python train.py smoke --packet-id cf_mae` 用合成小样例测试端到端流程，`python train.py device --device cuda` 检查完整 ViT-B/16 的梯度与冻结状态。预检不会提交实验结果。
+
+待 [#13](https://github.com/Truman-min-show/ssl-representation-lab/issues/13) 的数据和权重来源、[CIFAR 划分复核](status/03.md)落实，且主分支发布 `lock.json` 后，按[五包命令表](docs/run.md#按包运行)切换实验。训练、续跑、末轮测试、分析和导出均经 `train.py`。只运行自己获准的包。
+
 ## 本地命令
 
-Node.js 22+ 和 Git 即可检查回收格式，不用安装额外依赖。训练工程由 03 负责整合。
+Node.js 22+ 和 Git 即可检查回收格式，无需安装训练依赖。
 
 ```sh
 node check.mjs
