@@ -1,4 +1,4 @@
-"""Rebuild the three ImageNet-mini comparison figures from public CSV files."""
+"""Rebuild ImageNet-mini or CIFAR-100 comparisons from public CSV files."""
 
 import argparse
 from pathlib import Path
@@ -18,10 +18,10 @@ METHODS = (("lp", "LP", NAVY, "-"), ("r8", "LoRA r8", GREEN, "-"),
            ("r16", "LoRA r16", ORANGE, "--"))
 
 
-def panels(title):
+def panels(title, dataset):
     fig, grid = plt.subplots(2, 2, figsize=(11.6, 7.15))
     fig.subplots_adjust(left=.09, right=.97, top=.8, bottom=.11, hspace=.38, wspace=.19)
-    fig.text(.5, .965, "ImageNet-mini  /  " + title, fontsize=16, weight="bold",
+    fig.text(.5, .965, dataset + "  /  " + title, fontsize=16, weight="bold",
              ha="center", va="top", color="#172D47")
     for col, (_, name) in enumerate(MODELS):
         grid[0, col].set_title(name, fontsize=13, weight="bold", pad=10)
@@ -42,10 +42,10 @@ def save(fig, grid, out):
     plt.close(fig)
 
 
-def curves(data, out):
-    fig, grid = panels("Top-1 accuracy")
+def curves(data, out, dataset="ImageNet-mini"):
+    fig, grid = panels("Top-1 accuracy", dataset)
     for col, (model, _) in enumerate(MODELS):
-        for i, (key, limit) in enumerate((("train_top1", 1.02), ("val_top1", .65))):
+        for i, (key, limit) in enumerate((("train_top1", 1.02), ("val_top1", .65 if dataset == "ImageNet-mini" else 1.02))):
             ax = grid[i, col]
             for method, label, color, style in METHODS:
                 values = data[model, method][key]
@@ -60,8 +60,8 @@ def curves(data, out):
     save(fig, grid, out / "curve.png")
 
 
-def spectra(data, out):
-    fig, grid = panels("Feature and classifier spectra")
+def spectra(data, out, dataset="ImageNet-mini"):
+    fig, grid = panels("Feature and classifier spectra", dataset)
     for col, (model, _) in enumerate(MODELS):
         cumulative, singular = grid[:, col]
         for method, label, color, style in METHODS + (("lp", "LP head", PURPLE, "-."),):
@@ -70,7 +70,7 @@ def spectra(data, out):
                 label = "Raw = LP"
             spec = data[model, method]["head" if head else "spec"]
             for ax, key in ((cumulative, "cum"), (singular, "s")):
-                ax.plot(range(1, 769), spec[key], style, lw=1.95, color=color, label=label)
+                ax.plot(range(1, len(spec[key])+1), spec[key], style, lw=1.95, color=color, label=label)
         cumulative.set_xscale("log")
         cumulative.set(xlim=(1, 768), ylim=(0, 1.02))
         for k in (10, 50):
@@ -87,10 +87,14 @@ def spectra(data, out):
     save(fig, grid, out / "spectrum.png")
 
 
-def distances(data, out):
-    fig, grid = panels("Mean pairwise distances")
+def distances(data, out, dataset="ImageNet-mini"):
+    fig, grid = panels("Mean pairwise distances", dataset)
     for col, (model, _) in enumerate(MODELS):
         for i, (suffix, limit) in enumerate((("cos", .95), ("l2", 50))):
+            if dataset == "CIFAR-100":
+                peak = max(item["stats"][side+"_"+suffix] for item in data.values()
+                           for side in ("intra", "inter"))
+                limit = peak * 1.18
             ax = grid[i, col]
             for key, offset, label, color in [("intra", -.18, "Within class", NAVY),
                                               ("inter", .18, "Between classes", GREEN)]:
@@ -109,9 +113,18 @@ def distances(data, out):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out", type=Path, default=Path("private/im04-figures"))
+    parser.add_argument("--out", type=Path)
+    parser.add_argument("--dataset", choices=["cf", "im"], default="im")
     args = parser.parse_args()
-    records = read_runs(Path(__file__).resolve().parents[1])
+    if args.dataset == "im":
+        records = read_runs(Path(__file__).resolve().parents[1])
+        name = "ImageNet-mini"
+        args.out = args.out or Path("private/im04-figures")
+    else:
+        from compare import compilation
+        records = compilation()[2]["cf"]
+        name = "CIFAR-100"
+        args.out = args.out or Path("private/cf-figures")
     args.out.mkdir(parents=True, exist_ok=True)
     for draw in (curves, spectra, distances):
-        draw(records, args.out)
+        draw(records, args.out, name)

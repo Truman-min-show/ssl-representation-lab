@@ -21,13 +21,14 @@ def rows(path):
         return list(csv.DictReader(handle))
 
 
-def check_spectrum(path, metrics, head=False):
+def check_spectrum(path, metrics, head=False, classes=1000):
     table = rows(path)
-    require([int(r["k"]) for r in table] == list(range(1, 769)), path)
+    count = min(768, classes) if head else 768
+    require([int(r["k"]) for r in table] == list(range(1, count+1)), path)
     values = [float(r["singular_value"]) for r in table]
     require(all(math.isfinite(x) and x >= 0 for x in values), path)
     require(all(a >= b for a, b in zip(values, values[1:])), path)
-    # 两类矩阵均有 768 列，经济型 SVD 的 Vt 均为 768 × 768。
+    # 经济型 SVD 的分类头谱长度取类别数与特征维数中的较小值。
     require(values[9] > sys.float_info.epsilon * 768 * values[0], path)
     require(values[9] - values[10] > 1e-12 * values[0] + 1e-9 * values[10], path)
     total = math.fsum(v * v for v in values)
