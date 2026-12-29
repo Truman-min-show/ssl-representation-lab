@@ -1,0 +1,91 @@
+{
+  "operator": "01",
+  "dataset": "cf",
+  "split_sha256": "f45462086d69ec8931bb4c91c64684e1043e20621731f74d098c98e04ed634dc",
+  "purpose": "post_hoc_validation_only",
+  "seed": 42,
+  "selection": "last",
+  "epochs": 30,
+  "lr": 0.001,
+  "weight_decay": 0.01,
+  "optimizer": "AdamW",
+  "batch_size": 128,
+  "k": 10,
+  "precision": "fp32",
+  "fit_basis_on": "train",
+  "preserve_train_mean": true,
+  "torch": "2.6.0+cu118",
+  "numpy": "2.2.6",
+  "runs": [
+    {
+      "id": "cf_simclr_lp",
+      "n_train": 48000,
+      "n_val": 6000,
+      "counts": {
+        "full": {
+          "fixed_correct": 4121,
+          "refit_correct": 4121,
+          "refit_train_correct": 38620,
+          "gained_vs_fixed": 0,
+          "lost_vs_fixed": 0,
+          "gained_vs_full": 0,
+          "lost_vs_full": 0
+        },
+        "keep10": {
+          "fixed_correct": 704,
+          "refit_correct": 1365,
+          "refit_train_correct": 11522,
+          "gained_vs_fixed": 1000,
+          "lost_vs_fixed": 339,
+          "gained_vs_full": 138,
+          "lost_vs_full": 2894
+        },
+        "drop10": {
+          "fixed_correct": 3399,
+          "refit_correct": 4052,
+          "refit_train_correct": 37807,
+          "gained_vs_fixed": 871,
+          "lost_vs_fixed": 218,
+          "gained_vs_full": 204,
+          "lost_vs_full": 273
+        }
+      },
+      "energy10": 0.46674354184094413
+    },
+    {
+      "id": "cf_mae_lp",
+      "n_train": 48000,
+      "n_val": 6000,
+      "counts": {
+        "full": {
+          "fixed_correct": 3540,
+          "refit_correct": 3540,
+          "refit_train_correct": 30608,
+          "gained_vs_fixed": 0,
+          "lost_vs_fixed": 0,
+          "gained_vs_full": 0,
+          "lost_vs_full": 0
+        },
+        "keep10": {
+          "fixed_correct": 691,
+          "refit_correct": 1091,
+          "refit_train_correct": 8783,
+          "gained_vs_fixed": 631,
+          "lost_vs_fixed": 231,
+          "gained_vs_full": 95,
+          "lost_vs_full": 2544
+        },
+        "drop10": {
+          "fixed_correct": 2729,
+          "refit_correct": 3350,
+          "refit_train_correct": 29078,
+          "gained_vs_fixed": 850,
+          "lost_vs_fixed": 229,
+          "gained_vs_full": 262,
+          "lost_vs_full": 452
+        }
+      },
+      "energy10": 0.9784662721867088
+    }
+  ]
+}
