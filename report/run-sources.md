@@ -1,6 +1,6 @@
 # 11 · 运行与证据来源表
 
-ImageNet-mini 沿用已入库的独立实验。CIFAR-100 的 [01 接手记录](https://github.com/Truman-min-show/ssl-representation-lab/issues/13#issuecomment-8184882619)覆盖 02 和 07 两包的八项计算。排队和训练进度取自 Issue #13 的公开登记，随交接变动。已合入的阶段复核可以引用，只有状态登记的指标待结果 PR 核对。独立结果与复核共用同一运行编号，汇总时只计一次。[实验协调表](https://github.com/Truman-min-show/ssl-representation-lab/issues/13#issuecomment-8174194735) · [运行清单](../packets.json)
+ImageNet-mini 沿用已入库的独立实验。CIFAR-100 的 [01 接手记录](https://github.com/Truman-min-show/ssl-representation-lab/issues/13#issuecomment-8184882619)覆盖 02 和 07 两包的八项计算。各包已按具体运行编号链接至训练记录。独立结果与复核共用同一运行编号，汇总时只计一次。[实验协调表](https://github.com/Truman-min-show/ssl-representation-lab/issues/13#issuecomment-8174194735) · [运行清单](../packets.json)
 
 | 运行编号 | 主责 | 已知执行者 | 划分与实际配置 | 证据及可比范围 |
 | --- | --- | --- | --- | --- |
@@ -20,9 +20,9 @@ ImageNet-mini 沿用已入库的独立实验。CIFAR-100 的 [01 接手记录](h
 | `cf_simclr_lp` | 07 | 01 | 修订 `cf`，`770b6f3`，FP32，仅分类头 | [末轮记录](../contributions/07/cf_simclr_lp/run.json)，[独立重提与复算](../audit/cf-lp.json)，与本包 raw 对照 |
 | `cf_simclr_r8` | 07 | 01 | 修订 `cf`，`770b6f3`，FP32，联合 QKV 秩 8 | [末轮记录](../contributions/07/cf_simclr_r8/run.json)，同包 raw、LP 与 R16 对照 |
 | `cf_simclr_r16` | 07 | 01 | 修订 `cf`，`770b6f3`，FP32，联合 QKV 秩 16 | [末轮记录](../contributions/07/cf_simclr_r16/run.json)，与 R8 分开运行，共用本包 raw，保留实际环境差异 |
-| `im_random` | 10 | 01 接手 | `im04`，`770b6f3`，FP32，全参监督训练 | [零点交接](https://github.com/Truman-min-show/ssl-representation-lab/issues/13#issuecomment-8191424249)，已在独立流程中运行，待末轮核验 |
-| `cf_random` | 10 | 01 接手 | 修订 `cf`，`770b6f3`，FP32，全参监督训练 | [零点交接](https://github.com/Truman-min-show/ssl-representation-lab/issues/13#issuecomment-8191424249)，已在独立流程中运行，待末轮核验 |
+| `im_random` | 10 | 01 接手 | `im04`，`770b6f3`，FP32，全参监督训练 | [零点交接](https://github.com/Truman-min-show/ssl-representation-lab/issues/13#issuecomment-8191424249)，已核验[训练前表征](../contributions/10/im_random/initial/stats.csv)与[第 30 轮](../contributions/10/im_random/run.json) |
+| `cf_random` | 10 | 01 接手 | 修订 `cf`，`770b6f3`，FP32，全参监督训练 | [零点交接](https://github.com/Truman-min-show/ssl-representation-lab/issues/13#issuecomment-8191424249)，已核验[训练前表征](../contributions/10/cf_random/initial/stats.csv)与[第 30 轮](../contributions/10/cf_random/run.json) |
 
 `im04` 统一索引摘要以 `988fc2da` 开头，修订 `cf` 摘要以 `f4546208` 开头。04 独立实验使用原 CSV 划分，事后重建的统一索引用于验证样本一致性。03 的统一配置已入库，既有独立结果以实际执行版本为准。[版本锁](../lock.json) · [04 数据记录](../contributions/04/summary.json) · [03 交接记录](../status/03.md)
 
-CIFAR-100 两个 raw 的 01 复核提供 H1 证据，01 负责两包计算与证据，02 可补充独立复核，07 已交[双视图与分类错误分析](../contributions/07/review07.md)。ImageNet-mini 的 H1 使用 01 按同一输入复核的两个 raw，04 和 06 的 H2–H4 分别按实际配置在包内判定。两个随机基线用于收敛、分类与训练前后特征几何对照。保留 [10 的原启动记录](https://github.com/Truman-min-show/ssl-representation-lab/issues/13#issuecomment-8176113993)，不据此推断任务已停止。01 接手的是到期未交的两项成果。同一编号只统计一次。[CIFAR-100 阶段复核](../audit/cf-stage.md) · [ImageNet-mini 阶段复核](../audit/im04-stage.md) · [06 包内复核](../contributions/06/README.md) · [02 包内复核](../contributions/02/README.md) · [07 包内复核](../contributions/07/README.md)
+CIFAR-100 两个 raw 的 01 复核提供 H1 证据，01 负责两包计算与证据，02 可补充独立复核，07 已交[双视图与分类错误分析](../contributions/07/review07.md)。ImageNet-mini 的 H1 使用 01 按同一输入复核的两个 raw，04 和 06 的 H2–H4 分别按实际配置在包内判定。两个随机基线用于收敛、分类与训练前后特征几何对照。本表采用 01 交回的[两个基线](../contributions/10/README.md)。保留 [10 的原启动记录](https://github.com/Truman-min-show/ssl-representation-lab/issues/13#issuecomment-8176113993)，不据此推断任务已停止。01 接手的是到期未交的两项成果。同一编号只统计一次。[CIFAR-100 阶段复核](../audit/cf-stage.md) · [ImageNet-mini 阶段复核](../audit/im04-stage.md) · [06 包内复核](../contributions/06/README.md) · [02 包内复核](../contributions/02/README.md) · [07 包内复核](../contributions/07/README.md)
