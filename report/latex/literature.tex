@@ -1,0 +1,250 @@
+\documentclass[UTF8,fontset=none,zihao=5,a4paper,twoside]{ctexart}
+\usepackage[textwidth=164mm,textheight=246mm,centering,headheight=30pt,headsep=13pt,footskip=25pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array,fancyhdr,graphicx}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usepackage[unicode,hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\setmainfont{Times New Roman}
+\setsansfont{Times New Roman}
+\setmonofont{Consolas}[Scale=0.87]
+\setCJKmainfont[BoldFont=SimHei,ItalicFont=KaiTi]{SimSun}
+\setCJKsansfont[BoldFont=SimHei]{SimHei}
+\setCJKmonofont{FangSong}
+\newCJKfontfamily\authorface{FangSong}
+\hypersetup{pdftitle={自监督视觉表征在微调中的保留与变化},pdfauthor={项目一第一小组},pdfsubject={模式识别课程项目一 · 文献综述},pdfpagemode=UseOutlines}
+\definecolor{marine}{gray}{0.04}
+\definecolor{teal}{gray}{0.04}
+\definecolor{dust}{gray}{0.17}
+\definecolor{ice}{gray}{0.945}
+\definecolor{line}{gray}{0.21}
+\newcommand{\hfont}{\normalfont\fontsize{9bp}{12bp}\selectfont}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\hfont 模式识别\quad 文献综述}
+\fancyhead[R]{\hfont 项目一第一小组\quad 自监督视觉表征与微调扰动}
+\fancyfoot[C]{\fontsize{10.5bp}{12bp}\selectfont\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{opening}{%
+ \fancyhf{}%
+ \fancyfoot[C]{\fontsize{10.5bp}{12bp}\selectfont\thepage}%
+ \fancyhead[L]{\hfont\shortstack[l]{文献综述\\[-1pt]Literature Review}}%
+ \fancyhead[C]{\hfont\shortstack[c]{\fontsize{10.5bp}{12bp}\selectfont 模\enspace 式\enspace 识\enspace 别\\[-1pt]\fontsize{8bp}{10bp}\selectfont PATTERN RECOGNITION}}%
+ \fancyhead[R]{\hfont\shortstack[r]{2026 年 12 月\\[-1pt]Dec. 2026}}%
+ \renewcommand{\headrule}{\hrule height 0.65pt width\headwidth\vskip1.3pt\hrule height0.35pt width\headwidth}}
+\newcommand{\body}{\fontsize{10.5bp}{17.2bp}\selectfont}
+\newcommand{\mainTitle}[1]{\begingroup\centering\vspace*{5pt}
+ {\sffamily\fontsize{21bp}{26bp}\selectfont #1\par}\vspace{7pt}
+ {\authorface\fontsize{15bp}{19.5bp}\selectfont 项目一第一小组\par}
+
+ \endgroup\par\vspace{7pt}}
+\newcommand{\secA}[1]{\par\addvspace{10pt}\noindent
+ {\sffamily\bfseries\fontsize{14bp}{19bp}\selectfont #1\par}\nobreak\vspace{4pt}}
+\newcommand{\secB}[1]{\par\addvspace{6pt}\noindent
+ {\sffamily\bfseries\fontsize{11.5bp}{16bp}\selectfont #1\par}\nobreak\vspace{1.8pt}}
+\newcommand{\captext}[1]{\par\begingroup\fontsize{9bp}{13.6bp}\selectfont\color{dust}\noindent #1\par\endgroup}
+\newcommand{\frontsummary}[1]{\par\begingroup\leftskip=1em\rightskip=1em\fontsize{9.5bp}{14.2bp}\selectfont\noindent #1\par\endgroup}
+\newcommand{\tablecap}[1]{\par\begingroup\centering\sffamily\bfseries\fontsize{9.4bp}{13bp}\selectfont #1\par\endgroup\nobreak\vspace{3pt}}
+\let\RaggedRight\raggedright
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\startTB}{\par\medskip\noindent\begin{minipage}{\linewidth}\setlength{\tabcolsep}{5pt}\arrayrulecolor{line}\renewcommand{\arraystretch}{1.29}\fontsize{9.6bp}{13.4bp}\selectfont}
+\newcommand{\stopTB}{\end{minipage}\par\medskip}
+\linespread{1}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{1.5pt}
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=3800 \widowpenalty=3800 \displaywidowpenalty=3800
+\raggedbottom
+\begin{document}
+\thispagestyle{opening}
+\body
+\pdfbookmark[1]{摘要与引言}{page1}
+\mainTitle{自监督视觉表征在微调中的保留与变化}
+\frontsummary{\textbf{摘\quad 要}\quad 下游分类准确率相近的两个模型，其内部表征如何组织、分类器能读出哪些信息，可能有很大差别。在掩码自编码器（MAE）的消融实验中，将预训练解码器由一层加深至八层，冻结骨干的线性探针准确率提高 8.0 个百分点，全参数微调后的差距却只有 0.1 个百分点 [2，表 1a]。本文围绕这种差异，梳理自监督视觉表征、微调扰动和几何诊断三个方向的研究。对比学习改变同一图像不同增强视图之间的距离，掩码重建要求模型从可见图块推断缺失内容。两种任务在训练时约束的输出与下游分类读取的特征有所不同。低秩适配（LoRA）限制了单层权重增量的秩，却未直接规定末层特征的移动幅度。要判断微调保留了哪些结构，可以从同一图像的方向与范数、整批样本的主子空间以及样本间的相对关系分别入手，并与线性分类和适配后的表现对照。}
+\smallskip\frontsummary{\textbf{关键词}\quad 自监督视觉表征、线性探针、低秩适配、特征漂移、主子空间}
+\medskip{\centering\bfseries\fontsize{13.5bp}{16.5bp}\selectfont What Changes When Self-Supervised Visual Features Are Adapted?\par}
+\medskip\frontsummary{\textbf{Abstract}\quad Linear probing and full fine-tuning may yield different rankings of pretrained encoders. We review how contrastive learning and masked image modeling constrain representations, and how a low-rank weight update can affect feature geometry. We distinguish changes in individual feature vectors, shifts in the leading subspace and changes in pairwise relationships. None of these measurements alone determines how well a classifier reads out category information.}
+\smallskip\frontsummary{\textbf{Keywords}\quad self-supervised learning, visual representations, linear probing, low-rank adaptation}
+
+\secA{一、引言　相近的分类结果能说明什么}
+自监督视觉表征学习旨在不依赖人工标注的前提下，从大规模无标签图像中习得可迁移的通用视觉特征。如何判断一个表征是否适合下游分类？He 等人在 ImageNet-1K 上固定 ViT-L/16 编码器结构，仅改变掩码重建阶段解码器的深度，并在下游分类时统一移除解码器。两种评估方式给出的差距却截然不同（表 1）[2，表 1a]。\par
+\startTB\tablecap{表 1　预训练解码器深度对 ViT-L/16 在 ImageNet-1K 验证集 Top-1 准确率的影响 [2，表 1a]}
+\begin{tabularx}{\linewidth}{Xccc}\toprule\rowcolor{ice}
+评估范式 & 一层解码器 & 八层解码器 & 八层相对一层变化 \\
+线性探针（Linear Probing） & 65.5\% & 73.5\% & \textbf{+8.0 个百分点} \\
+全参数微调（Full Fine-Tuning） & 84.8\% & 84.9\% & \textbf{+0.1 个百分点} \\
+\bottomrule\end{tabularx}\stopTB
+线性探针冻结预训练编码器，仅拟合线性分类器，检验类别信息能否从已有特征中直接读出。全参数微调允许骨干网络与分类头一起更新，检验的是模型适应目标任务后的表现。作者提出，较深的解码器可能承担了更多与像素重构相关的处理，让编码器末层保留较抽象的特征。即使解码器较浅，开放骨干微调后，编码器末层也有机会适应分类任务 [2，第 5 页]。\par
+这一解释留下两个可以区分的问题。线性探针分数偏低时，换一个更强的读出器，能从同一组冻结特征中找回多少信息？Zhou 等人在深度估计中用不同探针研究了这种可读性差异 [9，表 1]。若允许调整骨干，两组模型最终分类准确率相近，调整过程中原有特征变了多少？回答后一个问题还需要测量同一样本微调前后的表征。\par
+\newpage
+\pdfbookmark[1]{自监督视觉表征学习}{page2}
+\body
+\secA{二、自监督视觉表征学习}
+对比学习与掩码重建都从图像本身构造训练信号。前者让不同视图中的同一实例能够相互匹配，后者要求可见图块为缺失部分的重建提供线索。分析两种方法产生的表征时，首先要分清训练损失作用在哪一层、分类器又从哪一层读取特征。\par
+\secB{2.1 增强策略与投影头改变了什么}
+对比学习以实例判别为核心，通过拉近同一图像不同增强视图的表征距离、推远不同图像的表征距离来学习特征。以自然图像中的鸟类照片为例，两次随机裁剪虽改变了目标尺度与空间位置，却可能保留相似的背景颜色分布。Chen 等观察到，同一图像的裁剪区域常有相似的颜色直方图，模型可能借此完成配对 [1，图 6]。在 ImageNet 的单分支增强消融中，仅采用随机裁剪时，SimCLR 的线性评估 Top-1 准确率为 33.1\%。将裁剪与颜色扰动组合后，准确率达到 56.3\% [1，图 5]。结果与颜色线索的解释一致，但该消融无法单独测出模型使用颜色直方图的程度。\par
+SimCLR 在骨干编码器后接入非线性投影头，在投影后的向量空间施加对比损失。加入非线性投影头能改善编码器输出的线性评估表现。使用同一个模型时，投影前的特征也比投影后的向量更适合分类 [1，图 8]。作者还训练额外的预测器，从两个位置的特征辨认输入经历了何种增强 [1，表 3]。结果提示，某些对配对任务无用的变换信息仍可保留在编码器输出中。因此，损失所约束的单位向量分布与骨干输出的分布要分别考察。\par
+\secB{2.2 掩码重建需要哪些上下文}
+掩码自编码器（MAE）将图像划分为不重叠图块，随机遮挡其中大部分区域，仅由编码器处理可见图块，再由轻量解码器结合位置编码重建缺失像素 [2，第 3 节]。自然图像局部冗余较高，遮挡比例较低时，相邻纹理就可能提供足够的重建线索。在 ViT-L/16 的掩码比例消融中，将遮挡率由 10\% 提高至 75\%，线性评估准确率从 54.6\% 提高至 73.5\% [2，图 5]。作者推测，高遮挡率增加了仅靠局部像素插值完成任务的难度。\par
+不同读出器为检验上下文信息提供了另一条途径。Zhou 等冻结视觉骨干，在 NYU Depth V2 上进行深度估计。使用线性探针时，DINOv2-L 与 MAE-L 的 SA-\(\delta\)\(_1\) 分别为 0.9157 和 0.6033。换用能整合空间上下文的 DPT 解码器，MAE-L 提高至 0.7022 [9，表 1]。这一结果支持在该深度任务中考察跨图块的信息整合。它涉及图块特征和特定的读出器，不能直接预测整图分类中 SimCLR 与 MAE 的排序。\par
+\secB{2.3 对齐性、均匀性与类别聚集}
+同一张图像的两个视图若总能得到相同表征，模型仍有可能把所有图像映射到同一点。Wang 与 Isola 因此从正样本的对齐性（Alignment）和整体分布的均匀性（Uniformity）两方面分析单位球面上的特征 [7，§4.1、图 5]。在图 5 的默认设置中，对齐性取正样本对的平均平方欧氏距离。均匀性则对不同样本对先计算 $\exp(-2\lVert z_i-z_j\rVert_2^2)$，再求均值并取自然对数，其中 $z_i$ 是单位向量。两个样本越接近，相应的指数项就越大。在相同采样和参数下，均匀性指标越低，表示按该核函数衡量的分布越分散。\par
+\newpage
+\pdfbookmark[1]{对齐、均匀性与微调扰动}{page3}
+作者在固定温度、负样本数趋于无穷时分析对比损失。极限式中，第二项对每个锚点先取对数再对锚点求平均。上述均匀性指标把对数放在整体平均之后。两者在原文给出的条件下具有相同的最优分布，数值通常不同 [7，第 6 页定理 1 及其后讨论]。在 STL-10 的一项实验中，从同一预训练模型继续优化，单独改善任一指标时，线性分类验证准确率下降，联合优化两项时准确率上升 [7，图 7]。这组结果说明，解读单项指标需要同时查看另一项和下游表现。\par
+本组在两个固定增强视图间计算对齐性，在整图验证特征上计算均匀性，排除自身，每个无序样本对只计一次。两者都不读取类别标签。将标签随机打乱而保持特征不变，这两项数值都不会改变，类内和类间距离却可能变化。为此另算同类不同图像的平均余弦距离 $a$ 与异类图像的平均余弦距离 $b$。当 $b>0$ 时，$a/b$ 下降既可能来自 $a$ 减小，也可能来自 $b$ 增长得更快。只有把两个距离分别列出，才能区分这两种情形。\par
+\secB{2.4 跨视图冗余与单组特征的谱能量}
+Barlow Twins 从信息去冗余的角度约束两个视图的投影向量。它要求批次内跨视图互相关矩阵的对角元素接近 1、非对角元素接近 0，让相同维度对增强保持稳定，同时减少不同维度之间的线性冗余 [8，式 1]。在 ImageNet 上预训练 300 轮后，完整目标取得了 71.4\% 的线性评估 Top-1 准确率，较仅保留视图不变性项的 57.3\% 高出 14.1 个百分点 [8，表 5]。\par
+若手头只有一组整图特征，可以对中心化特征矩阵执行奇异值分解（SVD）。每个奇异值的平方正比于对应主成分方向的样本方差。将前 10 或 50 个奇异值的平方和除以全部奇异值的平方和，得到这些方向解释的方差比例。即使比例很高，剩余方向仍可能包含分类线索。这个比例描述单组特征的方差分配，既没有测量跨视图冗余，也不能单独确定矩阵的秩。\par
+\secA{三、微调对表征空间的扰动}
+同一组预训练权重进入下游任务后，线性探针只改变读出方式，开放骨干末层或注入适配器则允许特征本身改变。文献中的比较还受骨干架构、训练数据和监督信号进入时间影响。\par
+\secB{3.1 从冻结读出到末层微调}
+Kolesnikov 等人在 ImageNet 上发现，在 8 倍宽度的 RevNet50 上，旋转预测的线性分类准确率领先相对位置预测 5.4 个百分点。切换为同等宽度的 ResNet50 v1 时，排序发生逆转，相对位置预测反超 7.1 个百分点 [3，表 1]。这意味着跨架构比较会把任务和骨干的配合带入结论。Chen 等报告，在 ImageNet 上训练 300 轮的 SimCLR ViT-B/16 可达到 73.9\% 的线性评估准确率 [12，表 4]。这一结果说明对比学习也可用于与 MAE 相同尺寸的骨干。实际比较时，还需核对各自的预训练数据和轮数。\par
+在 MAE 预训练的 ViT-L/16 上，完全冻结骨干的线性探针准确率为 73.5\%，仅解冻最后一个 Transformer 块进行部分微调，准确率便达到 81.0\%，提高了 7.5 个百分点 [2，图 9]。这说明即使预训练起点相同，允许末层根据类别标签调整特征，也会改变对模型的评价。这里开放了一个完整的块，与在多个块中分别加入低秩增量的方式有别。\par
+\newpage
+\pdfbookmark[1]{分类头与骨干的相互影响}{page4}
+\body
+\secB{3.2 分类头与骨干如何相互影响}
+Kumar 等在十项分布偏移基准上观察到，分布内（ID）测试时，全参数微调和线性探针的平均准确率分别为 85\% 和 83\%。换到分布外（OOD）测试时，两者分别为 59\% 和 66\%，排序发生反转 [5，图 1]。\par
+作者通过两层线性网络解释这种特征畸变 [5，第 3 节]。类别得分由分类头权重与特征的内积 $w^\top f(x)$ 决定。当预训练特征质量较高、分布偏移较大时，随机初始化分类头后直接微调，骨干在训练样本覆盖的方向上调整较多。分类头逐渐适应这些变化后，若测试样本更多依赖其他方向，分类头与原特征之间的配合就可能变差。作者先训练线性探针，再以该分类头启动全参数微调（LP-FT），在分布内外均取得了更好的平均表现 [5，图 1、第 4 节]。这一解释提示我们核对初始分类头和骨干是否同时更新。两个数据集若各自训练和验证，则无法回答同一模型跨分布泛化的问题。\par
+\secB{3.3 权重增量的秩与表征变化}
+低秩适配（LoRA）冻结原始权重矩阵 $W$，将权重增量参数化为两个矩阵的乘积 $\Delta W = BA$（缩放系数并入 $B$）。两个矩阵的公共维度为 $r$，因此增量的秩至多为 $r$ [4，§4.1]。Hu 等在 GPT-3 的注意力查询（Q）与值（V）投影上施加 LoRA，秩取 1、8、64 时，WikiSQL 验证准确率依次为 73.4\%、73.8\%、73.5\% [4，表 6]。该语言任务的准确率随秩的变化很小，原表没有测量图像特征的方向变化。\par
+\textbf{第一，比较参数效率要同时看共享方式和更新位置。} Jie 与 Deng 提出的 FacT 将跨层权重增量组织为三维张量并实施张量分解。在 ViT-B/16 上，表 1 的 LoRA 与固定秩为 8 的 FacT-TK 分别需训练约 29.5 万和 1.4 万个骨干参数，计数均不含分类头 [14，表 1]。仅凭一个秩值无法还原整个网络的更新规模。\par
+Dong 等提出的 RLRR 通过行列缩放与残差连接调整原始权重，在 VTAB-1k 的 19 项视觉任务上平均准确率为 74.5\%，同表 LoRA 为 72.3\% [6，表 2]。更直接的证据来自同一方法的消融。在五个细粒度分类任务上，固定双侧缩放和 47 万个可训练参数，去掉残差连接时平均准确率为 88.9\%，保留时为 90.4\% [6，表 6]。这 1.5 个百分点的差距说明，比较适配方式时还要说明原权重如何参与计算。\par
+\textbf{第二，冻结原权重仍允许输出表征改变。} 表 2 展示了 MAE 预训练的 ViT-B/16 在 CIFAR-100 上的对照。AdaptFormer 在前馈网络旁并联中间维数为 64 的可学习分支，保持原权重冻结，最终与全参数微调同为 85.90\%，较线性探针高 16.07 个百分点 [13，第 3 节、表 1]。两种适配路径的 Top-1 一致，仍需逐样本比较才能知道它们保留了多少原有特征。LoRA 在多层注入增量时，后续计算还会受到前层输出的影响。单层增量的秩上限不能直接给出末层特征的漂移大小。\par
+\startTB\tablecap{表 2　MAE 预训练 ViT-B/16 在 CIFAR-100 上的不同适配路径表现 [13，表 1]}
+\begin{tabularx}{\linewidth}{Xlc}\toprule\rowcolor{ice}
+适配方式 & 训练时可调参数 & CIFAR-100 Top-1 \\
+线性探针（Linear Probing） & 仅分类头 & 69.83\% \\
+AdaptFormer-64 & 并行适配分支 + 分类头（原权重冻结） & \textbf{85.90\%} \\
+全参数微调（Full Fine-Tuning） & 全部骨干 + 分类头 & \textbf{85.90\%} \\
+\bottomrule\end{tabularx}\stopTB
+\newpage
+\pdfbookmark[1]{标注规模与表征子空间}{page5}
+\body
+\secB{3.4 监督信号的引入时机与标注规模}
+Munia 等在 CIFAR-10 上比较联合训练（JT）与分阶段训练（PFT）。在 SimCLR 与 ResNet-18 的组合中，JT 共同优化自监督与分类目标，PFT 在预训练后冻结骨干，只训练线性分类头 [11，§4.1、附录 H.1]。全部训练样本带标签时，JT 和 PFT 在原始测试集上的准确率分别为 82.50\% 和 72.69\%。标注比例缩减至 10\% 时，两者分别为 68.14\% 和 69.93\%，排序反转 [11，附录 C 表 2]。这组对照同时涉及标注比例和训练路径。若要考察开放低秩参数的作用，应先固定训练样本、标签和预训练起点。\par
+\secA{四、从个体漂移到群体子空间}
+微调可能改变向量长度、单个样本的方向或一批样本共同占据的子空间。要区分这些现象，可以在同一个检查点上对齐微调前后的样本，再从不同角度计算变化。\par
+\secB{4.1 将尺度与方向分开}
+高维特征向量由模长与方向共同决定。若全体特征向量乘以相同的正数，样本间的欧氏距离会成比例放大或缩小，向量夹角保持不变。Müller 与 Hein 在分布外检测中，先将特征归一化至单位球面，再估计类别中心与共享协方差，测试时也作相同归一化。在五个分布外数据集上取平均后，44 个 ImageNet 模型中有 41 个在 95\% 真阳性率下取得了更低的假正率，总体平均假正率由 42.5\% 降至 34.9\% [10，第 5 节、表 4]。\par
+这个例子说明，保留或去除向量长度会改变距离的含义。对分类特征，可以同时记录原始向量的平均范数、欧氏距离和单位化后的余弦距离。若微调后类内欧氏距离缩小，而余弦距离几乎不变，应先检查范数是否同步下降。平均范数相同也可能掩盖不同样本之间一增一减的变化，不能据此断定每个向量都保持不变。\par
+\secB{4.2 特征方差谱与预测器权重谱}
+Zhou 等将四个层次的视觉特征拼接后训练深度预测探针，再对探针权重执行 SVD，按奇异值平方加权统计各层贡献 [9，式 5、表 2]。DINOv2 的第 12 与第 18 层合计贡献 72.5\%，末层仅占 10.3\%。MAE 四个层次的贡献在 19.4\% 至 32.7\% 之间。这里的百分数描述探针权重如何分配到各层，无法直接说明各层包含的全部任务信息有多少。\par
+这一差别同样适用于分类。中心化特征矩阵的谱描述样本方差集中在哪些方向，未中心化的分类头权重谱描述分类器如何分配权重能量。即使两组谱的前十维累计能量接近，两组主方向也可能互相垂直。若要检验分类头是否利用了高方差方向，还须计算两组方向间的投影，或在固定分类头下移除部分方向并重新评估。\par
+\newpage
+\pdfbookmark[1]{方向、子空间与样本关系}{page6}
+\secB{4.3 样本方向、主子空间和样本间关系}
+以下三个量分别考察同一幅图的方向、整批样本共用的主方向以及图像之间的关系。本项目的预设假设使用前两项，第三项还用于比较两个检查点的图像间关系。\par
+\par\noindent{\sffamily\bfseries\color{teal}1.} \medskip \textbf{样本级方向漂移（$D$）}　按图像编号配对同一模型微调前后的非零特征向量。设 $z_i$、$z_i^\prime$ 为相应单位向量，计算\[D=1-\frac{1}{n}\sum_{i=1}^n z_i^\top z_i^\prime\]它表示同一批样本微调前后的平均余弦距离。\par
+\par\noindent{\sffamily\bfseries\color{teal}2.} \medskip \textbf{群体级主子空间重叠度（$O$）}　将微调前后的特征矩阵分别按列中心化，提取各自前 $k$ 个（如 $k=10$）右奇异向量作为列向量，组成正交基 $U_k, V_k$，计算交叉投影矩阵的 Frobenius 范数平方，再除以 $k$\[O = \frac{1}{k}\|U_k^\top V_k\|_F^2 \in [0, 1]\]$O=1$ 表明两者的核心变异子空间完全重合，$O=0$ 表示两个子空间彼此正交。\par
+\par\noindent{\sffamily\bfseries\color{teal}3.} \textbf{样本间的关系（线性 CKA）}　Kornblith 等用中心化核对齐度比较同一批样本在两组表征下的中心化格拉姆矩阵。线性 CKA 对正交变换和非零的各向同性缩放保持不变 [15，表 1]。\par
+以二维平面内三个非零向量构成的三角形绕原点逆时针旋转 $90^\circ$ 为例（图 1）。旋转后每个向量均与自身原方向正交，样本级方向漂移为 $D=1$。所有向量仍留在原二维平面内，取整个二维子空间时 $O=1$。向量之间的内积也没有改变，所以线性 CKA 为 1。若只取一条主轴，且两个特征值不同，第一主轴会随图形旋转到与原主轴垂直的方向，此时 $O=0$。同一次刚体旋转也能降低截断后的重叠度。因此，解释重叠度时应说明所取维数，核对截断处的奇异值是否接近，并保留对样本间关系的独立判断。\par
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering\resizebox{.95\linewidth}{!}{\begin{tikzpicture}[x=1bp,y=-1bp]
+\path[use as bounding box] (0,0) rectangle (394.0,121.0);
+\draw[line width=0.45bp,black!70] (14,60) -- (150,60);
+\draw[line width=0.45bp,black!70] (82,115) -- (82,5);
+\draw[line width=0.66bp,dash pattern=on 3bp off 2bp,black!70] (128,49) -- (69,20);
+\draw[line width=0.66bp,dash pattern=on 3bp off 2bp,black!70] (69,20) -- (43,88);
+\draw[line width=0.66bp,dash pattern=on 3bp off 2bp,black!70] (43,88) -- (128,49);
+\draw[line width=0.9bp] (82,60) -- (128,49);
+\draw[line width=0.9bp] (128,49) -- (123.76,48.29);
+\draw[line width=0.9bp] (128,49) -- (124.54,51.55);
+\fill (128,49) circle[radius=1.25bp];
+\node[anchor=base,inner sep=0pt] at (137.7,50.6) {\fontsize{11bp}{12bp}\selectfont $A$};
+\draw[line width=0.9bp] (82,60) -- (69,20);
+\draw[line width=0.9bp] (69,20) -- (68.63,24.28);
+\draw[line width=0.9bp] (69,20) -- (71.82,23.25);
+\fill (69,20) circle[radius=1.25bp];
+\node[anchor=base,inner sep=0pt] at (65.9,14.8) {\fontsize{11bp}{12bp}\selectfont $B$};
+\draw[line width=0.9bp] (82,60) -- (43,88);
+\draw[line width=0.9bp] (43,88) -- (47.19,87.05);
+\draw[line width=0.9bp] (43,88) -- (45.24,84.33);
+\fill (43,88) circle[radius=1.25bp];
+\node[anchor=base,inner sep=0pt] at (34.9,97.3) {\fontsize{11bp}{12bp}\selectfont $C$};
+\fill (82,60) circle[radius=1.3bp];
+\node[anchor=base,inner sep=0pt] at (72,56) {\fontsize{10.5bp}{12bp}\selectfont $O$};
+\draw[line width=0.45bp,black!70] (244,60) -- (380,60);
+\draw[line width=0.45bp,black!70] (312,115) -- (312,5);
+\draw[line width=0.66bp,dash pattern=on 3bp off 2bp,black!70] (301,14) -- (272,73);
+\draw[line width=0.66bp,dash pattern=on 3bp off 2bp,black!70] (272,73) -- (340,99);
+\draw[line width=0.66bp,dash pattern=on 3bp off 2bp,black!70] (340,99) -- (301,14);
+\draw[line width=0.9bp] (312,60) -- (301,14);
+\draw[line width=0.9bp] (301,14) -- (300.29,18.24);
+\draw[line width=0.9bp] (301,14) -- (303.55,17.46);
+\fill (301,14) circle[radius=1.25bp];
+\node[anchor=base,inner sep=0pt] at (298.7,8.6) {\fontsize{11bp}{12bp}\selectfont $A'$};
+\draw[line width=0.9bp] (312,60) -- (272,73);
+\draw[line width=0.9bp] (272,73) -- (276.28,73.37);
+\draw[line width=0.9bp] (272,73) -- (275.25,70.18);
+\fill (272,73) circle[radius=1.25bp];
+\node[anchor=base,inner sep=0pt] at (262.5,79.7) {\fontsize{11bp}{12bp}\selectfont $B'$};
+\draw[line width=0.9bp] (312,60) -- (340,99);
+\draw[line width=0.9bp] (340,99) -- (339.05,94.81);
+\draw[line width=0.9bp] (340,99) -- (336.33,96.76);
+\fill (340,99) circle[radius=1.25bp];
+\node[anchor=base,inner sep=0pt] at (345.8,110.5) {\fontsize{11bp}{12bp}\selectfont $C'$};
+\fill (312,60) circle[radius=1.3bp];
+\node[anchor=base,inner sep=0pt] at (302,56) {\fontsize{10.5bp}{12bp}\selectfont $O$};
+\draw[line width=0.8bp] (168,60) -- (226,60);
+\draw[line width=0.8bp] (226,60) -- (222.04,58.33);
+\draw[line width=0.8bp] (226,60) -- (222.04,61.67);
+\node[anchor=base,inner sep=0pt] at (197,52) {\fontsize{11.5bp}{12bp}\selectfont $90^\circ$};
+\end{tikzpicture}}\par\smallskip\captext{图 1　同一三角形绕原点旋转 90°，配对向量正交，点间距离不变}\end{minipage}\par
+\newpage
+\pdfbookmark[1]{从文献证据到实验判据}{page7}
+\body
+\secA{五、从文献证据到实验判据}
+同一幅图在增强前后能否得到相近的特征、同一类别的图像能否聚在一起、微调后这些关系能否保留，分别对应不同的比较单位。表 3 汇总前述证据及其适用范围。\par
+\startTB\tablecap{表 3　从已有研究中可以提取的比较条件}
+\begin{tabularx}{\linewidth}{P{1.9cm}LLL}\toprule\rowcolor{ice}
+分析维度 & 原文测量对象 & 本组可核对的量 & 解释时需要保留的条件 \\
+预训练任务 & 对比损失所用的投影向量、掩码重建的像素目标 [1, 2] & 两份骨干的整图 CLS & 读取层、预训练语料、预算与模型架构 [3, 12] \\
+表征几何 & 同图正样本、全体样本、双视图的互相关 [7, 8] & 对齐性、均匀性、类内外距离比 & 同图增强与同类不同图像须分开配对 \\
+分类与适配 & 冻结、部分解冻、全参数微调、并行适配 [2, 5, 11, 13] & 线性探针与 LoRA 的分类表现 & 分类头初始化、监督数据和可训练参数范围 \\
+低秩更新 & 秩上限、参数共享与残差设计 [4, 6, 14] & 同源条件下两个秩的漂移差 & 注入位置、有效缩放、训练轮数与精度 \\
+表征保留 & 范数、探针权重和样本间的内积结构 [9, 10, 15] & 平均范数、漂移、主子空间重叠度与两种谱 & 样本对齐、中心化方式和截断维数 \\
+\bottomrule\end{tabularx}\stopTB
+\secB{仍需在相同条件下检验的问题}
+已有证据来自不同骨干和任务。将这些发现应用于本组的图像分类实验时，有三处推断尤其需要补充直接证据。\par
+\par\noindent{\sffamily\bfseries\color{teal}1.} \textbf{原始表征与类别关系。} 对比损失与球面均匀性的联系建立在特定的归一化和采样条件下 [7]。换到投影头之前的 ViT-B/16 骨干输出后，两份检查点在整体分散度和类别相对紧凑度上的排序是否相同，须按验证集分别判断。\par
+\par\noindent{\sffamily\bfseries\color{teal}2.} \textbf{适配方式与漂移。} 低秩方法的参数效率和最终准确率已有较多比较 [4, 6, 14]。同一批图像相对原始特征的移动幅度仍需直接测量。分类头单独训练时应先检查冻结骨干的重复推理误差，再比较两个秩与线性探针之间的漂移差。\par
+\par\noindent{\sffamily\bfseries\color{teal}3.} \textbf{跨数据集一致性。} CIFAR-100 与 ImageNet-mini 在类别数、原始分辨率和每类样本数上均有差异。某一数据集上的几何排序即使反转，也需要先检查数据划分、模型版本与推理流程，避免将差异直接归给其中某个因素。\par
+\secB{与本组实验的衔接}
+本组在两个数据集上采用相同的 ViT-B/16 架构，读取分类头前的 768 维 CLS，比较原始表征、线性探针及秩为 8 和 16 的 LoRA。随机初始化监督训练提供独立的分类和几何参照。按照\href{https://github.com/Truman-min-show/ssl-representation-lab/blob/main/hypotheses.md}{训练前判据}，H1a、H1b 分别核对均匀性和类内外距离比，H2 同时检查平均方向与范数，H3、H4 在同一预训练起点内比较漂移。分类、能量谱与主子空间结果用于解释这些差异。\par
+实际配置也限定了结论范围。ImageNet-mini 上，\href{https://github.com/Truman-min-show/ssl-representation-lab/blob/main/contributions/04/README.md}{SimCLR 组}分别适配 Q 与 V，训练使用 FP16 混合精度。\href{https://github.com/Truman-min-show/ssl-representation-lab/blob/main/contributions/06/README.md}{MAE 组}适配联合 QKV，使用 FP32。两组可以各自比较两个秩，却不能把跨组差距只归因于预训练任务。详细数值及运行来源见\href{https://github.com/Truman-min-show/ssl-representation-lab/blob/main/report/experiment.md}{实验报告}与\href{https://github.com/Truman-min-show/ssl-representation-lab/blob/main/report/run-sources.md}{来源表}。\par
+\newpage
+\pdfbookmark[1]{从几何解释回到同一批图像}{page8}
+\secA{六、从几何解释回到同一批图像}
+\secB{6.1 对比目标能预言下游特征的均匀性吗}
+Wang 与 Isola [7] 把同图正样本间的对齐和球面上的整体均匀性分开考察。SimCLR 的增强、投影头和归一化决定了这一解释所作用的特征 [1]。若把预训练目标的性质直接赋给下游整图输出，就会忽略中间经过的映射。本组在 ImageNet-mini 上观察到 SimCLR 的整图特征更均匀，在 CIFAR-100 上却观察到相反的顺序。两个数据集上，分布更均匀的检查点恰好都有较低的线性探针验证准确率。\par
+怎样判断这项差异是否与输入有关？我们固定同一万张 ImageNet-mini 验证图及两份权重，先把图像缩小再放大。均匀性差值由 +0.3032 变为 \(-\)0.0891，类内外余弦距离比的差值则由 +0.0920 缩至 +0.0007。前者改变了排序，后者保留原方向。这个\href{https://github.com/Truman-min-show/ssl-representation-lab/blob/main/audit/resolution.md}{同图对照}说明，采样过程能影响当前检查点的几何排序。类别体系和构图等跨数据集差异仍然存在。\par
+\secB{6.2 方差集中时，类别信息会集中到哪里}
+MAE 的解码器消融 [2] 和不同读出器的比较 [9] 提醒我们，冻结特征的可用性取决于读出方式。一个主方向能够解释多少输入方差，与分类器能否借助它区分类别是两件事。前者只用到特征矩阵，后者还取决于分类权重如何投影到这些方向。\par
+CIFAR-100 上，MAE 训练特征的前十个主方向解释了 97.85\% 的方差。只保留这些方向并重新拟合线性分类头，验证准确率为 18.18\%。移除它们再拟合，准确率仍有 55.83\%，相较完整特征只低 3.17 个百分点。\href{https://github.com/Truman-min-show/ssl-representation-lab/blob/main/audit/probe-axes.md}{固定头与重拟合对照}还显示，直接把移除主方向后的输入交给原分类头，只能达到 45.48\%。在这种干预中，把原头的全部降幅解释成类别信息消失，会高估主方向的重要性。\par
+\secB{6.3 升秩怎样影响表征与分类的关系}
+LoRA [4] 对每层增量矩阵施加秩约束。多个受限更新经过残差连接、注意力与非线性映射后，样本方向的变化还依赖于输入。用权重参数量比较方法时 [6, 14]，应另行检查输出表征。ImageNet-mini 上的 MAE 升秩后，逐图方向漂移增加 0.0283，前十维子空间重叠度也从 0.4133 升至 0.4204。这正是第 4.3 节区分个体方向和群体子空间的原因。\par
+同一组实验的 R16 末轮验证准确率比 R8 高 0.90 个百分点，末五轮的平均差却为 \(-\)0.262 个百分点。文献 [5, 11] 比较了训练顺序与监督条件。本组固定了这些条件，只改变读数窗口就看到了差异。应事先固定报告哪一轮，再用\href{https://github.com/Truman-min-show/ssl-representation-lab/blob/main/report/experiment.md}{逐轮分析}解释这一读数，避免把单次优势推广到其他初始化、数据预算或适配方法。\par
+跨检查点比较也有相同的问题。CIFAR-100 上两个 R16 模型的验证准确率只差 0.40 个百分点，却有 17.27\% 的图像仅一方答对。用文献 [15] 的线性 CKA 比较两侧特征，从 R8 到 R16 整体相似性上升，分别减去类别均值后却略有下降。\href{https://github.com/Truman-min-show/ssl-representation-lab/blob/main/audit/cka.md}{逐图对照}说明，相近的准确率可以伴随不同的类内组织。\par
+\newpage
+\pdfbookmark[1]{参考文献}{page9}
+\secA{参考文献}
+\captext{点击编号可查原文。前 11 篇为小组研读文献，后 4 篇补充模型、适配与表征比较方法。}\medskip
+{\fontsize{11bp}{17bp}\selectfont\noindent\hangindent=24pt\hangafter=1\makebox[24pt][l]{\color{teal}\bfseries \href{https://proceedings.mlr.press/v119/chen20j/chen20j.pdf}{[1]}}Chen T, Kornblith S, Norouzi M, Hinton G. A Simple Framework for Contrastive Learning of Visual Representations. \textit{ICML}, 2020.\par}
+{\fontsize{11bp}{17bp}\selectfont\noindent\hangindent=24pt\hangafter=1\makebox[24pt][l]{\color{teal}\bfseries \href{https://arxiv.org/pdf/2111.06377}{[2]}}He K, Chen X, Xie S, et al. Masked Autoencoders Are Scalable Vision Learners. \textit{CVPR}, 2022.\par}
+{\fontsize{11bp}{17bp}\selectfont\noindent\hangindent=24pt\hangafter=1\makebox[24pt][l]{\color{teal}\bfseries \href{https://arxiv.org/pdf/1901.09005}{[3]}}Kolesnikov A, Zhai X, Beyer L. Revisiting Self-Supervised Visual Representation Learning. \textit{CVPR}, 2019.\par}
+{\fontsize{11bp}{17bp}\selectfont\noindent\hangindent=24pt\hangafter=1\makebox[24pt][l]{\color{teal}\bfseries \href{https://arxiv.org/pdf/2106.09685v2}{[4]}}Hu E J, Shen Y, Wallis P, et al. LoRA: Low-Rank Adaptation of Large Language Models. \textit{ICLR}, 2022.\par}
+{\fontsize{11bp}{17bp}\selectfont\noindent\hangindent=24pt\hangafter=1\makebox[24pt][l]{\color{teal}\bfseries \href{https://arxiv.org/pdf/2202.10054}{[5]}}Kumar A, Raghunathan A, Jones R, Ma T, Liang P. Fine-Tuning can Distort Pretrained Features and Underperform Out-of-Distribution. \textit{ICLR}, 2022.\par}
+{\fontsize{11bp}{17bp}\selectfont\noindent\hangindent=24pt\hangafter=1\makebox[24pt][l]{\color{teal}\bfseries \href{https://arxiv.org/pdf/2403.19067}{[6]}}Dong W, Zhang X, Chen B, et al. Low-Rank Rescaled Vision Transformer Fine-Tuning: A Residual Design Approach. \textit{CVPR}, 2024.\par}
+{\fontsize{11bp}{17bp}\selectfont\noindent\hangindent=24pt\hangafter=1\makebox[24pt][l]{\color{teal}\bfseries \href{https://proceedings.mlr.press/v119/wang20k/wang20k.pdf}{[7]}}Wang T, Isola P. Understanding Contrastive Representation Learning through Alignment and Uniformity on the Hypersphere. \textit{ICML}, PMLR 119, 9929–9939, 2020.\par}
+{\fontsize{11bp}{17bp}\selectfont\noindent\hangindent=24pt\hangafter=1\makebox[24pt][l]{\color{teal}\bfseries \href{https://proceedings.mlr.press/v139/zbontar21a/zbontar21a.pdf}{[8]}}Zbontar J, Jing L, Misra I, LeCun Y, Deny S. Barlow Twins: Self-Supervised Learning via Redundancy Reduction. \textit{ICML}, 2021.\par}
+{\fontsize{11bp}{17bp}\selectfont\noindent\hangindent=24pt\hangafter=1\makebox[24pt][l]{\color{teal}\bfseries \href{https://arxiv.org/pdf/2607.01987}{[9]}}Zhou W, Zou Y, Gu C, et al. Understanding Geometric Representations in Self-Supervised Vision Transformers via Subspace Intervention. \textit{ECCV 2026}（已录用）, arXiv:2607.01987.\par}
+{\fontsize{11bp}{17bp}\selectfont\noindent\hangindent=24pt\hangafter=1\makebox[24pt][l]{\color{teal}\bfseries \href{https://arxiv.org/pdf/2505.18032}{[10]}}Müller M, Hein M. Mahalanobis++: Improving OOD Detection via Feature Normalization. \textit{ICML}, 2025.\par}
+{\fontsize{11bp}{17bp}\selectfont\noindent\hangindent=24pt\hangafter=1\makebox[24pt][l]{\color{teal}\bfseries \href{https://arxiv.org/html/2607.13192v1}{[11]}}Munia N, Ward T, Nayla N, et al. Self-Supervised Visual Representation Learning: Pretrain-Finetuning or Joint Training? arXiv:2607.13192v1（预印本）, 2026.\par}
+{\fontsize{11bp}{17bp}\selectfont\noindent\hangindent=24pt\hangafter=1\makebox[24pt][l]{\color{teal}\bfseries \href{https://arxiv.org/pdf/2104.02057}{[12]}}Chen X, Xie S, He K. An Empirical Study of Training Self-Supervised Vision Transformers. \textit{ICCV}, 2021.\par}
+{\fontsize{11bp}{17bp}\selectfont\noindent\hangindent=24pt\hangafter=1\makebox[24pt][l]{\color{teal}\bfseries \href{https://arxiv.org/pdf/2205.13535}{[13]}}Chen S, Ge C, Tong Z, et al. AdaptFormer: Adapting Vision Transformers for Scalable Visual Recognition. \textit{NeurIPS}, 2022.\par}
+{\fontsize{11bp}{17bp}\selectfont\noindent\hangindent=24pt\hangafter=1\makebox[24pt][l]{\color{teal}\bfseries \href{https://arxiv.org/pdf/2212.03145}{[14]}}Jie S, Deng Z. FacT: Factor-Tuning for Lightweight Adaptation on Vision Transformer. \textit{AAAI}, 2023.\par}
+{\fontsize{11bp}{17bp}\selectfont\noindent\hangindent=24pt\hangafter=1\makebox[24pt][l]{\color{teal}\bfseries \href{https://proceedings.mlr.press/v97/kornblith19a/kornblith19a.pdf}{[15]}}Kornblith S, Norouzi M, Lee H, Hinton G. Similarity of Neural Network Representations Revisited. \textit{ICML}, 2019.\par}
+\end{document}

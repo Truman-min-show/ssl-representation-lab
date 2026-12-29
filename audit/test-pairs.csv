@@ -1,0 +1,5 @@
+packet,n_test,both_correct,r8_only,r16_only,both_wrong,classes_r8,classes_tied,classes_r16
+im_simclr,10000,4604,795,813,3788,337,327,336
+im_mae,10000,4987,815,975,3223,297,328,375
+cf_simclr,6000,4446,327,383,844,40,12,48
+cf_mae,6000,4461,327,435,777,34,10,56

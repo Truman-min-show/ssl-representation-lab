@@ -1,0 +1,127 @@
+\documentclass[UTF8,fontset=none,zihao=5,a4paper,twoside]{ctexart}
+\usepackage[textwidth=164mm,textheight=246mm,centering,headheight=30pt,headsep=13pt,footskip=25pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array,fancyhdr,graphicx}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usepackage[unicode,hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
+\setmainfont{Times New Roman}
+\setsansfont{Times New Roman}
+\setmonofont{Consolas}[Scale=0.87]
+\setCJKmainfont[BoldFont=SimHei,ItalicFont=KaiTi]{SimSun}
+\setCJKsansfont[BoldFont=SimHei]{SimHei}
+\setCJKmonofont{FangSong}
+\newCJKfontfamily\authorface{FangSong}
+\hypersetup{pdftitle={训练前假设校验},pdfauthor={项目一第一小组},pdfsubject={模式识别课程项目一 · 假设校验},pdfpagemode=UseOutlines}
+\definecolor{marine}{gray}{0.04}
+\definecolor{teal}{gray}{0.04}
+\definecolor{dust}{gray}{0.17}
+\definecolor{ice}{gray}{0.945}
+\definecolor{line}{gray}{0.21}
+\newcommand{\hfont}{\normalfont\fontsize{9bp}{12bp}\selectfont}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\hfont 模式识别\quad 假设校验}
+\fancyhead[R]{\hfont 项目一第一小组\quad 训练前预测与验证集观察}
+\fancyfoot[C]{\fontsize{10.5bp}{12bp}\selectfont\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{opening}{%
+ \fancyhf{}%
+ \fancyfoot[C]{\fontsize{10.5bp}{12bp}\selectfont\thepage}%
+ \fancyhead[L]{\hfont\shortstack[l]{假设校验\\[-1pt]Hypothesis Tests}}%
+ \fancyhead[C]{\hfont\shortstack[c]{\fontsize{10.5bp}{12bp}\selectfont 模\enspace 式\enspace 识\enspace 别\\[-1pt]\fontsize{8bp}{10bp}\selectfont PATTERN RECOGNITION}}%
+ \fancyhead[R]{\hfont\shortstack[r]{2026 年 12 月\\[-1pt]Dec. 2026}}%
+ \renewcommand{\headrule}{\hrule height 0.65pt width\headwidth\vskip1.3pt\hrule height0.35pt width\headwidth}}
+\newcommand{\body}{\fontsize{10.5bp}{17.2bp}\selectfont}
+\newcommand{\mainTitle}[1]{\begingroup\centering\vspace*{5pt}
+ {\sffamily\fontsize{21bp}{26bp}\selectfont #1\par}\vspace{7pt}
+ {\authorface\fontsize{15bp}{19.5bp}\selectfont 项目一第一小组\par}
+
+ \endgroup\par\vspace{7pt}}
+\newcommand{\secA}[1]{\par\addvspace{10pt}\noindent
+ {\sffamily\bfseries\fontsize{14bp}{19bp}\selectfont #1\par}\nobreak\vspace{4pt}}
+\newcommand{\secB}[1]{\par\addvspace{6pt}\noindent
+ {\sffamily\bfseries\fontsize{11.5bp}{16bp}\selectfont #1\par}\nobreak\vspace{1.8pt}}
+\newcommand{\captext}[1]{\par\begingroup\fontsize{9bp}{13.6bp}\selectfont\color{dust}\noindent #1\par\endgroup}
+\newcommand{\frontsummary}[1]{\par\begingroup\leftskip=1em\rightskip=1em\fontsize{9.5bp}{14.2bp}\selectfont\noindent #1\par\endgroup}
+\newcommand{\tablecap}[1]{\par\begingroup\centering\sffamily\bfseries\fontsize{9.4bp}{13bp}\selectfont #1\par\endgroup\nobreak\vspace{3pt}}
+\let\RaggedRight\raggedright
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\startTB}{\par\medskip\noindent\begin{minipage}{\linewidth}\setlength{\tabcolsep}{5pt}\arrayrulecolor{line}\renewcommand{\arraystretch}{1.29}\fontsize{9.6bp}{13.4bp}\selectfont}
+\newcommand{\stopTB}{\end{minipage}\par\medskip}
+\linespread{1}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{1.5pt}
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=3800 \widowpenalty=3800 \displaywidowpenalty=3800
+\raggedbottom
+\begin{document}
+\thispagestyle{opening}
+\body
+\pdfbookmark[1]{H1 · 冻结检查点}{page1}
+\mainTitle{训练前假设校验}
+\secA{一、原始表征的两项预测}
+我们预期 SimCLR 的原始特征在单位球上更均匀（H1a），同类图像间的余弦距离相对类间也更小（H1b）。在两个数据集上分别取两个检查点的整图 CLS，按相同验证图像与标签对齐。每一对图像只计算一次，且排除图像与自身的配对。\par
+均匀性 $U$ 是所有不同图像单位向量的 $\exp(-2\|z_i-z_j\|^2)$ 的均值再取自然对数，越低越均匀。距离比 $R$ 为类内平均余弦距离除以类间平均余弦距离，越低表示同类相对越紧。两项预测都要求 MAE 减 SimCLR 的差值为正。\par
+\startTB
+\tablecap{表 1　冻结检查点的同输入复核}
+\fontsize{10.4bp}{13.3bp}\selectfont
+\begin{tabularx}{\linewidth}{P{3.4cm}YYYY}\toprule\rowcolor{ice}
+验证集与检查点 & 均匀性 U & 类内距离 & 类间距离 & 距离比 R \\
+CIFAR · SimCLR & -0.398185 & 0.074991 & 0.101266 & 0.740534 \\
+CIFAR · MAE & -0.551011 & 0.124300 & 0.173496 & 0.716440 \\
+\midrule
+ImageNet · SimCLR & -0.660903 & 0.115555 & 0.168017 & 0.687761 \\
+ImageNet · MAE & -0.357739 & 0.082316 & 0.105559 & 0.779806 \\
+\bottomrule\end{tabularx}\stopTB
+\captext{下文 CIFAR 指 CIFAR-100，ImageNet 指固定的 ImageNet-mini 千类子集。特征维数均为 768。}
+\startTB
+\tablecap{表 2　按验证集独立判定}
+\fontsize{10.15bp}{13.0bp}\selectfont
+\begin{tabularx}{\linewidth}{P{2.95cm}YYYYY}\toprule\rowcolor{ice}
+验证集 & 同类对 & 异类对 & H1a · \(\Delta\)U & H1b · \(\Delta\)R & 判定 \\
+CIFAR-100 & 177,000 & 17,820,000 & -0.152826 & -0.024095 & 均反驳 \\
+ImageNet-mini & 45,000 & 49,950,000 & +0.303164 & +0.092045 & 均支持 \\
+\bottomrule\end{tabularx}\stopTB
+两项预测均在 ImageNet-mini 得到支持，在 CIFAR-100 上同时被反驳。两个数据集中，距离比更低的检查点都有更大的类内绝对距离，但类间距离的相对增幅更大。单独看类内距离会漏掉后一个变化。\par
+这两项排序也没有预测线性探针的高低。CIFAR-100 上 SimCLR 的验证 Top-1 高 9.68 个百分点，ImageNet-mini 上 MAE 高 3.01 个百分点。两套检查点的预训练来源和预算不同，不能把反转单独归因于损失函数。\par
+\secB{判定边界}
+H1 的正负界限为 $\pm 10^{-6}$。下页 H3 与 H4 使用各包方向容差。正向超过界限时支持，反向超过时反驳，落在界限内或边界上时证据不足。判定取未舍入数值。数值容差只用于排除重复推理误差。单种子对照无法估计跨次训练的波动。\par
+\captext{复核依据　\href{https://github.com/Truman-min-show/ssl-representation-lab/blob/714e813d516658f02f94ed785c11080a21be5368/hypotheses.md}{训练前原文}　·　\href{https://github.com/Truman-min-show/ssl-representation-lab/blob/main/audit/cf-raw.json}{CIFAR-100 冻结复核}　·　\href{https://github.com/Truman-min-show/ssl-representation-lab/blob/main/audit/im04-raw.json}{ImageNet-mini 冻结复核}}
+\newpage
+\pdfbookmark[1]{H2–H4 · 线性探针与低秩适配}{page2}
+\secA{二、同一检查点内的表征变化}
+每个实验包按相同验证图像，将末轮特征与本包原始特征配对。方向漂移 $D$ 等于 1 减去平均配对余弦相似度。$N$ 表示原始尺度上的平均范数。令两次冻结推理的方向与相对范数误差为 $d_0$ 和 $n_0$，相应容差取 $10^{-6}$ 和两倍实测误差中的较大值。\par
+\secB{H2　冻结骨干后是否保持稳定}
+\startTB
+\tablecap{表 3　独立重提的 LP 特征与同源 raw 对照}
+\fontsize{9.6bp}{12.3bp}\selectfont
+\begin{tabularx}{\linewidth}{P{3.4cm}YYrYY}\toprule\rowcolor{ice}
+实验包 & $d_0$ & $n_0$ & LP 漂移 & 相对范数误差 & H2 \\
+CIFAR · SimCLR & 0 & 0 & 0.000000 & 0.000000 & 支持 \\
+CIFAR · MAE & 0 & 0 & 0.000000 & 0.000000 & 支持 \\
+\midrule
+ImageNet · SimCLR & 2.22e-16 & 0 & 0.000000 & 0.000000 & 支持 \\
+ImageNet · MAE & 0 & 0 & 0.000000 & 0.000000 & 支持 \\
+\bottomrule\end{tabularx}\stopTB
+四组线性探针只训练分类头，末轮独立提取验证特征。方向漂移和平均范数的相对误差均在容差内。两项均值达标本身不能证明每个样本都未改变。\par
+\secB{H3 与 H4　低秩适配是否改变表征，更高的秩是否改变得更多}
+\startTB
+\tablecap{表 4　漂移差及按秩分列的判定}
+\fontsize{9.6bp}{12.3bp}\selectfont
+\begin{tabularx}{\linewidth}{P{3.4cm}YYYYY}\toprule\rowcolor{ice}
+实验包 & R8 \(-\) LP & R16 \(-\) LP & H3 & R16 \(-\) R8 & H4 \\
+CIFAR · SimCLR & +0.436997 & +0.489700 & 均支持 & +0.052704 & 支持 \\
+CIFAR · MAE & +0.527155 & +0.535677 & 均支持 & +0.008522 & 支持 \\
+\midrule
+ImageNet · SimCLR & +0.417276 & +0.431992 & 均支持 & +0.014716 & 支持 \\
+ImageNet · MAE & +0.628767 & +0.657053 & 均支持 & +0.028286 & 支持 \\
+\bottomrule\end{tabularx}\stopTB
+H3 要求同包 H2 通过，并分别检验两个秩的漂移是否超过 LP。八个对照均支持。H4 比较同一注入位置、缩放和预算下的 R16 与 R8，两个秩各自独立训练。\par
+四个对照的漂移差均为正，对应 H4 获得支持。CIFAR-100 的 SimCLR 差值最大，达到 +0.052704。该数据集的 MAE 差值最小，为 +0.008522。ImageNet-mini 的 SimCLR 虽多漂移 0.014716，末轮验证准确率却低 0.21 个百分点。漂移的方向判据与分类得分的变化须分别解释。\par
+\secB{证据范围}
+判定只使用验证集。测试集、验证峰值和二维投影均不参与。ImageNet-mini 的 SimCLR 使用 Q、V 分别注入及 FP16 混合精度，其余三包使用联合 QKV 和 FP32。各包保留实际设置，随机初始化监督基线没有预训练参照，不参与判定。\par
+\captext{复算　\href{https://github.com/Truman-min-show/ssl-representation-lab/blob/main/audit/validation.md}{公开核验记录}　·　\href{https://github.com/Truman-min-show/ssl-representation-lab/blob/main/report/run-sources.md}{逐项来源}　·　\href{https://github.com/Truman-min-show/ssl-representation-lab/blob/main/audit/rank.csv}{四组秩差}}
+\end{document}

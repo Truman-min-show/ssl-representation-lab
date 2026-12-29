@@ -8,6 +8,26 @@
 
 **[先查 #13 协调表与最新回复](https://github.com/Truman-min-show/ssl-representation-lab/issues/13#issuecomment-8174194735)**。01 也会帮忙做实验。开跑、接手、暂停、完成均按[运行编号交接](docs/github.md#实验协调)。维护者本机在线时，每 30 分钟检查 PR、分支、Issue 和已接手的实验，合格 PR 直接合并。协调以最新回复为准，不必等巡检。
 
+## 实验结果与复核入口
+
+[文献综述](review/literature.md) · [实验报告](report/experiment.md) · [假设校验](audit/validation.md) · [运行来源](report/run-sources.md) · [单栏 LaTeX 与编译说明](report/latex/README.md)
+
+**已核对 18 项独立实验。** 两个数据集各有 2 份预训练检查点 × 4 种状态和 1 项随机初始化基线。[运行总表](audit/observed.csv)按编号去重，记录原分工、实际执行者、训练版本、指标和证据位置。[四组秩差](audit/rank.csv)和[测试正误配对](audit/test-pairs.csv)分别回答方向变化与分类变化的问题。补充分析见[主方向与分类头重拟合](audit/probe-axes.md)、[逐图预测与跨模型相似性](audit/cka.md)和[同图分辨率对照](audit/resolution.md)。
+
+从仓库根目录运行以下命令即可复算公开统计，无需权重和图像。曲线、谱、距离与投影的重绘条件见[复核说明](audit/README.md)。训练、预检和不同方法的切换见[运行说明](docs/run.md)。
+
+```sh
+python audit/verify_validation.py
+python audit/compare.py
+python audit/test_comparison.py
+python audit/verify_baselines.py
+python audit/plot_probe.py
+python audit/plot_resolution.py
+python audit/plot_cka.py
+```
+
+独立实验保留在 `contributions/`，没有回填后发版本锁。GitHub Actions 中的统一包计数只统计 `inbox/`，查看实际进度请以[运行来源表](report/run-sources.md)及 [#13 的后续回复](https://github.com/Truman-min-show/ssl-representation-lab/issues/13)为准。
+
 ## 先找编号，再看第一步
 
 **可以直接协作。** 组内可自行调整技术路线，无需再问老师。编号代表主责，允许跨目录补位。已有结果按[独立成果](docs/submit.md#独立成果)先交，不必为了格式重跑。本轮先完成综述、实验报告和假设校验。
