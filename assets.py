@@ -7,7 +7,12 @@ import tarfile
 from collections import defaultdict
 from pathlib import Path
 
+from sources.check_candidates import CHECKSUMS, slip_state
+from sources.cifar_split import clean_cifar
+from sources.import_im04 import PackedImages, scan_im04
+
 MAE = "78f46071f3e02ef39b9686a54c69b2f36c9d7f2c57f3ea5ca9ffc2d62ce4c3ba"
+SIMCLR = CHECKSUMS["slip-simclr"]
 SPLITS = ("train", "val", "test")
 
 
@@ -64,6 +69,8 @@ def scan(dataset, root):
         names, records, buffers = cifar(root)
         count, size = 100, 600
     elif dataset == "im":
+        if (root / "images.tar").is_file():
+            return scan_im04(root)
         names = sorted(p.name for p in root.iterdir() if p.is_dir())
         count, size = 1000, 100
         if len(names) != count:
@@ -81,6 +88,8 @@ def scan(dataset, root):
             r[1] for r in records) != {i: size for i in range(count)}:
         raise ValueError("check classes and per-class counts")
     index = dict(dataset=dataset, seed=42, classes=names, splits=partition(records))
+    if dataset == "cf":
+        index["splits"] = clean_cifar(index["splits"], buffers)
     return index, buffers
 
 
@@ -114,7 +123,9 @@ class Samples:
         from PIL import Image
         import io
         sid, label, sha = self.rows[i]
-        if self.buffers:
+        if isinstance(self.buffers, PackedImages):
+            image = Image.open(io.BytesIO(self.buffers.read(sid, sha)))
+        elif self.buffers:
             import numpy as np
             part, num = sid.split("/")
             start = int(num) * 3074 + 2
@@ -146,8 +157,8 @@ def load_backbone(source, config):
         raise ValueError(source)
     if source != "random":
         expected = config["weights"][source]
-        approved = MAE if source == "mae" else None  # pending source review
-        if not approved or approved != expected:
+        approved = MAE if source == "mae" else SIMCLR
+        if approved != expected:
             raise ValueError("unapproved checkpoint")
         path = config["paths"][source]
         if file_hash(path) != expected:
@@ -158,7 +169,11 @@ def load_backbone(source, config):
         torch.random.default_generator.manual_seed(42)
         model = timm.create_model("vit_base_patch16_224", pretrained=False,
                                   num_classes=0, global_pool="token")
-    if source != "random":
+    if source == "simclr":
+        # Meta's pure SimCLR checkpoint contains the encoder, projector and optimizer.
+        # The restricted reader checks SIMCLR_VITB16 at epoch 25 and keeps only module.visual.
+        model.load_state_dict(slip_state(path), strict=True)
+    elif source == "mae":
         from safetensors.torch import load_file
         model.load_state_dict(load_file(str(path)), strict=True)
     model.eval()

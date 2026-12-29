@@ -57,9 +57,10 @@ def describe(job, run_id, model, data):
     method = model.method
     cfg = job.cfg
     recipe = None if method == "raw" else cfg["lora" if model.lora else method]
-    command = (f"python train.py run --packet-id {job.packet} --operator {job.operator}"
+    action = "trial" if job.lock.get("mode") == "trial" else "run"
+    command = (f"python train.py {action} --packet-id {job.packet} --operator {job.operator}"
                f" --device {job.device.type} --workers {job.workers}")
-    return dict(id=run_id, synthetic=job.synthetic, operator=job.operator,
+    return dict(id=run_id, synthetic=job.synthetic, operator=job.operator, mode=action,
                 release_commit=job.release_commit, lock_sha256=fingerprint(job.lock),
                 command="python train.py smoke" if job.synthetic else command,
                 seed=cfg["seed"], feature_dim=cfg["feature_dim"], n_classes=data.classes,

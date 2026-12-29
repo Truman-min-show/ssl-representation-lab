@@ -6,11 +6,13 @@
 
 **项目协作统一在 GitHub。** [Issues](https://github.com/Truman-min-show/ssl-representation-lab/issues) 记录分工确认、调整、问题与决定，[Pull Requests](https://github.com/Truman-min-show/ssl-representation-lab/pulls) 提交所有文件并跟进修改。微信群只发入口和提醒，不收作业、进度或截图。先读 [提交步骤](docs/github.md)，再点下方编号。
 
+**[先查 #13 协调表与最新回复](https://github.com/Truman-min-show/ssl-representation-lab/issues/13#issuecomment-8174194735)**。01 也会帮忙做实验。开跑、接手、暂停、完成均按[运行编号交接](docs/github.md#实验协调)。维护者本机在线时，每 30 分钟检查 PR、分支、Issue 和已接手的实验，合格 PR 直接合并。协调以最新回复为准，不必等巡检。
+
 ## 先找编号，再看第一步
 
-**这是建议分工，可协商调整。** 本轮暂不准备 PPT 和课堂汇报。全组共写一份实验报告，每个实验包只交一次数据、图表和一段解读。文献综述、实验报告、假设校验先分开写，提交时按要求组合。
+**可以直接协作。** 组内可自行调整技术路线，无需再问老师。编号代表主责，允许跨目录补位。已有结果按[独立成果](docs/submit.md#独立成果)先交，不必为了格式重跑。本轮先完成综述、实验报告和假设校验。
 
-每人先把原论文的关键发现、证据位置和适用范围整理成 250～400 字，通过 PR 提交 `notes/XX.md`，05 从 main 取稿，XX 换成两位编号。**不用等综述写完才开始准备实验。** 首份 PR 即确认分工，需调整先开 Issue，点击编号看任务卡和文件范围。
+每人先把原论文的关键发现、证据位置和适用范围整理成 250～400 字，通过 PR 提交 `notes/XX.md`，05 从 main 取稿，XX 换成两位编号。**不用等综述写完才开始准备实验。** 首份 PR 即确认分工，调整可在 PR 或 Issue 说明，点击编号看任务卡和文件范围。
 
 | 编号 | 现在可以开始 | 后续交接 |
 |---|---|---|
@@ -43,8 +45,8 @@ flowchart TD
   I --> J
 ```
 
-- 01 在看到正式结果前提交 `hypotheses.md`。03 核对后在主分支发布 `lock.json` 和 `docs/run.md`。实验负责人先准备文献、核对输入，等统一版本和预检通过后再按本人授权运行。
-- 五个包各交一份结果文件、对应图表及 [100～200 字解读](docs/handoff.md)。五包合入 main 后，从成功的 Actions 运行下载 `experiment-summary`，或本地运行 `node merge.mjs`。01 与 11 共用这份总表。
+- 01 保留原始假设。03 维护统一工程和锁。已有结果可先交，单包准备好即可在本人授权下独立验证，无需等待其他四包。
+- 选择统一汇总时，五个包各交一份结果文件、对应图表及 [100～200 字解读](docs/handoff.md)。五包合入 main 后，从成功的 Actions 运行下载 `experiment-summary`，或本地运行 `node merge.mjs`。01 与 11 共用这份总表。
 - 用 [交接模板](docs/handoff.md) 核对谁写哪一段、引用哪张表。实验报告先独立成稿，若最后合交，可以直接作为综述后的实验部分。内部拆成四部分不代表指定了四个独立文件。
 
 ## 提交方式
@@ -53,13 +55,13 @@ flowchart TD
 
 可以把仓库链接和自己的编号交给常用开发助手。参考指令如下。
 
-> 我是第 XX 号，请先读 main 分支的 AGENTS.md、docs/github.md、我的任务卡和 docs/handoff.md。核对已有进展，完成可以独立开展的工作并自检。对外提交和正式训练等我授权。最后只列出已交付文件和仍缺的输入。
+> 我是第 XX 号。先同步小组 main，读 AGENTS.md 和任务卡。先查 #13 最新记录、同包 PR 和分支，确认运行 ID 未重复。按已有授权直接推进，主动帮忙解决接口和依赖问题，技术选择由组内决定。优先复用现有成果，完成能做的部分再汇报。
 
 ## 03 · 训练与预检
 
-**当前可做设备和接口预检，尚未开放正式训练。** 先按[运行说明](docs/run.md)安装环境。用 `python train.py list` 查包名，`python train.py smoke --packet-id cf_mae` 用合成小样例测试端到端流程，`python train.py device --device cuda` 检查完整 ViT-B/16 的梯度与冻结状态。预检不会提交实验结果。
+**先看[运行说明](docs/run.md)。** 04、06、10 优先用 [04 千类子集](tools/im04/README.md)，不要重新划分。SimCLR 采用 Meta 发布的纯 SimCLR ViT-B/16。已有结果在 PR 里注明数据版本、实际配置、指标和证据。
 
-待 [#13](https://github.com/Truman-min-show/ssl-representation-lab/issues/13) 的数据和权重来源、[CIFAR 划分复核](status/03.md)落实，且主分支发布 `lock.json` 后，按[五包命令表](docs/run.md#按包运行)切换实验。训练、续跑、末轮测试、分析和导出均经 `train.py`。只运行自己获准的包。
+用 `python train.py list` 看任务，`preflight` 做输入预检。单包独立实验用 `trial`，统一锁发布后用 `run` 生成自动汇总包。先核对[组内进度](https://github.com/Truman-min-show/ssl-representation-lab/issues/13)，避免重复训练。
 
 ## 本地命令
 

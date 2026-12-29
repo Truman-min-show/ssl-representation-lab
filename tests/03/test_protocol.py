@@ -15,6 +15,36 @@ from training.audit import overlaps, require_clean_cf, swap_budget
 
 
 class ProtocolTests(unittest.TestCase):
+    def test_compat_versions_must_match_as_a_pair(self):
+        installed = dict(line.split("==") for line in p.read(p.ROOT / "requirements.txt").splitlines()
+                         if "==" in line and not line.startswith("#"))
+        with patch.object(p.metadata, "version", side_effect=installed.__getitem__):
+            p.versions()
+            p.versions(allow_compat=True)
+            installed["torch"] = "2.6.0+cu118"
+            with self.assertRaisesRegex(ValueError, "torch"):
+                p.versions(allow_compat=True)
+            installed["torchvision"] = "0.21.0+cu118"
+            p.versions(allow_compat=True)
+            with self.assertRaisesRegex(ValueError, "torch"):
+                p.versions()
+            for package, wrong in (("torch", "2.6.0+cpu"), ("torchvision", "0.21.0+cu124"),
+                                   ("numpy", "0.0.0")):
+                with self.subTest(package=package), patch.dict(installed, {package: wrong}):
+                    with self.assertRaises(ValueError):
+                        p.versions(allow_compat=True)
+
+    def test_only_trial_and_preflight_enable_compat(self):
+        packet = ["--packet-id", "im_mae"]
+        selection = [*packet, "--operator", "06"]
+        for action, args in (("preflight", packet), ("trial", selection), ("run", selection),
+                             ("export", selection), ("candidate", []), ("smoke", []), ("device", [])):
+            with self.subTest(action=action), patch.object(train, "published_lock", return_value=({}, "")), \
+                    patch.object(p, "expected_lock"), patch.object(train, "versions", side_effect=StopIteration) as check:
+                with self.assertRaises(StopIteration):
+                    train.main([action, *args])
+                check.assert_called_once_with(allow_compat=action in ("trial", "preflight"))
+
     def test_five_packets_and_eighteen_runs(self):
         table = p.plan()
         self.assertEqual(len(table), 5)

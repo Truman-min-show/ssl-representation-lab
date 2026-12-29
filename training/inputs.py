@@ -25,8 +25,10 @@ class Inputs:
 
 
 def local_config(private, lock):
-    return dict(lock, roots={"cf": private / "cf.tar.gz", "im": private / "im"},
-                paths={"mae": private / "mae.safetensors", "simclr": private / "simclr.safetensors"})
+    im04 = private / "im04" / "imagenet-mini"
+    return dict(lock, roots={"cf": private / "cf.tar.gz",
+                             "im": im04 if (im04 / "images.tar").is_file() else private / "im"},
+                paths={"mae": private / "mae.safetensors", "simclr": private / "simclr_base_25ep.pt"})
 
 
 def verify_index(ds, index, expected):

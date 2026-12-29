@@ -1,0 +1,49 @@
+{
+  "protocol": "01 hypothesis v1.0",
+  "source_commit": "b561d9649dd4e250ac4024e348a8c3249a169b5a",
+  "scope": "im04 validation only, raw encoders, no optimization",
+  "operator": "01",
+  "split_sha256": "988fc2da4f156d5c4d5fdb15a299e2040fadf8c5be4c8279fba6c8403056ccdc",
+  "n_val": 10000,
+  "n_intra": 45000,
+  "n_inter": 49950000,
+  "feature_dim": 768,
+  "seed": 42,
+  "precision": "fp32",
+  "batch": 16,
+  "block_size": 512,
+  "im_mae_calibration": {
+    "d0": 0,
+    "epsilon_D": 0.000001,
+    "epsilon_N": 0.000001,
+    "n0": 0
+  },
+  "im_simclr_calibration": {
+    "d0": 0,
+    "n0": 0,
+    "epsilon_D": 0.000001,
+    "epsilon_N": 0.000001
+  },
+  "simclr": {
+    "norm_mean": 47.34791388413244,
+    "intra_l2": 22.521486312672916,
+    "inter_l2": 27.287796419637196,
+    "intra_cos": 0.11555528367797432,
+    "inter_cos": 0.16801653943199515,
+    "uniformity": -0.6609030744042759,
+    "ratio_cos": 0.6877613600936319
+  },
+  "mae": {
+    "norm_mean": 16.90992758885164,
+    "intra_l2": 6.351986809354712,
+    "inter_l2": 7.27730593531425,
+    "intra_cos": 0.0823155923337489,
+    "inter_cos": 0.10555901361515466,
+    "uniformity": -0.3577394718943486,
+    "ratio_cos": 0.7798063804750369
+  },
+  "mae_minus_simclr": {
+    "uniformity": 0.30316360250992724,
+    "ratio_cos": 0.09204502038140505
+  }
+}

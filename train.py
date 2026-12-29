@@ -21,20 +21,21 @@ def parse(argv=None):
         ("device", "one synthetic step per method on a full-size ViT-B/16"),
         ("preflight", "check local assets and actual loaded CLS, no training"),
         ("candidate", "verify all sources and build a private lock candidate"),
+        ("trial", "train one authorized packet with checked inputs for private review"),
         ("run", "preflight, train, test, analyze and export with the published lock"),
         ("export", "rebuild evidence from completed private runs, no training"),
     ):
         sub = actions.add_parser(name, help=help_text)
-        if name in ("run", "export", "preflight", "smoke"):
+        if name in ("trial", "run", "export", "preflight", "smoke"):
             sub.add_argument("--packet-id", "--packet_id", choices=plan(), required=name != "smoke")
-        if name in ("run", "export"):
+        if name in ("trial", "run", "export"):
             sub.add_argument("--operator", required=True, choices=[f"{i:02}" for i in range(1, 12)])
             sub.add_argument("--workers", type=int, default=0)
-        if name in ("run", "export", "preflight", "candidate", "audit-cf"):
+        if name in ("trial", "run", "export", "preflight", "candidate", "audit-cf"):
             sub.add_argument("--private", type=Path, default=ROOT / "private")
         if name not in ("list", "digests", "audit-cf"):
             sub.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
-        if name == "run":
+        if name in ("trial", "run"):
             sub.add_argument("--resume", action="store_true", help="continue from the latest saved epoch")
     return p.parse_args(argv)
 
@@ -62,11 +63,12 @@ def main(argv=None):
         return
     if args.action in ("run", "export"):
         lock, release = published_lock()
+    if args.action in ("trial", "run", "export"):
         require(args.workers >= 0, "workers must be nonnegative")
     if args.action == "candidate":
         from training.protocol import expected_lock
         expected_lock()
-    versions()
+    versions(allow_compat=args.action in ("trial", "preflight"))
     if args.action in ("smoke", "candidate", "run", "export"):
         check_node()
     os.environ["CUBLAS_WORKSPACE_CONFIG"] = ":4096:8"
@@ -75,12 +77,15 @@ def main(argv=None):
     if args.action == "smoke":
         from training.smoke import smoke
         return smoke(args.packet_id, device)
+    if args.action == "trial":
+        from training.trial import run_trial
+        return run_trial(args, device)
     from training.preflight import candidate, check_inputs, device_check
     if args.action == "device":
         return device_check(device)
     if args.action == "preflight":
         check_inputs(args.packet_id, args.private, device)
-        print("Input preflight only. A published lock is still required to train.")
+        print("Input preflight only. A published lock is required for run/export.")
         return
     if args.action == "candidate":
         return candidate(args.private, device)

@@ -1,14 +1,14 @@
 {
   "cf": {
     "source": "https://www.cs.toronto.edu/~kriz/cifar.html",
-    "preview_sha256": "113f8611f5818fca8ff8ae90e6ac74192458679ca999795a6e8a0fd2a43d1aea",
-    "split_sha256": null,
-    "review": null
+    "split_sha256": "f45462086d69ec8931bb4c91c64684e1043e20621731f74d098c98e04ed634dc",
+    "review": "https://github.com/Truman-min-show/ssl-representation-lab/issues/13#issuecomment-8174194735"
   },
   "im": {
-    "source": "ILSVRC2012 train / im-mini-v1",
-    "split_sha256": null,
-    "review": null
+    "source": "mlnomad/imagenet-1k-224 train / im04",
+    "revision": "d9e99f3b3b356abef801094154a0595729ac0818",
+    "split_sha256": "988fc2da4f156d5c4d5fdb15a299e2040fadf8c5be4c8279fba6c8403056ccdc",
+    "review": "https://github.com/Truman-min-show/ssl-representation-lab/issues/13#issuecomment-8174194735"
   },
   "mae": {
     "source": "timm/vit_base_patch16_224.mae",
@@ -17,9 +17,9 @@
     "review": "https://huggingface.co/timm/vit_base_patch16_224.mae/blob/9085cfddecbe125d73b95d25b7d4eb4832f216fa/model.safetensors"
   },
   "simclr": {
-    "source": null,
-    "revision": null,
-    "sha256": null,
-    "review": null
+    "source": "https://dl.fbaipublicfiles.com/slip/simclr_base_25ep.pt",
+    "revision": "SIMCLR_VITB16-YFCC15M-25ep",
+    "sha256": "c597f769357088924f8f88718c7964084e66495d0045eff1adc0b018007397c4",
+    "review": "https://github.com/Truman-min-show/ssl-representation-lab/pull/12"
   }
 }

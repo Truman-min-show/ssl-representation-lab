@@ -15,8 +15,35 @@ test('Empty, one packet, all packets, missing proof and incompatible versions',a
   const env={...process.env};for(const k of ['GITHUB_OUTPUT','GITHUB_STEP_SUMMARY','GIT_DIR','GIT_WORK_TREE','GIT_INDEX_FILE'])delete env[k];
   execFileSync('git',['init','--quiet'],{cwd:dir,env});
   for(let i=1;i<=11;i++)put('tasks/'+String(i).padStart(2,'0')+'.md','test');
-  const run=(ok=true)=>{const r=spawnSync(process.execPath,['check.mjs'],{cwd:dir,env,encoding:'utf8'});assert.equal(r.status,ok?0:1,r.stdout+r.stderr);};
+  const run=(ok=true)=>{const r=spawnSync(process.execPath,['check.mjs'],{cwd:dir,env,encoding:'utf8'});assert.equal(r.status,ok?0:1,r.stdout+r.stderr);return r.stdout;};
   run();
+  await t.test('Independent plots remain separate from packet evidence',()=>{
+    const git=(...args)=>execFileSync('git',args,{cwd:dir,env,encoding:'utf8'});
+    const names=['tsne','umap','curve','spectrum','stats','head_spectrum'];
+    const plots=names.map(name=>'contributions/01/'+name+'.png');
+    plots.push('contributions/09/im-04/R8_trial/curve.png',
+               'contributions/10/stats.png','contributions/11/umap.png');
+    for(const f of plots)put(f,'synthetic');
+    const visible=git('ls-files','--others','--exclude-standard','-z','--','contributions').split('\0').filter(Boolean);
+    assert.deepEqual(visible.sort(),plots.sort());
+    const progress=run();
+    assert.match(progress,/独立成果目录编号 01、09、10、11/);
+    assert.match(progress,/已收到 0\/5 包/);
+    for(const f of ['contributions/00/curve.png','contributions/12/curve.png',
+                    'contributions/4/tsne.png','contributions/04/bad.dir/umap.png',
+                    'contributions/04/private/curve.png','contributions/04/sample.png']){
+      put(f,'synthetic');
+      git('add','--force','--',f); // CI must reject even forcibly tracked files.
+      run(false);
+      git('rm','--cached','--quiet','--',f);
+      fs.unlinkSync(path.join(dir,f));
+    }
+    const oversized=path.join(dir,plots[0]);
+    fs.truncateSync(oversized,5*1024*1024+1);
+    run(false);
+    fs.unlinkSync(oversized);
+    run();
+  });
   put('notes/1.md','bad number');run(false);fs.unlinkSync(path.join(dir,'notes/1.md'));
   put('notes/01.md','valid');run();
   const hash='a'.repeat(64), ds={split_sha256:hash,n_val:128};
@@ -40,6 +67,8 @@ test('Empty, one packet, all packets, missing proof and incompatible versions',a
     if(docs.length===1)run();
   }
   run();
+  const disallowed='evidence/'+docs[0].packet+'/'+docs[0].runs[0].id+'/curve.png';
+  put(disallowed,'synthetic');run(false);fs.unlinkSync(path.join(dir,disallowed));
   // All six distinct pairs of the four unit vertices have squared distance 8/3.
   await t.test('Uniformity accepts a regular tetrahedron and both endpoints, rejects outliers',()=>{
     const points=[[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]].map(p=>p.map(v=>v/Math.sqrt(3)));

@@ -1,8 +1,10 @@
 # 03 · 统一训练、提取和交接
 
-**当前为预检版。** 上游尚未发布 `lock.json`。现在可运行 `list`、`smoke`、`device` 和有条件的本地输入预检。正式训练、正式导出和生成版本锁仍受限。待确认项及复核记录见 [03 交接](../status/03.md) 与 [#13](https://github.com/Truman-min-show/ssl-representation-lab/issues/13)。无需为测试手填摘要。
+**按包推进。** 请先看[协调表和最新回复](https://github.com/Truman-min-show/ssl-representation-lab/issues/13#issuecomment-8174194735)。已有实验直接按[独立成果](submit.md#独立成果)提交。仅检查环境和输入用 `preflight`。新实验按本人授权用 `trial`，无需等全组锁。`run` 和 `export` 专供发布统一锁后的汇总包。
 
 ## 先跑小样例
+
+使用 V100 兼容环境时，跳到下方的「V100 兼容安装」，跳过默认安装和 `smoke`。
 
 在仓库根目录使用 Git、Node.js 22+ 和 64 位 Python 3.11。Windows 可用 `py -3.11 -m venv .venv`，在 PowerShell 执行 `.\.venv\Scripts\Activate.ps1`。Linux 可用 `python3.11 -m venv .venv` 和 `source .venv/bin/activate`。以下命令在激活的环境内运行。
 
@@ -24,19 +26,51 @@ python train.py smoke --packet-id cf_mae
 
 第一次 UMAP 会编译数值内核。单个小批次成功不能保证长时间训练的显存、磁盘和总耗时满足要求。默认 `--workers 0`，尤其在 Windows 上可避免多个进程复制整份 CIFAR 缓冲区。CPU 线程过多时可在启动前限制 OMP、MKL 和 OpenBLAS 线程数。
 
+### V100 兼容安装
+
+仅 `preflight` 和 `trial` 额外接受以下 CUDA 11.8 组合。Linux 下在仓库根目录新建独立环境，保留其余依赖的固定版本。
+
+```sh
+python3.11 -m venv private/v100-env
+. private/v100-env/bin/activate
+python -m pip install torch==2.6.0+cu118 torchvision==0.21.0+cu118 --index-url https://download.pytorch.org/whl/cu118
+sed -E '/^torch(vision)?==/d' requirements.txt > private/v100-env/requirements-v100.txt
+python -m pip install -r private/v100-env/requirements-v100.txt
+python -m pip check
+python -c "from training.protocol import versions; versions(allow_compat=True)"
+```
+
+准备好材料后，先按「单包独立实验」中的命令检查真实输入。独立实验的 `review/summary.json` 会记录实际软件版本。统一发布、`run` 和 `export` 仍使用默认环境。
+
 ## 准备本地材料
 
 以 [08 的来源说明](sources.md) 为准。`private/` 只放在本机，禁止上传。使用其他磁盘时给预检、运行和导出传相同的 `--private` 目录，其中仍按下列名称组织资源。08 的索引生成命令默认写入仓库的 `private/`，换盘时一并保存原始索引，勿用文本编辑器重排。
 
 | 需要的包 | 本地准备与核对 |
 |---|---|
-| `cf_mae`、`cf_simclr`、`random` | 从 [CIFAR 官方页](https://www.cs.toronto.edu/~kriz/cifar.html) 取 **CIFAR-100 binary** 为 `private/cf.tar.gz`。运行 `python assets.py cf private/cf.tar.gz` 和 `python train.py audit-cf`。索引为 `private/cf.json`。合并官方两区后重划。旧划分仅限预检，等待 08 统一修订。 |
-| `im_mae`、`im_simclr`、`random` | 按 08 的说明从获准 ILSVRC2012 训练集抽取千类子集，或采用组内确认的课程指定版本。用 `python assets.py im private/im` 生成 `private/im.json`。不可替换为百类 miniImageNet。实测摘要待复核。 |
+| `cf_mae`、`cf_simclr`、`random` | 从 [CIFAR 官方页](https://www.cs.toronto.edu/~kriz/cifar.html) 取 CIFAR-100 binary 为 `private/cf.tar.gz`。重新运行 `python assets.py cf private/cf.tar.gz` 和 `python train.py audit-cf`。核对新版摘要，不要混用旧索引。 |
+| `im_mae`、`im_simclr`、`random` | 按 [04 说明](../tools/im04/README.md) 在有使用权的环境复现，已有三件套可直接复核。执行 `python assets.py im private/im04/imagenet-mini` 生成统一格式的 `private/im.json`，保留原划分。 |
 | `cf_mae`、`im_mae` | 将 [timm/vit_base_patch16_224.mae 固定版本](https://huggingface.co/timm/vit_base_patch16_224.mae/blob/9085cfddecbe125d73b95d25b7d4eb4832f216fa/model.safetensors) 的编码器存为 `private/mae.safetensors`，遵守模型卡使用条件。 |
-| `cf_simclr`、`im_simclr` | 同源 HF/timm 标识或作者直链获准结论、加载器和实际文件名均待确认。当前 08 的正式入口拒绝 SimCLR。不得给外部文件改名冒充。 |
+| `cf_simclr`、`im_simclr` | 将 [Meta 纯 SimCLR 文件](https://dl.fbaipublicfiles.com/slip/simclr_base_25ep.pt) 存为 `private/simclr_base_25ep.pt`。加载器按固定摘要、模型标记和参数严格匹配。 |
 | `random` | 需要两份数据，无需下载预训练权重。从随机状态开始监督训练。 |
 
-按 [#15 的评审意见](https://github.com/Truman-min-show/ssl-representation-lab/pull/15#issuecomment-8161053681)，02、07、10 请勿各自调整划分。08、03 在同版代码上分别从原始压缩包重建索引，比较 `audit-cf` 输出。须有 60,000 个不同 ID、100 类，`per_class` 的训练、验证、测试数依次为 480、60、60。`pixels.across` 和 `train_only_feasibility.same_label_exchanges` 都应为 0，前者检查跨集重复，后者检查是否仍有重复组成员留在验证集或测试集。两边 `split_sha256` 一致后，08 更新来源说明，03 更新来源登记。只在 GitHub 记录摘要和计数。
+按 [#15 的评审意见](https://github.com/Truman-min-show/ssl-representation-lab/pull/15#issuecomment-8161053681)，02、07、10 请勿各自调整划分。08、03 在同版代码上分别从原始压缩包重建索引，比较 `audit-cf` 输出。须有 60,000 个不同 ID、100 类，`per_class` 的训练、验证、测试数依次为 480、60、60。`pixels.across` 和 `train_only_feasibility.same_label_exchanges` 都应为 0，前者检查跨集重复，后者检查是否仍有重复组成员留在验证集或测试集。01 已在两个环境重建相同索引。08、03 复核时直接对照 `config/sources.json` 标注的摘要。只在 GitHub 记录摘要和计数。
+
+## 单包独立实验
+
+先查 [#13 的最新回复](https://github.com/Truman-min-show/ssl-representation-lab/issues/13)，按[交接步骤](github.md#实验协调)登记并刷新。若包内已有运行请勿直接启动整包。下面以 02 为例。下方第一条命令仅作输入检查。其他包替换包名和实际执行编号。正在运行时不要切分支或修改配置。
+
+```sh
+python train.py preflight --packet-id cf_mae --device cuda
+```
+
+**以下命令会启动真实训练。** 确认本包全部运行 ID 均由自己执行且本人已授权后再使用。
+
+```sh
+python train.py trial --packet-id cf_mae --operator 02 --device cuda
+```
+
+`trial` 不需要 Node 或全组锁。只核对本包所需的索引与权重，使用与统一入口相同的训练、测试和分析模块。中断后使用同一版本、环境、目录和命令加 `--resume`。检查 `private/runs/<摘要前16位>/<包>/review/summary.json` 与其下的 `evidence/`，将允许公开的摘要和证据整理到 `contributions/XX/`。独立结果不能直接放入 inbox。已用其他实现完成的无需为了生成此目录重新训练。
 
 ## 按包运行
 
@@ -82,7 +116,7 @@ python train.py export --packet-id cf_mae --operator 02 --device cuda
 
 `python train.py digests` 只计算两个摘要。`training/protocol.py` 以 UTF-8 源文件字节为基础，将 CRLF 统一成 LF，按相对路径排序，以固定元数据写入无压缩 USTAR。`formula.tar` 包含训练、配置、数据模型、分析绘图、依赖、假设、协议、包与模板、合表程序。`release.tar` 另含回收检查和测试。`lock.json`、运行文档、进度、个人短稿和结果均不参与，避免自引用及其他组提交改变锁。
 
-先复核两个数据摘要和两份权重的来源、版本、使用条件及加载结果。08 需要完成认可的 SimCLR 加载支持，03 再更新[来源登记](../config/sources.json)和路径。如果只有直链，应先在小组 GitHub 记录课程方认可结论。CIFAR 的 `preview_sha256` 只供输入预检，正式索引与复核链接留空直至两边核对通过。候选和正式运行都会重查实际 RGB 字节，评审链接不能放行跨集重复。
+先复核数据摘要与权重的来源、版本、使用条件和加载结果。原作者直链可以直接登记。候选和运行均会核查实际输入。04 的 CSV 摘要用于验收归档，统一版本锁填写适配后 im.json 的实测摘要。
 
 所有条件满足后，`python train.py candidate --device cuda` 才会逐包检查输入并在 `private/candidate/` 写出两个归档与候选锁。复核归档和代码提交号，把正式源提交号补到本文，再以 PR 交 `lock.json`。训练端验证本地摘要、组内主分支锁和实际使用文件。更改算法、数据、配置或权重必须重新核对版本和已收结果。
 

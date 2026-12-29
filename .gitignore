@@ -44,3 +44,15 @@ summary/
 *.jpeg
 *.png
 !evidence/**/*.png
+!contributions/0[1-9]/**/tsne.png
+!contributions/0[1-9]/**/umap.png
+!contributions/0[1-9]/**/curve.png
+!contributions/0[1-9]/**/spectrum.png
+!contributions/0[1-9]/**/stats.png
+!contributions/0[1-9]/**/head_spectrum.png
+!contributions/1[01]/**/tsne.png
+!contributions/1[01]/**/umap.png
+!contributions/1[01]/**/curve.png
+!contributions/1[01]/**/spectrum.png
+!contributions/1[01]/**/stats.png
+!contributions/1[01]/**/head_spectrum.png

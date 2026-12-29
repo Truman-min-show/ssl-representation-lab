@@ -4,9 +4,17 @@
 
 从 [CIFAR-100 官方页](https://www.cs.toronto.edu/~kriz/cifar.html) 取得 binary 版，核对发布方 MD5 `03b5dce01913d631647c71ecec9e9cb8`。本地压缩包 SHA-256 为 `58a81ae192c23a4be8b1804d68e518ed807d710a4eb253b1f2a199162a40d8ec`。合并官方训练 50,000 张和测试 10,000 张，按细标签分层重划。100 类每类 600 张，每类训练 480、验证 60、测试 60，总数依次为 48,000、6,000、6,000。测试集留作最终评估，结果不可与沿用官方划分的数值直接比较。
 
-本地生成的 cf.json SHA-256 为 `113f8611f5818fca8ff8ae90e6ac74192458679ca999795a6e8a0fd2a43d1aea`，n_val 为 6000。03 请在自己的环境复核后再冻结。
+维护者按 03 在 #15、#16 的核验方法修订 08 的划分。旧摘要 `113f8611…` 仅用于追溯。先做原分层划分，再按不含两字节标签的 RGB 摘要找完全重复组。先验证集后测试集，按 ID 升序把重复样本换回训练集，换出同标签、RGB 唯一且按原种子哈希排序最小的训练样本。实测交换 12 次，保留全部原标签和样本。26 组重复（17 组标签冲突）都在训练集，跨集由 9 组降到 0。新 cf.json SHA-256 为 `f45462086d69ec8931bb4c91c64684e1043e20621731f74d098c98e04ed634dc`。
 
-## ImageNet-mini 的可复现抽样方案
+## 优先使用 04 的 ImageNet-mini
+
+04、06、10 使用同一份 [#17 复现工具](../tools/im04/README.md)。在有使用权的环境还原三份文件后运行 `python assets.py im private/im04/imagenet-mini`。若已持有 04 的归档，放在这个目录即可，不用重新下载。适配器验证三份文件摘要，核对归档成员、偏移、分片坐标、图像和像素摘要去重、千类各 80/10/10。逐张读取时核对字节。它保留原样本 ID、标签、训练/验证/测试归属，不解包、不再抽样。
+
+01 在独立环境复现 #17。六个源分片与 `images.tar`、`index.csv`、`source.json` 全部通过原摘要校验。共 1,000 类，训练、验证、测试分别为 80,000、10,000、10,000 张。适配后 `im.json` SHA-256 为 `988fc2da4f156d5c4d5fdb15a299e2040fadf8c5be4c8279fba6c8403056ccdc`。
+
+采用固定版本的 224×224 图像，只从训练集前六个分片中抽取，可能存在顺序偏差。以 0–999 数字标签为准，未核实语义映射时不推断类别名称。仅在有使用权时处理数据，公开可访问不代表获得再分发许可。不同执行者核对 `im.json` 与原 CSV 各自的摘要，勿混填。下列原图路线留作备选，不并入同一对照。
+
+## 备选 im-mini-v1
 
 08 在 [#11](https://github.com/Truman-min-show/ssl-representation-lab/pull/11) 已交付分层划分和数据入口。维护者补充下列 `im-mini-v1` 方案，供 03 冻结前复核。它是组内定义的子集，尚无真实数据划分摘要。若课程另发指定清单，以指定清单为准，不混用两套版本。
 
@@ -24,7 +32,7 @@
 ## 预训练骨干
 
 - MAE 采用 [timm 模型卡](https://huggingface.co/timm/vit_base_patch16_224.mae) 所列 ViT-B/16，CC BY-NC 4.0。ImageNet-1k 自监督预训练，目标是从可见图块重建被遮挡区域的像素，见 [MAE 原文](https://arxiv.org/abs/2111.06377)。[model.safetensors](https://huggingface.co/timm/vit_base_patch16_224.mae/blob/main/model.safetensors) 文件版本 9085cfd，发布 SHA-256 为 `78f46071f3e02ef39b9686a54c69b2f36c9d7f2c57f3ea5ca9ffc2d62ce4c3ba`。仅加载编码器，整图无掩码。
-- SimCLR 以同图双增强为正对、批内其他图像为负例进行对比学习。自然图像方案优先。[SLIP 发布表](https://github.com/facebookresearch/SLIP#vit-base) 与 [架构代码](https://github.com/facebookresearch/SLIP/blob/main/models.py) 对应 SIMCLR_VITB16，YFCC15M，25 轮。[候选文件](https://dl.fbaipublicfiles.com/slip/simclr_base_25ep.pt) 是作者直链。使用 timm 构造模型不能证明权重由 timm 发布。尚缺同源 HF/timm 公开版本或课程方对直链的认可，需核对权重使用条件，正式加载器继续拒绝该来源。不可替换成 MoCo v3、SLIP 联合目标或 ResNet。两套预训练数据和配方不同，不能把观测差异全部归因于目标函数。
+- SimCLR 选用 [SLIP 发布表](https://github.com/facebookresearch/SLIP#vit-base) 中纯 SimCLR ViT-B/16，YFCC15M 自然图像、25 轮。[作者直链](https://dl.fbaipublicfiles.com/slip/simclr_base_25ep.pt) 可直接用于本组方案，按发布方条件使用。不要混用 SLIP 联合模型、MoCo v3 或 ResNet。与 MAE 的训练数据和配方不同，不能把差异全部归因于目标。
 
 ### 自然图像 SimCLR 技术预检
 
@@ -36,7 +44,7 @@
 python -m sources.check_candidates slip-simclr private/simclr_base_25ep.pt
 ```
 
-仅对匹配上述摘要的文件执行受限加载。核对模型标记和 epoch，仅提取 `module.visual.` 下的骨干，排除投影头和优化器。150 个状态项严格匹配。用 224×224 合成 RGB 输入经 ImageNet 标准归一化，整图得到 196 个图块和 1 个 CLS，CLS 为 768 维、数值有限且重复推理一致。此预检不授权正式训练。后续若找到 HF/timm 发布版，须核对来源及骨干参数后再接入。若课程方允许使用原直链，仍须由 03 复验并冻结版本。
+加载器核对文件摘要后受限读取，检查模型标记和轮数，只取 module.visual 下的 150 个骨干状态项。实测 224×224 RGB 输入得到 197 个 768 维向量，CLS 有限且重复推理一致。
 
 ### 同源电镜备选预检（不接入正式实验）
 
@@ -57,12 +65,12 @@ python -m sources.check_candidates em-mae private/em-mae.pt
 
 ```bash
 python assets.py cf private/cf.tar.gz
-python assets.py im private/im
+python assets.py im private/im04/imagenet-mini
 python -m unittest discover -s tests/08 -v
 node check.mjs
 ```
 
-索引为紧凑 JSON，键排序、ASCII 转义、无尾换行。classes 下标即标签，cf 沿用官方 fine_label_names，im 按目录名排序。每行保存相对 ID、整数标签、记录或文件 SHA-256。cf 的 ID 由原分区和五位零基行号组成，im 用斜杠路径。拒绝重复 ID，未做视觉近重复检测。各类按 SHA-256(UTF-8("42/" + ID)) 排序，前十分之一验证、接下来十分之一测试、余下训练，各集合再按 ID 排序。每次构造重扫内容并比对摘要，建议复用数据集实例。
+索引为紧凑 JSON，键排序、ASCII 转义、无尾换行。classes 下标即标签，cf 沿用官方 fine_label_names，im04 保留 04 的数字标签，原图备选按目录名排序。每行保存相对 ID、整数标签、记录或文件 SHA-256。cf 的 ID 由原分区和五位零基行号组成，im 用斜杠路径。拒绝重复 ID，未做视觉近重复检测。仅原图备选与 CIFAR 初始划分按 SHA-256(UTF-8("42/" + ID)) 排序，前十分之一验证、接下来十分之一测试、余下训练，各集合再按 ID 排序。每次构造重扫内容并比对摘要，建议复用数据集实例。
 
 ```python
 import json
@@ -70,15 +78,15 @@ from pathlib import Path
 from assets import build_dataset, load_backbone
 
 cfg = json.loads(Path("lock.json").read_text(encoding="utf8"))
-cfg.update(roots={"cf": "private/cf.tar.gz", "im": "private/im"},
-           paths={"mae": "private/mae.safetensors"})
+cfg.update(roots={"cf": "private/cf.tar.gz", "im": "private/im04/imagenet-mini"},
+           paths={"mae": "private/mae.safetensors", "simclr": "private/simclr_base_25ep.pt"})
 val = build_dataset("cf", "val", "eval", cfg)
 encoder = load_backbone("mae", cfg)
 ```
 
 split 取 train、val、test。每项含 sample_id、label、image。train 和 eval 均将 RGB 整图双三次缩放到 224×224，转至 [0,1] 后按 ImageNet 均值 (0.485,0.456,0.406) 和标准差 (0.229,0.224,0.225) 归一化。aug1、aug2 用 42、ID 和视图名确定随机流，在缩放后随机裁取边长 168 至 224 的正方形，恢复到 224，水平翻转概率 0.5。此增强方案待 03 冻结。按 ID 配对，验证集始终一致。
 
-source 取 mae 或 random，返回 eval 状态、无分类头的 timm ViT，输出 [B,768]。检查 196 个图块加 CLS、两次前向一致性和有限值。冻结、LoRA 注入及训练模式由 03 控制。测试环境变量 CHECK08=1 启用真实 cf 和随机模型，CHECK_MAE=1 启用本地 MAE。不要上传文件、索引或缓存。
+source 取 simclr、mae 或 random，返回 eval 状态、无分类头的 timm ViT，输出 [B,768]。检查 196 个图块加 CLS、两次前向一致性和有限值。冻结、LoRA 注入及训练模式由 03 控制。测试环境变量 CHECK08=1 启用真实 cf 和随机模型，CHECK_MAE=1 启用本地 MAE，CHECK_SIMCLR=1 启用 Meta 权重。不要上传文件、索引或缓存。
 
 ## 本地复核结果
 

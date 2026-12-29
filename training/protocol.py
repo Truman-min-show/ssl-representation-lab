@@ -65,11 +65,16 @@ def settings():
     return load(ROOT / "config/experiment.json")
 
 
-def versions():
+def versions(allow_compat=False):
     require(sys.version_info[:2] == (3, 11), "use Python 3.11 (docs/run.md)")
+    # Only accept the two CUDA 11.8 builds as a pair. Other pins stay unchanged.
+    compat = {"torch": "2.6.0+cu118", "torchvision": "0.21.0+cu118"}
+    use_compat = allow_compat and all(metadata.version(k) == v for k, v in compat.items())
     for line in read(ROOT / "requirements.txt").splitlines():
         if "==" in line and not line.startswith("#"):
             name, version = line.split("==")
+            if use_compat and name in compat:
+                continue
             actual = metadata.version(name)
             require(actual.split("+")[0] == version, f"{line} required, found {actual}")
 
