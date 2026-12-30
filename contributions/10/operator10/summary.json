@@ -1,0 +1,188 @@
+{
+  "code_version": "b561d9649dd4e250ac4024e348a8c3249a169b5a",
+  "config": {
+    "analysis": {
+      "block_size": 512,
+      "tsne_perplexity": 30,
+      "umap_min_dist": 0.1,
+      "umap_neighbors": 15
+    },
+    "batch_size": 128,
+    "blocks": 12,
+    "eval_batch": 16,
+    "feature_dim": 768,
+    "lora": {
+      "epochs": 20,
+      "lr": 0.0005,
+      "scale": 1,
+      "target": "attn.qkv"
+    },
+    "lp": {
+      "epochs": 30,
+      "lr": 0.001
+    },
+    "micro_batch": 8,
+    "plot_per_class": {
+      "cf": 20,
+      "im": 2
+    },
+    "protocol": "pr1-v1",
+    "random": {
+      "epochs": 30,
+      "lr": 0.0003
+    },
+    "seed": 42,
+    "weight_decay": 0.01
+  },
+  "manifest": {
+    "datasets": {
+      "cf": {
+        "n_val": 6000,
+        "split_sha256": "f45462086d69ec8931bb4c91c64684e1043e20621731f74d098c98e04ed634dc"
+      },
+      "im": {
+        "n_val": 10000,
+        "split_sha256": "988fc2da4f156d5c4d5fdb15a299e2040fadf8c5be4c8279fba6c8403056ccdc"
+      }
+    },
+    "formula_sha256": "9932a8e9cae49c5db6b9d9966502d6dfd1fd562a4224a1a9cbf5983cef80c9df",
+    "mode": "trial",
+    "packet": "random",
+    "release_sha256": "ffa13f6e815d1fe82440886179e6925773ea091755e849897ce6d87d59779c5f",
+    "seed": 42,
+    "sources": {
+      "cf": {
+        "review": "https://github.com/Truman-min-show/ssl-representation-lab/issues/13#issuecomment-8174194735",
+        "source": "https://www.cs.toronto.edu/~kriz/cifar.html",
+        "split_sha256": "f45462086d69ec8931bb4c91c64684e1043e20621731f74d098c98e04ed634dc"
+      },
+      "im": {
+        "files": {
+          "images.tar": "8a1c01fd75161987046816f35a9decbd2416f77a1111b2564733c50d28d67fd1",
+          "index.csv": "4dde23f1ffbfe39f23295a0f6602b7737a0dd8bcc71fe7a3fda351896dee5841",
+          "source.json": "46a434a9c33f9bdcabbb0a8ac72bdbed0cf2a3f8d849e728bfe1c108e196cb88"
+        },
+        "review": "https://github.com/Truman-min-show/ssl-representation-lab/issues/13#issuecomment-8174194735",
+        "revision": "d9e99f3b3b356abef801094154a0595729ac0818",
+        "source": "mlnomad/imagenet-1k-224 train / im04",
+        "split_sha256": "988fc2da4f156d5c4d5fdb15a299e2040fadf8c5be4c8279fba6c8403056ccdc",
+        "version": "im04"
+      }
+    },
+    "weights": {}
+  },
+  "mode": "trial",
+  "operator": "10",
+  "packet": "random",
+  "runs": [
+    {
+      "evidence": [
+        "contributions/10/im_random_operator10/stats.csv",
+        "contributions/10/im_random_operator10/spectrum.csv",
+        "contributions/10/im_random_operator10/tsne.png",
+        "contributions/10/im_random_operator10/umap.png",
+        "contributions/10/im_random_operator10/run.json",
+        "contributions/10/im_random_operator10/curve.csv"
+      ],
+      "id": "im_random",
+      "metrics": {
+        "alignment": 0.7373753255502941,
+        "auc": 0.802598078078078,
+        "f1": 0.05639135450283129,
+        "feat_e10": 0.11136081071995155,
+        "feat_e50": 0.3381326642451288,
+        "head_e10": null,
+        "inter_cos": 0.9582008177709768,
+        "inter_l2": 59.627340899568814,
+        "intra_cos": 0.9163742401044925,
+        "intra_l2": 58.2822814091857,
+        "norm_mean": 43.09323628966573,
+        "overlap10": null,
+        "paired_cos": null,
+        "top1": 0.0605,
+        "uniformity": -3.7996665139259918
+      },
+      "n_val": 10000,
+      "retained": "im_random-1a674343bd393d99",
+      "test": {
+        "auc": 0.7962265865865866,
+        "f1": 0.05458938018775125,
+        "top1": 0.0568
+      },
+      "initial": {
+        "inter_cos": 0.6155230083629786,
+        "inter_l2": 29.181380027242348,
+        "intra_cos": 0.5483293485975005,
+        "intra_l2": 27.182227878061713,
+        "norm_mean": 27.712806447967083,
+        "uniformity": -1.6554996475490573
+      }
+    },
+    {
+      "evidence": [
+        "contributions/10/cf_random_operator10/stats.csv",
+        "contributions/10/cf_random_operator10/spectrum.csv",
+        "contributions/10/cf_random_operator10/tsne.png",
+        "contributions/10/cf_random_operator10/umap.png",
+        "contributions/10/cf_random_operator10/run.json",
+        "contributions/10/cf_random_operator10/curve.csv"
+      ],
+      "id": "cf_random",
+      "metrics": {
+        "alignment": 0.5164916857409084,
+        "auc": 0.9194225308641975,
+        "f1": 0.35563262315063576,
+        "feat_e10": 0.23574965829802508,
+        "feat_e50": 0.6168045872623086,
+        "head_e10": null,
+        "inter_cos": 0.9490653217624567,
+        "inter_l2": 43.434595868049804,
+        "intra_cos": 0.8273967077935565,
+        "intra_l2": 40.46276129247282,
+        "norm_mean": 31.573010582000474,
+        "overlap10": null,
+        "paired_cos": null,
+        "top1": 0.35583333333333333,
+        "uniformity": -3.69552141942939
+      },
+      "n_val": 6000,
+      "retained": "cf_random-f717172673e315a0",
+      "test": {
+        "auc": 0.9133649270482604,
+        "f1": 0.3483068160948071,
+        "top1": 0.348
+      },
+      "initial": {
+        "inter_cos": 0.645628163072985,
+        "inter_l2": 29.990101645147476,
+        "intra_cos": 0.5399688520371629,
+        "intra_l2": 26.891146763539247,
+        "norm_mean": 27.71280671238023,
+        "uniformity": -1.7388728322214875
+      }
+    }
+  ],
+  "versions": {
+    "Pillow": "11.3.0",
+    "accelerate": "1.10.1",
+    "huggingface-hub": "0.34.4",
+    "llvmlite": "0.44.0",
+    "matplotlib": "3.10.6",
+    "numba": "0.61.2",
+    "numpy": "2.2.6",
+    "peft": "0.17.1",
+    "pynndescent": "0.5.13",
+    "python": "3.11.18",
+    "safetensors": "0.6.2",
+    "scikit-learn": "1.7.2",
+    "scipy": "1.15.3",
+    "timm": "1.0.15",
+    "torch": "2.10.0+cu128",
+    "torchvision": "0.25.0+cu128",
+    "transformers": "4.55.4",
+    "umap-learn": "0.5.9.post2"
+  },
+  "owner": "10",
+  "status": "completed_independent_trial",
+  "not_unified_packet": true
+}
