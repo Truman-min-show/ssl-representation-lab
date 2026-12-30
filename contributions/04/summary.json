@@ -1,0 +1,203 @@
+{
+  "mode": "independent",
+  "packet": "im_simclr",
+  "owner": "04",
+  "operator": "04",
+  "status": "completed",
+  "seed": 42,
+  "original_fingerprint": "11ebc9120386f4db1289ceb4bc09390f942f39c0f600381ec0dc12a22b9629f7",
+  "implementation": "04",
+  "original_script_sha256": {
+    "model04": "7379276d4a4d89529d267b03aaa6eb1ff0b64e1f337a0aab94e5b093cf996383",
+    "pack04": "bcb28c8deb79e54feaab5b01359cbeb68322ebdba6fdab7bfd99e7acb61d34c4",
+    "fetch_train": "39bc578fc293cff44024259fb524fcdf64d83fd7d3d720dccd7c4628c1ef8a38",
+    "data04": "7ee93eb97d56135785167b927197658fa869220ceac147f7f627834c28fe88b9",
+    "train04": "2f47d2ffe3070f5532a55384a614a25499f348fd42d8926097f4f7481e33092f",
+    "engine04": "409f649f648150fc87946680fa02a2a07965606535355a697eecabb97b9801a7",
+    "metrics04": "73c0357abbfe95f8bad0bdc310d6441f0c75de8d096ee83eccbb5177c5880698"
+  },
+  "versions": {
+    "torch": "2.5.1+cu124",
+    "torchvision": "0.20.1+cu124",
+    "timm": "1.0.15",
+    "peft": "0.15.2",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "scikit-learn": "1.5.2",
+    "matplotlib": "3.9.4",
+    "umap-learn": "0.5.7",
+    "pillow": "11.3.0"
+  },
+  "dataset": {
+    "source": "mlnomad/imagenet-1k-224 train / im04",
+    "revision": "d9e99f3b3b356abef801094154a0595729ac0818",
+    "split_sha256": "988fc2da4f156d5c4d5fdb15a299e2040fadf8c5be4c8279fba6c8403056ccdc",
+    "review": "https://github.com/Truman-min-show/ssl-representation-lab/issues/13#issuecomment-8174194735",
+    "index_csv_sha256": "4dde23f1ffbfe39f23295a0f6602b7737a0dd8bcc71fe7a3fda351896dee5841",
+    "images_tar_sha256": "8a1c01fd75161987046816f35a9decbd2416f77a1111b2564733c50d28d67fd1",
+    "classes": 1000,
+    "per_class": [
+      80,
+      10,
+      10
+    ],
+    "counts": {
+      "train": 80000,
+      "val": 10000,
+      "test": 10000
+    },
+    "resplit": false,
+    "split_sha256_basis": "im.json independently rebuilt for verification after training from original index.csv and images.tar"
+  },
+  "model": {
+    "source": "https://dl.fbaipublicfiles.com/slip/simclr_base_25ep.pt",
+    "revision": "SIMCLR_VITB16-YFCC15M-25ep",
+    "sha256": "c597f769357088924f8f88718c7964084e66495d0045eff1adc0b018007397c4",
+    "review": "https://github.com/Truman-min-show/ssl-representation-lab/pull/12"
+  },
+  "metrics_split": "val",
+  "selection": "last epoch for trained models",
+  "test_usage": "final classification only",
+  "runs": [
+    {
+      "id": "im_simclr_raw",
+      "n_val": 10000,
+      "metrics": {
+        "norm_mean": 47.347913395928046,
+        "intra_l2": 22.521488109366654,
+        "inter_l2": 27.28779824473028,
+        "intra_cos": 0.11555530440084129,
+        "inter_cos": 0.1680165653853135,
+        "uniformity": -0.6609031751729829,
+        "alignment": 0.011542747685542483,
+        "top1": null,
+        "f1": null,
+        "auc": null,
+        "paired_cos": null,
+        "overlap10": null,
+        "head_e10": null,
+        "feat_e10": 0.3773525264084011,
+        "feat_e50": 0.6667164734219404
+      },
+      "n_test": null,
+      "test": null,
+      "retained": "11ebc9120386-raw",
+      "evidence": [
+        "contributions/04/im_simclr_raw/run.json",
+        "contributions/04/im_simclr_raw/spectrum.csv",
+        "contributions/04/im_simclr_raw/stats.csv",
+        "contributions/04/im_simclr_raw/tsne.png",
+        "contributions/04/im_simclr_raw/umap.png"
+      ]
+    },
+    {
+      "id": "im_simclr_lp",
+      "n_val": 10000,
+      "metrics": {
+        "norm_mean": 47.347913395928046,
+        "intra_l2": 22.521488109366654,
+        "inter_l2": 27.28779824473028,
+        "intra_cos": 0.11555530440084129,
+        "inter_cos": 0.1680165653853135,
+        "uniformity": -0.6609031751729829,
+        "alignment": 0.011542747685542483,
+        "top1": 0.4526,
+        "f1": 0.4470210559482432,
+        "auc": 0.990353973973974,
+        "paired_cos": 1.0,
+        "overlap10": 1.0,
+        "head_e10": 0.13265765449942324,
+        "feat_e10": 0.3773525264084011,
+        "feat_e50": 0.6667164734219404
+      },
+      "n_test": 10000,
+      "test": {
+        "top1": 0.4554,
+        "f1": 0.44983242566564424,
+        "auc": 0.9906068668668668
+      },
+      "retained": "11ebc9120386-lp",
+      "evidence": [
+        "contributions/04/im_simclr_lp/curve.csv",
+        "contributions/04/im_simclr_lp/head_spectrum.csv",
+        "contributions/04/im_simclr_lp/run.json",
+        "contributions/04/im_simclr_lp/spectrum.csv",
+        "contributions/04/im_simclr_lp/stats.csv",
+        "contributions/04/im_simclr_lp/tsne.png",
+        "contributions/04/im_simclr_lp/umap.png"
+      ]
+    },
+    {
+      "id": "im_simclr_r8",
+      "n_val": 10000,
+      "metrics": {
+        "norm_mean": 37.59794363954686,
+        "intra_l2": 38.25888058028168,
+        "inter_l2": 44.520113961972186,
+        "intra_cos": 0.5238733783077569,
+        "inter_cos": 0.7023866348957043,
+        "uniformity": -2.776136861979218,
+        "alignment": 0.24816650670016752,
+        "top1": 0.5397,
+        "f1": 0.5366877906539257,
+        "auc": 0.9925652952952952,
+        "paired_cos": 0.5827238366421765,
+        "overlap10": 0.3276783942390589,
+        "head_e10": null,
+        "feat_e10": 0.17384130885575932,
+        "feat_e50": 0.45494877587977084
+      },
+      "n_test": 10000,
+      "test": {
+        "top1": 0.5399,
+        "f1": 0.5374155720598603,
+        "auc": 0.9923046746746748
+      },
+      "retained": "11ebc9120386-r8",
+      "evidence": [
+        "contributions/04/im_simclr_r8/curve.csv",
+        "contributions/04/im_simclr_r8/run.json",
+        "contributions/04/im_simclr_r8/spectrum.csv",
+        "contributions/04/im_simclr_r8/stats.csv",
+        "contributions/04/im_simclr_r8/tsne.png",
+        "contributions/04/im_simclr_r8/umap.png"
+      ]
+    },
+    {
+      "id": "im_simclr_r16",
+      "n_val": 10000,
+      "metrics": {
+        "norm_mean": 36.673479709254494,
+        "intra_l2": 37.90397862634217,
+        "inter_l2": 44.31826326080972,
+        "intra_cos": 0.5407094661781636,
+        "inter_cos": 0.7315750188495896,
+        "uniformity": -2.8891602468936406,
+        "alignment": 0.2732694354805067,
+        "top1": 0.5376,
+        "f1": 0.533594117768233,
+        "auc": 0.9919708708708709,
+        "paired_cos": 0.5680079404382232,
+        "overlap10": 0.28557618574822485,
+        "head_e10": null,
+        "feat_e10": 0.17699882161833227,
+        "feat_e50": 0.4636874400437246
+      },
+      "n_test": 10000,
+      "test": {
+        "top1": 0.5417,
+        "f1": 0.5383281333925004,
+        "auc": 0.991974914914915
+      },
+      "retained": "11ebc9120386-r16",
+      "evidence": [
+        "contributions/04/im_simclr_r16/curve.csv",
+        "contributions/04/im_simclr_r16/run.json",
+        "contributions/04/im_simclr_r16/spectrum.csv",
+        "contributions/04/im_simclr_r16/stats.csv",
+        "contributions/04/im_simclr_r16/tsne.png",
+        "contributions/04/im_simclr_r16/umap.png"
+      ]
+    }
+  ]
+}
