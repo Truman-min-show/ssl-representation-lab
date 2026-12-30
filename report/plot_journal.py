@@ -160,38 +160,53 @@ def resolution():
 
 
 def collaboration():
-    # The first merged PR by the eleventh author was PR 30. The final day is partial.
+    # Counts use Beijing dates and include PRs merged into main up to the report cutoff.
+    from datetime import date, timedelta
     daily = rows(ROOT / "report/team_daily.csv")
-    x = [int(r["date_utc8"][-2:]) for r in daily]
+    dates = [date.fromisoformat(r["date_utc8"]) for r in daily]
+    x = np.arange(len(dates))
     people = [int(r["contributors_to_date"]) for r in daily]
     changes = [int(r["merged_prs"]) for r in daily]
-    if x != list(range(21, 31)) or people != sorted(people) or people[-1] != 11 or sum(changes) != 29:
+    if (not dates or dates != [dates[0]+timedelta(days=i) for i in range(len(dates))]
+            or people != sorted(people) or people[-1] != 11
+            or any(not 0 <= total-prev <= count for total, prev, count in
+                   zip(people, [0]+people[:-1], changes))):
         raise ValueError("team statistics")
-    fig, a, b = pair("累计参与人数", "每日合入的合并请求", height=2.36, gap=.28)
+    fig, a, b = pair("累计参与人数", "每日合并请求数", height=2.48, gap=.28)
     a.plot(x, people, drawstyle="steps-post", color=BLUE, lw=1.05,
            marker="o", ms=3.7, mfc="white", mew=.8)
     a.set(ylim=(0, 12), yticks=[0, 2, 4, 6, 8, 10, 12], ylabel="人数")
     b.bar(x, changes, width=.61, color="#cedce7", edgecolor=BLACK, lw=.6)
-    b.set(ylim=(0, 17), yticks=range(0, 17, 4), ylabel="合并请求数")
+    ymax = 4*((max(changes)+3)//4)
+    b.set(ylim=(0, ymax+1), yticks=range(0, ymax+1, 4), ylabel="合并请求数")
     for ax in (a, b):
-        ax.set(xticks=x, xlim=(20.45, 30.55), xlabel="12 月日期（日）")
+        ax.set(xticks=x, xticklabels=[d.day for d in dates], xlim=(-.55, len(x)-.45),
+               xlabel=f"{dates[0].year} 年 {dates[0].month} 月（日）")
     save(fig, "B1")
 
 
 def repetition():
-    reference, repeat = verify_repetition.verify()
-    fig, a, b = pair("训练集", "验证集", height=2.77, top=.75, bottom=.18)
+    fig, grid = plt.subplots(2, 2, figsize=(6.45, 3.68))
+    fig.subplots_adjust(left=.093, right=.98, bottom=.116, top=.856, wspace=.26, hspace=.38)
     x = np.arange(1, 31)
-    for j, (data, label, color, style, mark) in enumerate((
-            (reference, "主实验", BLACK, "-", "o"), (repeat, "重复实验", BLUE, "--", "s"))):
-        for ax, key in [(a, "train"), (b, "val")]:
-            ax.plot(x, np.array(data[key])*100, color=color, ls=style, marker=mark,
-                    markevery=(j, 3), ms=3, mew=.7, mfc="white", label=label)
+    for col, (ds, name) in enumerate((("cf", "CIFAR-100"), ("im", "ImageNet-mini"))):
+        reference, repeat = verify_repetition.verify(ds)
+        for row, (key, label) in enumerate((("train", "训练"), ("val", "验证"))):
+            ax = grid[row, col]
+            for j, (data, kind, color, style, mark) in enumerate((
+                    (reference, "主实验", BLACK, "-", "o"), (repeat, "重复实验", BLUE, "--", "s"))):
+                ax.plot(x, np.array(data[key])*100, color=color, ls=style, marker=mark,
+                        markevery=(j, 3), ms=3, mew=.7, mfc="white", label=kind)
             ax.set(xticks=[1, 5, 10, 15, 20, 25, 30], xlim=(.6, 30.4),
-                   ylabel="Top-1 准确率 / %", xlabel="训练轮次")
-    a.set(ylim=(0, 104), yticks=range(0, 101, 20))
-    b.set(ylim=(0, 8.4), yticks=range(0, 9, 2))
-    fig.legend(*a.get_legend_handles_labels(), ncol=2, loc="upper center", columnspacing=2)
+                   ylabel=label+"准确率 / %")
+            ax.set_title(f"({chr(97+row*2+col)})  {name}", pad=4)
+            if row:
+                ax.set_xlabel("训练轮次")
+                limit, step = (40, 10) if ds=="cf" else (8, 2)
+                ax.set(ylim=(0, limit*1.05), yticks=range(0, limit+1, step))
+            else:
+                ax.set(ylim=(0, 104), yticks=range(0, 101, 20))
+    fig.legend(*grid[0, 0].get_legend_handles_labels(), ncol=2, loc="upper center", columnspacing=2)
     save(fig, "C1")
 
 

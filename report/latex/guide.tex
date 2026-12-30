@@ -10,8 +10,6 @@
 \setCJKmonofont{FangSong}
 \newCJKfontfamily\authorface{FangSong}
 \definecolor{blueink}{HTML}{184678}
-\definecolor{tealink}{HTML}{00776A}
-\definecolor{muted}{HTML}{455D70}
 \definecolor{line}{HTML}{C7D5DE}
 \definecolor{wash}{HTML}{EFF5F8}
 \hypersetup{pdftitle={项目导读 · 自监督视觉表征在低秩适配中的保留与变化},pdfauthor={项目一第一小组},pdfsubject={模式识别课程项目一 · 阅读与复核}}
@@ -20,11 +18,10 @@
 \newcommand{\thinrule}{\par\nointerlineskip{\color{line}\hrule height .45pt}}
 \newcommand{\heading}[1]{\par{\sffamily\bfseries\fontsize{14bp}{19bp}\selectfont #1\par}\vspace{5bp}}
 \newcommand{\entry}[4]{\vspace{8bp}\noindent
-  \begin{minipage}[t]{.295\linewidth}\raggedright
+  \begin{minipage}[c]{.295\linewidth}\raggedright
     {\sffamily\bfseries\fontsize{11.5bp}{16bp}\selectfont\linkto{#3}{#1\quad #2}\par}
-    {\fontsize{9bp}{13bp}\selectfont\color{muted}#1\_#2.pdf\par}
   \end{minipage}\hfill%
-  \begin{minipage}[t]{.694\linewidth}\fontsize{10.5bp}{16.5bp}\selectfont #4\par\end{minipage}\par\vspace{8bp}\thinrule}
+  \begin{minipage}[c]{.694\linewidth}\fontsize{10.5bp}{16.5bp}\selectfont #4\par\end{minipage}\par\vspace{8bp}\thinrule}
 \newcommand{\hfont}{\normalfont\fontsize{9bp}{12bp}\selectfont}
 \pagestyle{fancy}
 \fancyhf{}
@@ -45,7 +42,7 @@
 \vspace{13bp}
 \begingroup\setlength{\fboxsep}{10bp}
 \colorbox{wash}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
-{\sffamily\bfseries\fontsize{11bp}{15bp}\selectfont GitHub 公开仓库}\hfill{\fontsize{9.5bp}{14bp}\selectfont\linkto{/releases}{下载公开版材料}}\par
+{\sffamily\bfseries\fontsize{11bp}{15bp}\selectfont GitHub 公开仓库}\hfill\linkto{/releases}{下载公开版材料}\par
 \vspace{4bp}
 \href{\repo}{\textcolor{blueink}{\ttfamily\fontsize{12bp}{15bp}\selectfont\repo}}
 \end{minipage}}\par\endgroup
@@ -53,13 +50,12 @@
 \heading{研究内容}
 \vspace{6bp}\thinrule
 \entry{01}{文献综述}{/blob/main/review/literature.md}{梳理对比学习与掩码重建的预训练目标，分析微调对视觉表征的影响及其几何度量方法。}
-\entry{02}{实验报告}{/blob/main/report/experiment.md}{比较线性探针、低秩适配与随机初始化模型的分类性能，分析特征分布、主子空间与样本预测的变化。附录 A 汇总 18 项实验，附录 C 比较随机初始化模型的两次训练。}
+\entry{02}{实验报告}{/blob/main/report/experiment.md}{比较线性探针、低秩适配与随机初始化模型的分类性能，分析特征分布、主子空间与样本预测的变化。附录 A 汇总 18 项实验，附录 C 比较两套数据上的重复实验。}
 \entry{03}{实验假设校验}{/blob/main/audit/validation.md}{依据训练前确定的判据，分别检验原始特征的几何性质、线性探针的稳定性及不同秩下的表征漂移。}
 \vfill
 \heading{项目协作}
 \noindent\begin{minipage}[c]{.328\linewidth}
-\href{\repo}{\includegraphics[width=\linewidth]{../../contributions/01/team/contributors/stats.png}}\par
-\centering\fontsize{9bp}{13bp}\selectfont\color{muted}仓库首页的贡献者列表
+\href{\repo}{\includegraphics[width=\linewidth]{../../contributions/01/team/contributors/stats.png}}
 \end{minipage}\hfill%
 \begin{minipage}[c]{.632\linewidth}
 \fontsize{10.5bp}{17.2bp}\selectfont
