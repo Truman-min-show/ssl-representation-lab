@@ -8,9 +8,9 @@
 
 | PDF 下载 | 排版源码 | 内容 | 网页阅读 |
 |---|---|---|---|
-| [项目导读 · 1 页](https://github.com/Truman-min-show/ssl-representation-lab/releases/download/v1.0.0/guide.pdf) | [guide.tex](guide.tex) | 主要发现、仓库地址、阅读顺序、协作与复核方法。 | [仓库首页](../../README.md) |
-| [文献综述 · 9 页](https://github.com/Truman-min-show/ssl-representation-lab/releases/download/v1.0.0/literature.pdf) | [literature.tex](literature.tex) | 自监督视觉表征在微调中的保留与变化。覆盖 11 篇小组研读文献及 4 篇补充文献。 | [文献综述](../../review/literature.md) |
-| [实验报告 · 26 页](https://github.com/Truman-min-show/ssl-representation-lab/releases/download/v1.0.0/experiment.pdf) | [experiment.tex](experiment.tex) | 分类、表征几何、谱与子空间，含三项补充对照、18 项总表和 GitHub 协作附录。 | [实验报告](../experiment.md) |
+| [项目导读 · 1 页](https://github.com/Truman-min-show/ssl-representation-lab/releases/download/v1.0.0/guide.pdf) | [guide.tex](guide.tex) | 研究问题、主要发现、项目协作与代码。 | [仓库首页](../../README.md) |
+| [文献综述 · 9 页](https://github.com/Truman-min-show/ssl-representation-lab/releases/download/v1.0.0/literature.pdf) | [literature.tex](literature.tex) | 自监督视觉表征在微调中的保留与变化。 | [文献综述](../../review/literature.md) |
+| [实验报告 · 26 页](https://github.com/Truman-min-show/ssl-representation-lab/releases/download/v1.0.0/experiment.pdf) | [experiment.tex](experiment.tex) | 分类性能、表征几何与子空间分析，附实验总表和协作记录。 | [实验报告](../experiment.md) |
 | [假设校验 · 2 页](https://github.com/Truman-min-show/ssl-representation-lab/releases/download/v1.0.0/validation.pdf) | [validation.tex](validation.tex) | 按训练前登记的方向核对 H1a、H1b、H2、H3 和 H4。 | [假设校验](../../audit/validation.md) |
 
 ## 生成 PDF
@@ -36,6 +36,6 @@ try {
 }
 ```
 
-项目导读和实验报告附录 B 引用同一张[仓库首页贡献者截图](../../contributions/01/team/contributors/stats.png)，显示全组 11 人参与。综述的旋转示意和附录 B 的协作流程图为内嵌 TikZ 矢量图。流程图下方的统计截于 [PR #30 合入](https://github.com/Truman-min-show/ssl-representation-lab/pull/30)时，按北京时间的合入日期统计主分支 PR，并对发起账号累计去重。图中仅展示全组数据。
+项目导读与实验报告附录 B 收录[仓库首页贡献者截图](../../contributions/01/team/contributors/stats.png)，显示全组 11 人参与。综述的旋转示意和附录 B 的协作流程图为内嵌 TikZ 矢量图。流程图下方的统计截于 [PR #30 合入](https://github.com/Truman-min-show/ssl-representation-lab/pull/30)时，按北京时间的合入日期统计主分支 PR，并对发起账号累计去重。图中仅展示全组数据。
 
-[运行总表](../../audit/observed.csv)和[复核方法](../../audit/README.md)提供图表数据的入口。Markdown 适合按链接查原始记录，排版稿按版面组织材料，两种版本的图表编号独立。
+[运行总表](../../audit/observed.csv)和[复核方法](../../audit/README.md)列出计算依据和复现条件。网页与 PDF 的图表分别编号。
