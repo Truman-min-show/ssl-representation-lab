@@ -10,6 +10,7 @@
 \setCJKmainfont[BoldFont=SimHei,ItalicFont=KaiTi]{SimSun}
 \setCJKsansfont[BoldFont=SimHei]{SimHei}
 \setCJKmonofont{FangSong}
+\newfontfamily\repoface{Latin Modern Mono}
 \newCJKfontfamily\authorface{FangSong}
 \hypersetup{pdftitle={自监督视觉表征在低秩适配中的保留与变化},pdfauthor={项目一第一小组},pdfsubject={模式识别课程项目一 · 实验报告},pdfpagemode=UseOutlines}
 \definecolor{marine}{gray}{0.04}
@@ -62,6 +63,8 @@
 \body
 \pdfbookmark[1]{摘要与研究问题}{page1}
 \mainTitle{自监督视觉表征在低秩适配中的保留与变化}
+{\centering\fontsize{9.6bp}{13bp}\selectfont\color[HTML]{184678}%
+GitHub 公开仓库\quad\href{https://github.com/Truman-min-show/ssl-representation-lab}{\repoface https://github.com/Truman-min-show/ssl-representation-lab}\par}\smallskip
 \frontsummary{\textbf{摘\quad 要}\quad 特征分布越均匀，分类就越准确吗？我们在 CIFAR-100 和 ImageNet-mini 上比较 SimCLR 与 MAE 的 ViT-B/16 检查点。两套数据从头训练的验证准确率分别为 36.25\% 和 5.68\%，均低于相应的线性探针。两个检查点的线性探针排序随数据集反转，每套数据上分布更均匀的一方反而得分更低。八组低秩适配均提高末轮验证准确率。升秩后逐图漂移均增大，分类变化却有升有降。在 CIFAR-100 上移除 MAE 方差最大的十个方向，重新拟合线性头仍达 55.83\%，与完整输入仅差 3.17 个百分点。}
 \smallskip\frontsummary{\textbf{关键词}\quad 自监督视觉表征　　线性探针　　低秩适配　　特征漂移　　主子空间}
 \medskip{\centering\bfseries\fontsize{13.5bp}{16.5bp}\selectfont What Changes in Self-Supervised Visual Features under Low-Rank Adaptation?\par}
@@ -625,7 +628,16 @@ MAE & R16 & 59.20\% & 59.62\% & 0.630 & 0.288 & -3.039 & 0.657 & 0.420 & 47.8\% 
 \newpage
 \pdfbookmark[1]{附录 B · GitHub 协作与复核}{page26}
 \secA{附录 B　小组如何通过 GitHub 协作}
-全组 11 名成员均用本人账号发起了合并请求，主分支收录了每位成员的工作。组长统筹进度，成员在同一 GitHub 仓库中共同维护文献笔记、代码、实验结果、复核意见与报告。\par
+\noindent\begin{minipage}[c]{.64\linewidth}
+\body
+全组 11 名成员都通过自己的账号提交了成果，主分支收录了每位成员的工作。组长统筹进度，组员在同一仓库中交接文献、代码和实验结果，互相复核，再将结论写入报告。\par
+\smallskip
+{\fontsize{9.6bp}{13.3bp}\selectfont\color[HTML]{184678}\href{https://github.com/Truman-min-show/ssl-representation-lab}{\repoface https://github.com/Truman-min-show/ssl-representation-lab}\par}
+\end{minipage}\hfill%
+\begin{minipage}[c]{.325\linewidth}
+\centering\href{https://github.com/Truman-min-show/ssl-representation-lab}{\includegraphics[width=\linewidth]{../../contributions/01/team/contributors/stats.png}}\par
+{\fontsize{9bp}{12bp}\selectfont\color{dust}GitHub 仓库首页的贡献者列表\par}
+\end{minipage}\par
 \par\medskip\noindent\begin{minipage}{\linewidth}\centering
 \begingroup
 \definecolor{ghblue}{HTML}{184678}

@@ -1,5 +1,7 @@
 # 自监督视觉表征在低秩适配中的保留与变化
 
+**GitHub 公开仓库**　<https://github.com/Truman-min-show/ssl-representation-lab>　·　[项目导读](https://github.com/Truman-min-show/ssl-representation-lab/releases/download/v1.0.0/guide.pdf)　·　[下载实验报告](https://github.com/Truman-min-show/ssl-representation-lab/releases/download/v1.0.0/experiment.pdf)
+
 **项目一第一小组**　延续[实验初稿](https://github.com/Truman-min-show/ssl-representation-lab/pull/25)，按[运行来源表](run-sources.md)逐项列出观测与可比范围。四个预训练包与两项从头训练的基线共 18 项，另有三项基于训练或验证数据的补充分析。
 
 [独立实验总表](../audit/observed.csv) · [R16 与 R8 差值](../audit/rank.csv) · [测试正误配对](../audit/test-pairs.csv) · [训练前假设校验](../audit/validation.md)
@@ -429,7 +431,11 @@ CIFAR-100 上，MAE 冻结时的线性读出落后于 SimCLR，允许低秩适�
 
 与各自的 LP 相比，八组 LoRA 的验证准确率均有提高。六组中同类图像之间的平均余弦距离相对缩短。另外两组都来自 ImageNet-mini 上的 SimCLR。R 从 0.688 升至 0.746 或 0.739，分类却从 45.26% 提高到 53.97% 或 53.76%。在这些运行中，距离比下降并非准确率提高的必要条件。不同训练方法的设置见[运行来源](run-sources.md)，双视图损失限于包内解读。
 
+<a id="github-teamwork"></a>
+
 ## 附录 B　小组如何通过 GitHub 协作
+
+<a href="https://github.com/Truman-min-show/ssl-representation-lab/graphs/contributors"><img width="300" src="../contributions/01/team/contributors/stats.png" alt="GitHub 仓库首页的 Contributors 列表，11 位成员均有成果合入"></a>
 
 全组 11 名成员都通过本人账号提交了成果，并有 PR 合入主分支。组长协调进度与计算资源，组织结果复核。大家在 [Issue 中登记和交接](https://github.com/Truman-min-show/ssl-representation-lab/issues/13)，沿用同一运行编号。文献、代码、图表与报告分别从独立分支发起 PR，使用 GitHub Actions 检查，并用 Codex 辅助巡检和复算。评审同时核对学术内容与原始证据。
 

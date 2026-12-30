@@ -2,17 +2,25 @@
 
 在同一批图像上比较 SimCLR 和 MAE，检验线性探针与两种秩的 LoRA 如何影响分类表现和表征几何。
 
+**GitHub 公开仓库**　<https://github.com/Truman-min-show/ssl-representation-lab>
+
 **[下载匿名提交包（ZIP，约 33 MiB）](https://github.com/Truman-min-show/ssl-representation-lab/releases/download/v1.0.0/ssl-representation-lab-v1.0.0-public.zip)** · [v1.0.0 发布说明](https://github.com/Truman-min-show/ssl-representation-lab/releases/tag/v1.0.0) · [SHA-256 校验值](https://github.com/Truman-min-show/ssl-representation-lab/releases/download/v1.0.0/SHA256SUMS.txt)
 
 **单独下载 PDF**　[文献综述（9 页）](https://github.com/Truman-min-show/ssl-representation-lab/releases/download/v1.0.0/literature.pdf) · [实验报告（26 页）](https://github.com/Truman-min-show/ssl-representation-lab/releases/download/v1.0.0/experiment.pdf) · [实验假设校验（2 页）](https://github.com/Truman-min-show/ssl-representation-lab/releases/download/v1.0.0/validation.pdf)
 
-实验报告附录 A 汇总 18 项实验，附录 B 记录全组的 GitHub 协作过程。提交包还包含代码、实验结果、[LaTeX 源码](report/latex/README.md)和配图，解压后请先阅读 `00_阅读与复现说明.txt`。
+[一页项目导读](https://github.com/Truman-min-show/ssl-representation-lab/releases/download/v1.0.0/guide.pdf) 给出阅读顺序和复核入口。实验报告附录 A 汇总 18 项实验，附录 B 记录全组的 GitHub 协作过程。提交包还包含代码、实验结果、[LaTeX 源码](report/latex/README.md)和配图，离线复核步骤见 `00_阅读与复现说明.txt`。
+
+## 小组协作
+
+<a href="https://github.com/Truman-min-show/ssl-representation-lab/graphs/contributors"><img align="right" width="245" alt="仓库首页的 Contributors 列表，共 11 位贡献者" src="contributions/01/team/contributors/stats.png"></a>
+
+全组 11 名成员均通过自己的 GitHub 账号提交了成果。组长协调进度，组员在同一仓库中交接文献、代码与实验记录，并通过交叉复核改进数据划分。具体过程见[实验报告附录 B](report/experiment.md#github-teamwork)。
 
 [检查与汇总](../../actions/workflows/check.yml) · [待合并任务](../../pulls) · [实验协议](docs/protocol.md) · [数据和权重](docs/resources.md) · [交接格式](docs/submit.md)
 
 **项目协作统一在 GitHub。** [Issues](https://github.com/Truman-min-show/ssl-representation-lab/issues) 记录分工确认、调整、问题与决定，[Pull Requests](https://github.com/Truman-min-show/ssl-representation-lab/pulls) 提交所有文件并跟进修改。微信群只发入口和提醒，不收作业、进度或截图。先读 [提交步骤](docs/github.md)，再点下方编号。
 
-**[先查 #13 协调表与最新回复](https://github.com/Truman-min-show/ssl-representation-lab/issues/13#issuecomment-8174194735)**。01 也会帮忙做实验。开跑、接手、暂停、完成均按[运行编号交接](docs/github.md#实验协调)。维护者本机在线时，每 30 分钟检查 PR、分支、Issue 和已接手的实验，合格 PR 直接合并。协调以最新回复为准，不必等巡检。
+**[先查 #13 协调表与最新回复](https://github.com/Truman-min-show/ssl-representation-lab/issues/13#issuecomment-8174194735)**。01 可协助实验与复核。开跑、接手、暂停、完成均按[运行编号交接](docs/github.md#实验协调)。维护者本机在线且巡检启用时，每 30 分钟检查 PR、分支、Issue 和已接手的实验，合格 PR 直接合并。协调以最新回复为准，不必等巡检。
 
 ## 实验结果与复核入口
 

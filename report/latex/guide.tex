@@ -1,0 +1,72 @@
+\documentclass[UTF8,fontset=none,zihao=5,a4paper]{ctexart}
+\usepackage[textwidth=164mm,textheight=246mm,centering,headheight=30pt,headsep=13pt,footskip=25pt]{geometry}
+\usepackage{graphicx,fancyhdr,xcolor}
+\usepackage[unicode,hidelinks,bookmarksopen]{hyperref}
+\setmainfont{Times New Roman}
+\setsansfont{Times New Roman}
+\setmonofont{Latin Modern Mono}
+\setCJKmainfont[BoldFont=SimHei,ItalicFont=KaiTi]{SimSun}
+\setCJKsansfont[BoldFont=SimHei]{SimHei}
+\setCJKmonofont{FangSong}
+\newCJKfontfamily\authorface{FangSong}
+\definecolor{blueink}{HTML}{184678}
+\definecolor{tealink}{HTML}{00776A}
+\definecolor{muted}{HTML}{455D70}
+\definecolor{line}{HTML}{C7D5DE}
+\definecolor{wash}{HTML}{EFF5F8}
+\hypersetup{pdftitle={项目导读 · 自监督视觉表征在低秩适配中的保留与变化},pdfauthor={项目一第一小组},pdfsubject={模式识别课程项目一 · 阅读与复核}}
+\newcommand{\repo}{https://github.com/Truman-min-show/ssl-representation-lab}
+\newcommand{\linkto}[2]{\href{\repo#1}{\textcolor{blueink}{#2}}}
+\newcommand{\thinrule}{\par\nointerlineskip{\color{line}\hrule height .45pt}}
+\newcommand{\heading}[1]{\par{\sffamily\bfseries\fontsize{14bp}{19bp}\selectfont #1\par}\vspace{5bp}}
+\newcommand{\entry}[4]{\vspace{8bp}\noindent
+  \begin{minipage}[t]{.295\linewidth}\raggedright
+    {\sffamily\bfseries\fontsize{11.5bp}{16bp}\selectfont\linkto{#3}{#1\quad #2}\par}
+    {\fontsize{9bp}{13bp}\selectfont\color{muted}#1\_#2.pdf\par}
+  \end{minipage}\hfill%
+  \begin{minipage}[t]{.694\linewidth}\fontsize{10.5bp}{16.5bp}\selectfont #4\par\end{minipage}\par\vspace{8bp}\thinrule}
+\newcommand{\hfont}{\normalfont\fontsize{9bp}{12bp}\selectfont}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\hfont\shortstack[l]{项目导读\\[-1pt]Project Guide}}
+\fancyhead[C]{\hfont\shortstack[c]{\fontsize{10.5bp}{12bp}\selectfont 模\enspace 式\enspace 识\enspace 别\\[-1pt]\fontsize{8bp}{10bp}\selectfont PATTERN RECOGNITION}}
+\fancyhead[R]{\hfont\shortstack[r]{2026 年 12 月\\[-1pt]Dec. 2026}}
+\renewcommand{\headrule}{\hrule height 0.65pt width\headwidth\vskip1.3pt\hrule height0.35pt width\headwidth}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\begin{document}
+\pdfbookmark[1]{项目导读与公开仓库}{guide}
+\fontsize{10.5bp}{17.2bp}\selectfont
+{\centering\vspace*{5pt}
+ {\sffamily\fontsize{21bp}{26bp}\selectfont 自监督视觉表征在低秩适配中的保留与变化\par}\vspace{7pt}
+ {\authorface\fontsize{15bp}{19.5bp}\selectfont 项目一第一小组\par}}
+\vspace{13bp}
+提高 LoRA 的秩，分类表现一定会改善吗？我们在 CIFAR-100 和 ImageNet-mini 上比较 \mbox{SimCLR} 与 MAE。秩从 8 增至 16 后，四组实验的平均表征漂移都增大了。验证准确率在三组中提高，在 \mbox{ImageNet-mini} 的 \mbox{SimCLR} 组下降了 0.21 个百分点。\par
+\vspace{13bp}
+\begingroup\setlength{\fboxsep}{10bp}
+\colorbox{wash}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+{\sffamily\bfseries\fontsize{11bp}{15bp}\selectfont GitHub 公开仓库}\hfill{\fontsize{9.5bp}{14bp}\selectfont\linkto{/releases}{下载公开版材料}}\par
+\vspace{4bp}
+\href{\repo}{\textcolor{blueink}{\ttfamily\fontsize{12bp}{15bp}\selectfont\repo}}
+\end{minipage}}\par\endgroup
+\vfill
+\heading{从哪里开始读}
+{\color{muted}\fontsize{10bp}{15bp}\selectfont 若要先看结果，可直接翻到实验报告附录 A。点击下列蓝色标题可查阅对应的网页版本。\par}
+\vspace{6bp}\thinrule
+\entry{01}{文献综述}{/blob/main/review/literature.md}{对比学习与掩码重建各自保留了哪些视觉信息？从预训练目标出发，梳理分类能力与表征几何之间的关系。}
+\entry{02}{实验报告}{/blob/main/report/experiment.md}{比较线性探针、两档 LoRA 与随机初始化基线。附录 A 汇总 18 项实验的分类与表征指标，附录 B 记录协作、复核和补充实验。}
+\entry{03}{实验假设校验}{/blob/main/audit/validation.md}{对照训练前登记的假设，按数据集和预训练检查点逐项核查预测方向、观测差异与数值容差。}
+\vfill
+\heading{全组如何在 GitHub 上协作}
+\noindent\begin{minipage}[c]{.328\linewidth}
+\href{\repo}{\includegraphics[width=\linewidth]{../../contributions/01/team/contributors/stats.png}}\par
+\centering\fontsize{9bp}{13bp}\selectfont\color{muted}仓库首页的贡献者列表
+\end{minipage}\hfill%
+\begin{minipage}[c]{.632\linewidth}
+\fontsize{10.5bp}{17.2bp}\selectfont
+全组 11 名成员均通过自己的账号提交了成果。大家在\linkto{/issues/13}{协作记录}中按运行编号交接，在\linkto{/pulls?q=is\%3Apr+is\%3Amerged}{合并请求}中核对数据、代码与结论。例如，组员发现 CIFAR-100 有 9 组相同图像分属不同集合。调整数据划分后，另一位组员独立复验，确认跨集合重复已消除，各类样本数保持不变。
+\end{minipage}\par
+\vfill
+\heading{如何复核结果}
+打开“04\_代码与实验结果”，按\linkto{/blob/main/audit/observed.csv}{实验总表}中的运行编号查找\linkto{/blob/main/report/run-sources.md}{配置与证据}。离线核验步骤见《阅读与复现说明》。如需重新排版，“05\_LaTeX源码”中附有源文件、配图和编译说明。\par
+\end{document}
