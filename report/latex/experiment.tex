@@ -2,7 +2,10 @@
 \usepackage[textwidth=164mm,textheight=246mm,centering,headheight=30pt,headsep=13pt,footskip=25pt]{geometry}
 \usepackage{amsmath,amssymb,booktabs,tabularx,array,fancyhdr,graphicx}
 \usepackage[table]{xcolor}
-\usepackage{tikz}
+\newcommand{\journalplot}[1]{%
+ \IfFileExists{../../private/journal-figures/fig#1.pdf}%
+  {\includegraphics[width=\linewidth]{../../private/journal-figures/fig#1.pdf}}%
+  {\includegraphics[width=\linewidth]{../../contributions/01/journal/fig#1/stats.png}}}
 \usepackage[unicode,hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
 \setmainfont{Times New Roman}
 \setsansfont{Times New Roman}
@@ -146,7 +149,7 @@ MAE & R16 & 81.82\% & 0.8182 & 0.9958 & 81.60\% & 0.8165 & 0.9958 \\
 \bottomrule\end{tabularx}\stopTB
 \captext{表 3 至表 5 的 F1 为宏平均 F1 分数，AUC 为按一对其余类别计算的受试者工作特征曲线下面积的宏平均。}
 在 CIFAR-100 上，SimCLR 线性探针的验证准确率为 68.68\%，比 MAE 高 9.68 个百分点。采用 LoRA 后，两种秩下的模型排序均发生反转。MAE 在 R8 和 R16 下的验证准确率分别为 80.25\% 和 81.82\%，比 SimCLR 分别高 1.07 和 0.40 个百分点。测试集上的排序与验证集一致。\par
-\par\smallskip\noindent\begin{minipage}{\linewidth}\centering\includegraphics[trim=0 16 0 39,clip,width=\linewidth]{../../contributions/01/cf/curve.png}\par\smallskip\raggedright\captext{图 1　CIFAR-100 上的 Top-1 准确率。上排为训练集，下排为验证集，四个子图的纵轴范围均为 0–100\%。}
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering\journalplot{01}\par\smallskip\raggedright\captext{图 1　CIFAR-100 上的 Top-1 准确率。上排为训练集，下排为验证集，四个子图的纵轴范围均为 0–100\%。}
 \end{minipage}\par
 SimCLR 和 MAE 的 R8 模型分别在第 7 轮和第 10 轮达到验证准确率峰值，此后训练准确率继续上升。R16 模型的验证峰值出现得较晚，SimCLR 在第 18 轮达到峰值，MAE 则在最后一轮达到峰值。\par
 \newpage
@@ -165,7 +168,7 @@ MAE & R8 & 58.30\% & 0.5812 & 0.9901 & 58.02\% & 0.5783 & 0.9908 \\
 MAE & R16 & 59.20\% & 0.5897 & 0.9898 & 59.62\% & 0.5945 & 0.9906 \\
 \bottomrule\end{tabularx}\stopTB
 在 ImageNet-mini 上，MAE 线性探针的验证准确率比 SimCLR 高 3.01 个百分点，与 CIFAR-100 上的排序相反。两种模型采用 LoRA 后的验证准确率均高于各自的线性探针。秩由 8 增至 16 时，SimCLR 的验证准确率下降 0.21 个百分点，MAE 提高 0.90 个百分点。\par
-\par\smallskip\noindent\begin{minipage}{\linewidth}\centering\includegraphics[trim=0 16 0 39,clip,width=\linewidth]{../../contributions/01/im04/curve.png}\par\smallskip\raggedright\captext{图 2　ImageNet-mini 上的 Top-1 准确率。上排为训练集，下排为验证集，两排纵轴范围不同。}
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering\journalplot{02}\par\smallskip\raggedright\captext{图 2　ImageNet-mini 上的 Top-1 准确率。上排为训练集，下排为验证集，两排纵轴范围不同。}
 \end{minipage}\par
 四组 LoRA 实验的验证准确率均在第 5 至第 7 轮达到峰值。末轮训练准确率均超过 97\%，验证准确率较峰值低 1.52 至 2.87 个百分点，说明训练后期可能出现过拟合。\par
 \newpage
@@ -180,9 +183,9 @@ CIFAR-100 & 97.03\% & 36.25\% & 0.3610 & 0.9150 & 35.83\% & 0.3556 & 0.9139 \\
 ImageNet-mini & 99.01\% & 5.68\% & 0.0530 & 0.8025 & 5.75\% & 0.0534 & 0.7956 \\
 \bottomrule\end{tabularx}\stopTB
 在相同数据划分下，四个线性探针的验证和测试准确率均高于从头训练的模型。以各数据集上验证准确率较低的线性探针为参照，CIFAR-100 上的 MAE 仍高出随机基线 22.75 个百分点，ImageNet-mini 上的 SimCLR 高出 39.58 个百分点。\par
-\par\smallskip\noindent\begin{minipage}{\linewidth}\centering\includegraphics[trim=0 12 0 35,clip,width=\linewidth]{../../contributions/10/curve.png}\par\smallskip\raggedright\captext{图 3　随机初始化模型的训练与验证准确率（上）及验证特征的累计能量（下）。下排横轴采用对数刻度，圆点标示累计能量首次达到 90\% 的主成分数。}
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering\journalplot{03}\par\smallskip\raggedright\captext{图 3　随机初始化模型的训练与验证准确率（上）及验证特征的累计能量（下）。下排横轴采用对数刻度，圆点标示累计能量首次达到 90\% 的主成分数。}
 \end{minipage}\par
-ImageNet-mini 的验证准确率在第 12 轮达到 7.44\%，至第 30 轮降为 5.68\%，而训练准确率已达 99.01\%。CIFAR-100 的末轮训练与验证准确率相差 60.78 个百分点。两组实验均表现出过拟合，尤其是在每类仅有 80 张训练图像的 ImageNet-mini 上。\par
+ImageNet-mini 的验证准确率在第 12 轮达到 7.44\%，至第 30 轮降为 5.68\%，而训练准确率已达 99.01\%。CIFAR-100 的末轮训练与验证准确率相差 60.78 个百分点。两组实验均表现出过拟合，尤其是在每类仅有 80 张训练图像的 ImageNet-mini 上。在相同划分和随机种子下，另一次 ImageNet-mini 训练也呈现相似的过拟合趋势（附录 C）。\par
 两组基线在训练时均采用固定的完整图像输入，增强视图仅用于表征测量。预训练模型另有无标签数据的训练经历，且不同策略更新的参数量不同，表 5 的差距反映了这些条件的综合影响。\par
 \newpage
 \pdfbookmark[1]{监督训练前后的几何}{page7}
@@ -228,7 +231,7 @@ MAE & R8 & 26.56 & 24.80 / 33.86 & 0.4622 / 0.8102 & 0.5705 & 0.2096 & -2.6704 \
 MAE & R16 & 26.40 & 24.14 / 33.82 & 0.4427 / 0.8193 & 0.5404 & 0.2062 & -2.7283 \\
 \bottomrule\end{tabularx}\stopTB
 范数和欧氏距离由原始向量计算，余弦距离、对齐损失 $A$ 和均匀性指标 $U$ 由单位化向量计算。线性探针训练后重新提取的特征与预训练特征一致，表 7 和表 8 合并列出两者的统计量。\par
-\par\smallskip\noindent\begin{minipage}{\linewidth}\centering\includegraphics[trim=0 29 0 39,clip,width=\linewidth]{../../contributions/01/cf/stats.png}\par\smallskip\raggedright\captext{图 5　CIFAR-100 验证集的平均余弦距离（上）与欧氏距离（下），共 177,000 对同类样本和 17,820,000 对异类样本。}
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering\journalplot{05}\par\smallskip\raggedright\captext{图 5　CIFAR-100 验证集的平均余弦距离（上）与欧氏距离（下），共 177,000 对同类样本和 17,820,000 对异类样本。}
 \end{minipage}\par
 微调前，MAE 特征的类内和类间余弦距离均大于 SimCLR。由于类间距离的相对差异更大，MAE 的类内外距离比 $R$ 较低。MAE 的单位向量分布也更均匀，但其线性探针的验证准确率低于 SimCLR。\par
 对 MAE 采用 R16 后，对齐损失由 0.0054 增至 0.2062，$R$ 由 0.7164 降至 0.5404。这表明同一图像两个增强视图间的距离增大，而同类图像相对于异类图像更为接近。\par
@@ -248,7 +251,7 @@ MAE & R8 & 23.04 & 23.15 / 29.30 & 0.5182 / 0.8055 & 0.6434 & 0.2641 & -2.9904 \
 MAE & R16 & 23.69 & 23.77 / 30.46 & 0.5195 / 0.8246 & 0.6299 & 0.2875 & -3.0391 \\
 \bottomrule\end{tabularx}\stopTB
 在 ImageNet-mini 上，SimCLR 的预训练特征具有较低的 $U$ 和 $R$，但线性探针的验证准确率低于 MAE。两个数据集上的模型排序虽有反转，线性分类性能较好的模型均具有较高的 $U$ 和 $R$。由于生成增强视图的方式不同，对齐损失仅在同一模型的不同适配方式之间比较。\par
-\par\smallskip\noindent\begin{minipage}{\linewidth}\centering\includegraphics[trim=0 29 0 39,clip,width=\linewidth]{../../contributions/01/im04/stats.png}\par\smallskip\raggedright\captext{图 6　ImageNet-mini 验证集的平均余弦距离（上）与欧氏距离（下），共 45,000 对同类样本和 49,950,000 对异类样本。}
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering\journalplot{06}\par\smallskip\raggedright\captext{图 6　ImageNet-mini 验证集的平均余弦距离（上）与欧氏距离（下），共 45,000 对同类样本和 49,950,000 对异类样本。}
 \end{minipage}\par
 低秩适配对两种模型类内外距离比的影响方向相反。MAE 的 $R$ 从 0.7798 降至 R8 的 0.6434 和 R16 的 0.6299。SimCLR 的 $R$ 则从 0.6878 升至 0.7458 和 0.7391。\par
 对每张验证图像，按余弦距离在其余图像中选取最近邻。SimCLR 的最近邻同类比例从预训练时的 15.98\% 提高到 R8 的 30.92\% 和 R16 的 32.12\%。因此，局部近邻的类别一致性可以提高，即使全体样本对的类内外距离比有所增大。\par
@@ -307,7 +310,7 @@ MAE & R8 特征 & 68.73\% & 83.99\% & 103 \\
 MAE & R16 特征 & 67.91\% & 84.10\% & 102 \\
 \bottomrule\end{tabularx}\stopTB
 对中心化的特征矩阵和不含偏置、未经中心化的分类器权重矩阵分别进行奇异值分解（SVD）。累计能量 $E(k)$ 为前 $k$ 个奇异值的平方和占全部奇异值平方和的比例，$k_{90}$ 表示累计能量首次达到 90\% 所需的维数。\par
-\par\smallskip\noindent\begin{minipage}{\linewidth}\centering\includegraphics[trim=0 16 0 39,clip,width=\linewidth]{../../contributions/01/cf/spectrum.png}\par\smallskip\raggedright\captext{图 9　CIFAR-100 上的累计能量（上）与奇异值谱（下）。分类器权重矩阵有 100 个奇异值，特征矩阵有 768 个奇异值。上排横轴和下排纵轴采用对数刻度。}
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering\journalplot{09}\par\smallskip\raggedright\captext{图 9　CIFAR-100 上的累计能量（上）与奇异值谱（下）。分类器权重矩阵有 100 个奇异值，特征矩阵有 768 个奇异值。上排横轴和下排纵轴采用对数刻度。}
 \end{minipage}\par
 MAE 的预训练特征仅需 2 个主成分即可解释 90\% 的方差，分类器权重达到相同能量比例则需 51 个方向。R8 和 R16 使特征的 $k_{90}$ 分别增至 103 和 102。SimCLR 的相应维数由 161 增至 255 和 244。两种模型在适配后的方差分布均趋于分散，且 R16 的 $k_{90}$ 略低于 R8。\par
 \newpage
@@ -327,7 +330,7 @@ MAE & LP 分类器权重 & 25.48\% & 61.37\% & 179 \\
 MAE & R8 特征 & 45.58\% & 67.96\% & 211 \\
 MAE & R16 特征 & 47.79\% & 69.37\% & 203 \\
 \bottomrule\end{tabularx}\stopTB
-\par\smallskip\noindent\begin{minipage}{\linewidth}\centering\includegraphics[trim=0 16 0 39,clip,width=\linewidth]{../../contributions/01/im04/spectrum.png}\par\smallskip\raggedright\captext{图 10　ImageNet-mini 上的累计能量（上）与奇异值谱（下）。各矩阵均含 768 个奇异值。上排横轴和下排纵轴采用对数刻度。}
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering\journalplot{10}\par\smallskip\raggedright\captext{图 10　ImageNet-mini 上的累计能量（上）与奇异值谱（下）。各矩阵均含 768 个奇异值。上排横轴和下排纵轴采用对数刻度。}
 \end{minipage}\par
 在两个数据集上，MAE 预训练特征的前十个主成分均解释了超过 94\% 的方差，SimCLR 则均低于 47\%。在 ImageNet-mini 上，MAE 特征的 $k_{90}$ 为 3，线性分类器权重的 $k_{90}$ 为 179。两个矩阵的奇异值反映各自的能量分布，主方向的重合程度还取决于奇异向量 [9]。\par
 以 MAE 的 R8 为例，前十个奇异值的平方和由约 31.7 万增至 201.0 万，全部奇异值的平方和则由约 33.5 万增至 440.9 万。前十个主成分的绝对能量随适配增加，但总能量增长得更快，因此前十个主成分的能量占比下降。\par
@@ -337,7 +340,7 @@ MAE & R16 特征 & 47.79\% & 69.37\% & 203 \\
 MAE 在 CIFAR-100 训练集上的前十个主成分解释了 97.85\% 的特征方差。为考察这些方向对分类的贡献，本节固定已训练的分类器，仅改变输入特征。第 6.3 和 6.4 节为事后分析，均使用训练集和验证集，未参与模型选择及预设假设的判定。\par
 \secB{主成分估计与特征投影}
 分别由两个模型的 48,000 个训练向量估计均值 $\mu$ 及前十个主成分张成的子空间的正交投影矩阵 $P$。对于验证特征 $x$，保留前十个主成分时，输入为 $\mu+P(x-\mu)$。移除这十个主成分时，输入为 $x-P(x-\mu)$。两种变换均保留训练均值。使用完整特征时，两个分类器的预测与原实验逐样本一致。\par
-\par\smallskip\noindent\begin{minipage}{\linewidth}\centering\includegraphics[width=1.0\linewidth]{../../contributions/01/cf/probe/stats.png}\par\smallskip\raggedright\captext{图 11　前十个主成分的训练方差解释率与验证准确率。随机对照分别移除 64 个随机生成的十维正交子空间，图中给出准确率的中位数、最小值和最大值。各对照匹配移除维数，所移除的方差不同。}
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering\journalplot{11}\par\smallskip\raggedright\captext{图 11　前十个主成分对特征和类别分数差异的方差解释率（左）与固定分类器的验证准确率（右）。随机对照每次移除一个十维随机子空间，柱高为 64 次准确率的中位数，误差线表示最小值至最大值。}
 \end{minipage}\par
 \secB{低方差方向的分类贡献}
 仅保留前十个主成分时，MAE 的验证准确率由 59.00\% 降至 11.52\%。移除前十个主成分时，MAE 和 SimCLR 的验证准确率分别降至 45.48\% 和 56.65\%，正确分类样本数分别减少 811 和 722。两者的准确率降幅均超过各自的 64 次随机对照。\par
@@ -399,7 +402,7 @@ ImageNet-mini · MAE & R16 & 0.342947 & 0.657053 & +40.09\% & 0.420427 \\
 \pdfbookmark[1]{逐图分类与跨模型相似性}{page17}
 \secA{7.3　跨模型预测一致性与表征相似性}
 在 CIFAR-100 的 6,000 张验证图像中，SimCLR 与 MAE 的 R16 模型分别正确分类 4,885 和 4,909 张，准确率相差 0.40 个百分点。其中仅 SimCLR 分类正确的有 506 张，仅 MAE 分类正确的有 530 张。两个模型的正确分类数相差 24 张，但预测正误不同的图像有 1,036 张，占 17.27\%。\par
-\par\smallskip\noindent\begin{minipage}{\linewidth}\centering\includegraphics[width=1.0\linewidth]{../../contributions/01/cf/cka/stats.png}\par\smallskip\raggedright\captext{图 12　CIFAR-100 上两种模型的预测正误分布（左）和线性中心化核对齐度（右）。实心点表示按图像配对的观测值，空心点表示类内随机置换的理论期望。}
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering\journalplot{12}\par\smallskip\raggedright\captext{图 12　CIFAR-100 上两种模型的预测正误分布（左）和线性中心化核对齐度（右）。实心点表示按图像配对的观测值，空心点表示类内随机置换的理论期望。}
 \end{minipage}\par
 两个模型共同误分类的 585 张图像中，274 张的预测类别相同，311 张的预测类别不同。\par
 \secB{类别结构与样本对应关系}
@@ -460,7 +463,7 @@ CIFAR-100 · MAE & 6 & 0 & 14 & +0.403 & +1.57 \\
 ImageNet-mini · SimCLR & 4 & 0 & 16 & -0.516 & -0.21 \\
 ImageNet-mini · MAE & 10 & 0 & 10 & -0.262 & +0.90 \\
 \bottomrule\end{tabularx}\stopTB
-\par\smallskip\noindent\begin{minipage}{\linewidth}\centering\includegraphics[width=0.98\linewidth]{../../contributions/06/curve.png}\par\smallskip\raggedright\captext{图 13　ImageNet-mini 上 MAE 的逐轮验证准确率差（左）和末轮类内外余弦距离比（右）。}
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering\journalplot{13}\par\smallskip\raggedright\captext{图 13　ImageNet-mini 上 MAE 的逐轮验证准确率差（左，R16 减 R8）和不同训练状态下的类内与类间平均距离之比（右）。圆点和方块分别表示余弦距离比与欧氏距离比。}
 \end{minipage}\par
 \secB{验证准确率的轮间波动}
 在 ImageNet-mini 上，MAE 的两种秩配置各领先 10 轮。第 17 轮 R16 正确分类的样本比 R8 少 119 个，到末轮则多 90 个。最后五轮的平均差为 $-0.262$ 个百分点，与末轮的 $+0.90$ 个百分点方向相反。SimCLR 的 R16 在 20 轮中有 16 轮领先，但第 19 轮落后 3.51 个百分点，末轮仍落后 0.21 个百分点。\par
@@ -473,7 +476,7 @@ ImageNet-mini · MAE & 10 & 0 & 10 & -0.262 & +0.90 \\
 \secB{视图相似度与类内外距离}
 对同一图像经两次增强得到的单位特征 $u$ 和 $v$，有 $\|u-v\|_2^2=2-2u^\top v$。按图像标识配对后，平均视图余弦相似度等于 $1-A/2$。该指标度量模型对同一图像不同增强方式的一致性。\par
 类内与类间距离则基于不同图像的完整输入特征计算。秩由 8 增至 16 后，类内和类间平均余弦距离分别增加 0.008432 和 0.038727。由于类间距离的相对增幅更大，二者之比由 0.6492 降至 0.6241。\par
-\par\smallskip\noindent\begin{minipage}{\linewidth}\centering\includegraphics[trim=0 38 0 0,clip,width=.992\linewidth]{../../contributions/07/stats.png}\par\smallskip\raggedright\captext{图 14　CIFAR-100 上 SimCLR 的逐轮验证正确分类数之差（R16 减 R8）（左）与末轮测试结果（右）。验证集和测试集各有 6,000 张图像。}
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering\journalplot{14}\par\smallskip\raggedright\captext{图 14　CIFAR-100 上 SimCLR 的逐轮验证集正确分类数之差（左，R16 减 R8）与末轮测试集配对计数（右）。验证集和测试集各有 6,000 张图像。}
 \end{minipage}\par
 \secB{验证集和测试集的预测差异}
 在 20 轮训练中，R16 的验证集正确分类数有 18 轮高于 R8，差值中位数为 36 张。第 16 轮，R16 比 R8 少正确分类 118 张图像。至末轮，R16 和 R8 分别正确分类 4,885 和 4,751 张图像。\par
@@ -513,7 +516,7 @@ LoRA [4] 约束权重增量的秩，残差式低秩重缩放方法 [6] 则调整
 经 32 再放大 & -0.392225 & -0.481308 & -0.089083 & 0.782781 & 0.783434 & +0.000652 \\
 \bottomrule\end{tabularx}\stopTB
 \captext{差值为 MAE 减 SimCLR，先相减再舍入。原图在相同环境下重新计算的指标与表 17 所用测量值相差小于 $10^{-6}$。}
-\par\smallskip\noindent\begin{minipage}{\linewidth}\centering\includegraphics[width=0.99\linewidth]{../../contributions/01/im04/resolution/stats.png}\par\smallskip\raggedright\captext{图 15　均匀性差值（左）与类内外余弦距离比差值（右）。虚线上方为 ImageNet-mini 的配对对照，虚线下方为 CIFAR-100 的原始测量。}
+\par\smallskip\noindent\begin{minipage}{\linewidth}\centering\journalplot{15}\par\smallskip\raggedright\captext{图 15　均匀性差值（左）与类内外余弦距离比差值（右）。虚线上方为 ImageNet-mini 的配对对照，虚线下方为 CIFAR-100 的原始测量。}
 \end{minipage}\par
 \secB{均匀性与类内外距离比的变化}
 降采样后，SimCLR 的 $U$ 升高，MAE 的 $U$ 降低，均匀性排序反转。两种模型的 $R$ 均升高，差值缩小至 $+0.000652$，符号保持不变。原图与降采样图像的表征余弦相似度均值在 SimCLR 上为 0.864886，在 MAE 上为 0.963181。\par
@@ -602,98 +605,36 @@ ImageNet-mini 上的 SimCLR 分别对 Q、V 进行适配并采用 FP16 混合精
 {\fontsize{9bp}{12bp}\selectfont\color{dust}GitHub 仓库首页的贡献者列表\par}
 \end{minipage}\par
 \par\medskip\noindent\begin{minipage}{\linewidth}\centering
-\begingroup
-\definecolor{ghblue}{HTML}{184678}
-\definecolor{ghgreen}{HTML}{00776A}
-\definecolor{ghink}{HTML}{192F44}
-\definecolor{ghgrey}{HTML}{526375}
-\definecolor{ghline}{HTML}{CFDAE0}
-\begin{tikzpicture}[x=1mm,y=1mm,inner sep=0pt,outer sep=0pt,
-  text=ghink,font=\fontsize{9bp}{11bp}\selectfont]
-\path[use as bounding box] (0,0) rectangle (162,81);
-\foreach \x/\namea/\nameb in {17/登记任务/Issue,59/发起合并请求/Pull Request,103/检查与复核/GitHub Actions,145/合入主分支/main}{
-  \node[font=\sffamily\fontsize{10.5bp}{12bp}\selectfont] at (\x,77) {\namea};
-  \node[text=ghgrey] at (\x,65.5) {\nameb};
-}
-\draw[ghblue,line width=1.05pt] (5,71.5)--(157,71.5);
-\draw[ghgreen,line width=1.05pt,rounded corners=2mm] (38,71.5)--(44,60.5)--(118,60.5)--(124,71.5);
-\node[fill=white,text=ghgreen,inner xsep=2mm,font=\fontsize{8.5bp}{10bp}\selectfont] at (81,60.5) {按评审意见更新同一分支};
-\foreach \x in {17,59,103,145}{
-  \draw[ghblue,fill=white,line width=1.15pt] (\x,71.5) circle (1.42mm);
-}
-\foreach \x in {44,118}{\fill[ghgreen] (\x,60.5) circle (1.07mm);}
-\fill[ghgreen] (145,71.5) circle (.8mm);
-\draw[ghline] (1,55)--(161,55);
-\node[anchor=west,font=\sffamily\fontsize{10bp}{12bp}\selectfont,text=ghblue] at (1.5,49.6) {已合入 PR 的作者人数};
-\node[anchor=east,text=ghgrey] at (77,49.6) {全组 11 人};
-\node[anchor=west,font=\sffamily\fontsize{10bp}{12bp}\selectfont,text=ghgreen] at (85,49.6) {当日合入的 PR};
-\node[anchor=east,text=ghgrey] at (160,49.6) {合计 29 项};
-\foreach \x in {2,85}{
- \foreach \y in {10,24,38}{\draw[ghline,line width=.35pt] (\x,\y)--++(75,0);}
-}
-
-\draw[ghblue,line width=1.3pt] (6.0,12.55)--(13.4,12.55)--(20.8,17.65)--(28.2,17.65)--(35.6,17.65)--(43.0,20.20)--(50.4,20.20)--(57.8,30.40)--(65.2,35.50)--(72.6,38.05);
-\draw[ghblue,fill=white,line width=.9pt] (6.0,12.55) circle (.92mm);
-\node[text=ghblue,font=\bfseries\fontsize{9.3bp}{11bp}\selectfont] at (6.0,15.60) {1};
-\fill[ghgreen] (87.0,10) rectangle (91.0,17.00);
-\node[text=ghgreen,font=\fontsize{9bp}{11bp}\selectfont] at (89.0,19.60) {4};
-\node[text=ghgrey] at (6.0,6.7) {21};
-\node[text=ghgrey] at (89.0,6.7) {21};
-\draw[ghblue,fill=white,line width=.9pt] (13.4,12.55) circle (.92mm);
-\node[text=ghgrey,font=\fontsize{9bp}{11bp}\selectfont] at (96.4,12.60) {0};
-\node[text=ghgrey] at (13.4,6.7) {22};
-\node[text=ghgrey] at (96.4,6.7) {22};
-\draw[ghblue,fill=white,line width=.9pt] (20.8,17.65) circle (.92mm);
-\node[text=ghblue,font=\bfseries\fontsize{9.3bp}{11bp}\selectfont] at (20.8,20.70) {3};
-\fill[ghgreen] (101.8,10) rectangle (105.8,13.50);
-\node[text=ghgreen,font=\fontsize{9bp}{11bp}\selectfont] at (103.8,16.10) {2};
-\node[text=ghgrey] at (20.8,6.7) {23};
-\node[text=ghgrey] at (103.8,6.7) {23};
-\draw[ghblue,fill=white,line width=.9pt] (28.2,17.65) circle (.92mm);
-\node[text=ghgrey,font=\fontsize{9bp}{11bp}\selectfont] at (111.2,12.60) {0};
-\node[text=ghgrey] at (28.2,6.7) {24};
-\node[text=ghgrey] at (111.2,6.7) {24};
-\draw[ghblue,fill=white,line width=.9pt] (35.6,17.65) circle (.92mm);
-\node[text=ghgrey,font=\fontsize{9bp}{11bp}\selectfont] at (118.6,12.60) {0};
-\node[text=ghgrey] at (35.6,6.7) {25};
-\node[text=ghgrey] at (118.6,6.7) {25};
-\draw[ghblue,fill=white,line width=.9pt] (43.0,20.20) circle (.92mm);
-\node[text=ghblue,font=\bfseries\fontsize{9.3bp}{11bp}\selectfont] at (43.0,23.25) {4};
-\fill[ghgreen] (124.0,10) rectangle (128.0,11.75);
-\node[text=ghgreen,font=\fontsize{9bp}{11bp}\selectfont] at (126.0,14.35) {1};
-\node[text=ghgrey] at (43.0,6.7) {26};
-\node[text=ghgrey] at (126.0,6.7) {26};
-\draw[ghblue,fill=white,line width=.9pt] (50.4,20.20) circle (.92mm);
-\node[text=ghgrey,font=\fontsize{9bp}{11bp}\selectfont] at (133.4,12.60) {0};
-\node[text=ghgrey] at (50.4,6.7) {27};
-\node[text=ghgrey] at (133.4,6.7) {27};
-\draw[ghblue,fill=white,line width=.9pt] (57.8,30.40) circle (.92mm);
-\node[text=ghblue,font=\bfseries\fontsize{9.3bp}{11bp}\selectfont] at (57.8,33.45) {8};
-\fill[ghgreen] (138.8,10) rectangle (142.8,18.75);
-\node[text=ghgreen,font=\fontsize{9bp}{11bp}\selectfont] at (140.8,21.35) {5};
-\node[text=ghgrey] at (57.8,6.7) {28};
-\node[text=ghgrey] at (140.8,6.7) {28};
-\draw[ghblue,fill=white,line width=.9pt] (65.2,35.50) circle (.92mm);
-\node[text=ghblue,font=\bfseries\fontsize{9.3bp}{11bp}\selectfont] at (65.2,38.55) {10};
-\fill[ghgreen] (146.2,10) rectangle (150.2,38.00);
-\node[text=ghgreen,font=\fontsize{9bp}{11bp}\selectfont] at (148.2,40.60) {16};
-\node[text=ghgrey] at (65.2,6.7) {29};
-\node[text=ghgrey] at (148.2,6.7) {29};
-\draw[ghblue,fill=white,line width=.9pt] (72.6,38.05) circle (.92mm);
-\node[text=ghblue,font=\bfseries\fontsize{9.3bp}{11bp}\selectfont] at (72.6,41.10) {11};
-\fill[ghgreen] (153.6,10) rectangle (157.6,11.75);
-\node[text=ghgreen,font=\fontsize{9bp}{11bp}\selectfont] at (155.6,14.35) {1};
-\node[text=ghgrey] at (72.6,6.7) {30};
-\node[text=ghgrey] at (155.6,6.7) {30};
-\foreach \x in {39.5,122.5}{\node[text=ghgrey,font=\fontsize{8bp}{9bp}\selectfont] at (\x,1.8) {12 月（北京时间）};}
-\end{tikzpicture}
-\endgroup
+\journalplot{B1}
 \par\end{minipage}\par
-\captext{图 B1　项目协作流程及参与情况。左图为累计参与成员数，右图为每日合入的合并请求数。统计截至 12 月 30 日第 11 位成员的工作合入主分支时。}
+\captext{图 B1　主分支累计参与人数（左）与每日合并的请求数（右）。截至 12 月 30 日第 11 位成员的工作合入时，共合并 29 个请求。}
 \secB{实验记录与版本管理}
 小组通过 GitHub Issues 登记实验配置与进度，使用统一的实验编号关联训练记录、模型配置和评价结果。成员在独立分支提交代码和分析，通过合并请求（Pull Request）开展交叉审阅。GitHub Actions 自动执行格式检查与回归测试。小组使用 Codex 辅助代码检查、结果复算和文稿修订。\par
 \secB{数据划分的交叉核验}
 初次按类别分层划分 CIFAR-100 时，成员发现 9 组像素完全相同的图像分属不同子集。小组在同一类别内交换了 12 对样本，随后由另一位成员独立重建索引。复验表明，24 条记录的集合归属发生变化，各类别样本量保持不变，跨集合重复图像已消除。\par
 \secB{补充实验}
 针对初步分析中方差集中与分类性能不一致的现象，小组设计了主成分投影和线性探针重训练实验（第 6.3、6.4 节）。针对两套数据上均匀性排序的差异，又在相同图像上比较了两种分辨率处理（第 9.3 节）。上述补充实验的脚本、统计结果和图表均纳入版本管理。\par
+\newpage
+\pdfbookmark[1]{附录 C · 随机初始化基线的重复实验}{page27}
+\secA{附录 C　随机初始化基线的重复实验}
+在 ImageNet-mini 上，从头训练的 ViT-B/16 末轮训练准确率为 99.01\%，验证准确率仅为 5.68\%。为考察这一差距能否重现，我们将第 3.3 节的主实验与另一份\href{https://github.com/Truman-min-show/ssl-representation-lab/pull/37}{独立完成的训练记录}进行比较。\par
+\secB{数据与训练设置}
+两次实验共用同一数据划分，1,000 个类别各有 80 张训练图像、10 张验证图像和 10 张测试图像。随机种子固定为 42，采用 AdamW 在 FP32 精度下更新全部参数，学习率为 $3\times10^{-4}$，有效批量为 128。训练共 30 轮，测试集仅用于评估末轮模型。\par
+\par\medskip\noindent\begin{minipage}{\linewidth}\centering\journalplot{C1}
+\par\smallskip\raggedright\captext{图 C1　随机初始化模型在 ImageNet-mini 上的逐轮准确率。两次训练使用同一随机种子。训练准确率按各批次累计，验证准确率由每轮结束时的模型计算。两图的纵轴范围不同。}
+\end{minipage}\par
+\startTB
+\tablecap{表 C1　两次训练的验证峰值及第 30 轮的分类与表征指标}
+\begin{tabularx}{\linewidth}{lYrrrrrr}
+\toprule\rowcolor{ice}实验 & 验证峰值（轮次） & 训练集 & 验证集 & 测试集 & $R$ & $U$ & $k_{90}$ \\
+\midrule
+主实验 & 7.44\%（12） & 99.01\% & 5.68\% & 5.75\% & 0.9592 & $-3.8263$ & 341 \\
+重复实验 & 7.74\%（11） & 99.08\% & 6.05\% & 5.68\% & 0.9563 & $-3.7997$ & 340 \\
+\bottomrule\end{tabularx}
+\captext{分类指标为 Top-1 准确率。$R$ 为类内外余弦距离比，$U$ 为均匀性指标，$k_{90}$ 为累计解释验证特征 90\% 方差所需的最少主成分数。}
+\stopTB
+\secB{分类性能与表征变化}
+两次训练的验证准确率分别在第 12 轮和第 11 轮达到峰值，到末轮分别下降 1.76 和 1.69 个百分点。此时训练准确率都已超过 99\%。重复实验的末轮验证准确率高出 0.37 个百分点，测试准确率却低了 0.07 个百分点。\par
+训练前，两次实验的 $k_{90}$ 均为 10，$R$ 均为 0.8908。训练后，$k_{90}$ 增至 340 左右，$R$ 也更接近 1。特征方差分散到更多方向，同类样本与异类样本的平均余弦距离却更为接近。\par
+两次运行的代码版本和计算环境有所不同。重复实验在第 9 轮和第 13 轮后暂停并恢复，但两条验证曲线在第 1 轮就已分开，因而无法单独估计恢复训练的影响。两次使用同一随机种子，也无法据此估计不同种子之间的变异。\par
 \end{document}

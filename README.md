@@ -4,11 +4,11 @@
 
 **GitHub 公开仓库**　<https://github.com/Truman-min-show/ssl-representation-lab>
 
-**[下载匿名提交包（ZIP，约 33 MiB）](https://github.com/Truman-min-show/ssl-representation-lab/releases/download/v1.0.0/ssl-representation-lab-v1.0.0-public.zip)** · [v1.0.0 发布说明](https://github.com/Truman-min-show/ssl-representation-lab/releases/tag/v1.0.0) · [SHA-256 校验值](https://github.com/Truman-min-show/ssl-representation-lab/releases/download/v1.0.0/SHA256SUMS.txt)
+**[下载匿名提交包（ZIP）](https://github.com/Truman-min-show/ssl-representation-lab/releases/download/v1.1.0/ssl-representation-lab-v1.1.0-public.zip)** · [v1.1.0 发布说明](https://github.com/Truman-min-show/ssl-representation-lab/releases/tag/v1.1.0) · [SHA-256 校验值](https://github.com/Truman-min-show/ssl-representation-lab/releases/download/v1.1.0/SHA256SUMS.txt)
 
-**单独下载 PDF**　[文献综述（9 页）](https://github.com/Truman-min-show/ssl-representation-lab/releases/download/v1.0.0/literature.pdf) · [实验报告（26 页）](https://github.com/Truman-min-show/ssl-representation-lab/releases/download/v1.0.0/experiment.pdf) · [实验假设校验（2 页）](https://github.com/Truman-min-show/ssl-representation-lab/releases/download/v1.0.0/validation.pdf)
+**单独下载 PDF**　[文献综述（9 页）](https://github.com/Truman-min-show/ssl-representation-lab/releases/download/v1.1.0/literature.pdf) · [实验报告（27 页）](https://github.com/Truman-min-show/ssl-representation-lab/releases/download/v1.1.0/experiment.pdf) · [实验假设校验（2 页）](https://github.com/Truman-min-show/ssl-representation-lab/releases/download/v1.1.0/validation.pdf)
 
-[一页项目导读](https://github.com/Truman-min-show/ssl-representation-lab/releases/download/v1.0.0/guide.pdf) 给出阅读顺序和复核入口。实验报告附录 A 汇总 18 项实验，附录 B 记录全组的 GitHub 协作过程。提交包还包含代码、实验结果、[LaTeX 源码](report/latex/README.md)和配图，离线复核步骤见 `00_阅读与复现说明.txt`。
+[一页项目导读](https://github.com/Truman-min-show/ssl-representation-lab/releases/download/v1.1.0/guide.pdf) 给出阅读顺序和复核入口。实验报告附录 A 汇总 18 项实验，附录 B 记录全组的 GitHub 协作过程，[附录 C](report/experiment.md#repetition) 比较 ImageNet-mini 随机初始化基线的两次同种子训练。提交包还包含代码、实验结果、[LaTeX 源码](report/latex/README.md)和配图，离线复核步骤见 `00_阅读与复现说明.txt`。
 
 ## 小组协作
 
@@ -26,13 +26,14 @@
 
 ### 复核统计结果
 
-从仓库根目录运行以下命令即可复算公开统计，无需权重和图像。曲线、谱、距离与投影的重绘条件见[复核说明](audit/README.md)。训练、预检和不同方法的切换见[运行说明](docs/run.md)。
+从仓库根目录运行以下命令即可复算公开统计，无需权重和图像。[统计图绘制与排版](report/latex/README.md)介绍如何从公开记录生成报告中的矢量图，投影复现条件见[复核说明](audit/README.md)。训练、预检和不同方法的切换见[运行说明](docs/run.md)。
 
 ```sh
 python audit/verify_validation.py
 python audit/compare.py
 python audit/test_comparison.py
 python audit/verify_baselines.py
+python audit/verify_repetition.py
 python audit/plot_probe.py
 python audit/plot_resolution.py
 python audit/plot_cka.py
