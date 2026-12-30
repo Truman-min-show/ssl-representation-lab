@@ -1,0 +1,48 @@
+{
+  "analysis": {
+    "block_size": 512,
+    "tsne_perplexity": 30,
+    "umap_min_dist": 0.1,
+    "umap_neighbors": 15
+  },
+  "batch_size": 128,
+  "command": "python train.py trial --packet-id random --operator 10 --device cuda --workers 0",
+  "epochs": 30,
+  "eval_batch": 16,
+  "feature_dim": 768,
+  "final_test": {
+    "auc": 0.7962265865865866,
+    "f1": 0.05458938018775125,
+    "top1": 0.0568
+  },
+  "id": "im_random",
+  "last_train_loss": 0.040986187744140624,
+  "last_train_top1": 0.99075,
+  "lock_sha256": "4dc4c7d741d4d16c98003979d29efcba0f380cc5ffac6a0b9f5332a7ead9723f",
+  "lora": null,
+  "lr": 0.0003,
+  "micro_batch": 8,
+  "mode": "trial",
+  "n_classes": 1000,
+  "n_test": 10000,
+  "n_val": 10000,
+  "operator": "10",
+  "optimizer": "AdamW",
+  "parameters": {
+    "backbone_frozen": 0,
+    "backbone_trainable": 85798656,
+    "head_trainable": 769000
+  },
+  "peak_cuda_bytes": 2437081088,
+  "plot_per_class": 2,
+  "precision": "fp32",
+  "release_commit": "b561d9649dd4e250ac4024e348a8c3249a169b5a",
+  "resumed": true,
+  "seed": 42,
+  "selection": "last",
+  "session_seconds": 24338.8962751,
+  "synthetic": false,
+  "training_seconds": 40398.96167419999,
+  "validation_top1": 0.0605,
+  "weight_decay": 0.01
+}
