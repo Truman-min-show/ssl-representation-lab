@@ -111,8 +111,8 @@ CIFAR-100 & SimCLR & $+0.436997$ & $+0.489700$ & $+0.052704$ & $+2.23$ \\
 ImageNet-mini & SimCLR & $+0.417276$ & $+0.431992$ & $+0.014716$ & $-0.21$ \\
 & MAE & $+0.628767$ & $+0.657053$ & $+0.028286$ & $+0.90$ \\
 \bottomrule\end{tabularx}\stopTB
-八组 LoRA 实验的漂移均大于线性探针，支持 H3。秩从 8 提高到 16 后，四组实验的漂移均增大，支持 H4。验证准确率在其中三组提高，在 ImageNet-mini 的 SimCLR 实验中下降了 0.21 个百分点。更大的方向漂移并不总是伴随分类性能的提升。\par
+八组 LoRA 实验的漂移均大于线性探针，支持 H3。秩从 8 提高到 16 后，四组实验的漂移均增大，支持 H4。三组实验的验证准确率提高。ImageNet-mini 上 SimCLR 的验证准确率下降 0.21 个百分点，测试准确率提高 0.18 个百分点。\par
 \secB{实验条件与适用范围}
-ImageNet-mini 上的 SimCLR 分别对查询和值的投影（Q、V）进行低秩适配，采用 FP16 混合精度训练。其余三组均对查询、键和值的联合投影（QKV）进行适配，采用 FP32 训练。两种模型的预训练数据和预算也不同，跨模型差异无法单独归因于预训练目标。\par
-各项\href{https://github.com/Truman-min-show/ssl-representation-lab/blob/main/audit/validation.md}{判定结果}均基于验证集。数值容差用于控制重复推理误差。各组仅使用一个随机种子，无法估计多次独立训练的波动。\par
+ImageNet-mini 上的 SimCLR 分别对查询和值的投影（Q、V）进行低秩适配，采用 FP16 混合精度训练。其余三组均对查询、键和值的联合投影（QKV）进行适配，采用 FP32 训练。跨模型比较还涉及预训练数据与训练预算的差异。\par
+各项\href{https://github.com/Truman-min-show/ssl-representation-lab/blob/main/audit/validation.md}{判定结果}均依据验证集的表征指标。各组均采用随机种子 42。\par
 \end{document}

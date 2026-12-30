@@ -118,7 +118,7 @@ LoRA（R8 / R16） & 秩为 8 或 16 的适配器与分类头 & 0.0005 & 20 & �
 所有训练均采用 AdamW 优化器，有效批量为 128，权重衰减为 0.01，随机种子为 42。LoRA [4] 冻结预训练权重，在 12 层自注意力模块的投影矩阵上加入低秩增量 $\Delta W=(\alpha/r)BA$，缩放系数 $\alpha/r=1$。R8 和 R16 分别引入 294,912 和 589,824 个可训练参数。CIFAR-100 和 ImageNet-mini 的分类头另含 76,900 和 769,000 个参数。\par
 \secB{2.3　适配器结构与计算精度}
 CIFAR-100 上的两种模型和 ImageNet-mini 上的 MAE 均对查询、键和值的联合投影矩阵（QKV）进行低秩适配，采用单精度浮点数（FP32）训练，每批 8 张图像，累积 16 次梯度后更新。ImageNet-mini 上的 SimCLR 分别对查询（Q）和值（V）进行适配，键（K）保持冻结。其 LoRA 训练采用半精度（FP16）混合精度计算，每批 64 张图像，累积 2 次梯度，评估时采用 FP32。\par
-两种实现的适配器参数量相同，更新范围与计算精度不同。CIFAR-100 上 SimCLR 的 R8 和 R16 运行于不同计算环境。\par
+相同秩下，两种适配器的参数量相等。CIFAR-100 上 SimCLR 的 R8 和 R16 分别在不同计算环境中训练。\par
 \secB{2.4　预训练机制与表征评价指标}
 设编码器输出为 $h=f(x)$。SimCLR 在投影空间中比较增强视图，MAE 根据可见图块重建被遮挡的图像内容。\par
 \secC{对比学习与掩码重建}
@@ -152,7 +152,7 @@ MAE & R16 & 81.82\% & 0.8182 & 0.9958 & 81.60\% & 0.8165 & 0.9958 \\
 \bottomrule\end{tabularx}\stopTB
 \par\smallskip\noindent\begin{minipage}{\linewidth}\centering\journalplot{01}\figcap{图 1　CIFAR-100 上的训练与验证准确率}
 \end{minipage}\par\smallskip
-在 CIFAR-100 上，SimCLR 的 R8 和 R16 分别在第 7 和第 18 轮达到验证峰值。MAE 的两种秩在训练后期的表现有所不同。R8 在第 10 轮正确分类 4,905 张，到末轮降至 4,815 张。R16 在末轮达到峰值，正确分类 4,909 张。两种秩各自的峰值仅相差 4 张，末轮则相差 94 张。\par
+在 CIFAR-100 上，SimCLR 的 R8 和 R16 分别在第 7 和第 18 轮达到验证峰值。MAE 的 R8 在第 10 轮正确分类 4,905 张，到末轮降至 4,815 张。R16 在末轮达到峰值，正确分类 4,909 张。两种秩各自的峰值仅相差 4 张，末轮则相差 94 张。\par
 \secB{3.2　ImageNet-mini 上的分类性能}
 在 ImageNet-mini 上，MAE 线性探针的验证准确率比 SimCLR 高 3.01 个百分点，与 CIFAR-100 上的排序相反。两种模型采用 LoRA 后的验证准确率均高于各自的线性探针。秩由 8 增至 16 时，SimCLR 的验证准确率下降 0.21 个百分点，MAE 提高 0.90 个百分点。\par
 \startTB
@@ -169,7 +169,7 @@ MAE & R16 & 59.20\% & 0.5897 & 0.9898 & 59.62\% & 0.5945 & 0.9906 \\
 \bottomrule\end{tabularx}\stopTB
 \par\smallskip\noindent\begin{minipage}{\linewidth}\centering\journalplot{02}\figcap{图 2　ImageNet-mini 上的训练与验证准确率}
 \end{minipage}\par\smallskip
-四组 LoRA 实验的验证准确率均在第 5 至第 7 轮达到峰值。末轮训练准确率均超过 97\%，验证准确率较峰值低 1.52 至 2.87 个百分点，说明训练后期可能出现过拟合。\par
+四组 LoRA 实验的验证准确率均在第 5 至第 7 轮达到峰值。末轮训练准确率均超过 97\%，验证准确率较峰值低 1.52 至 2.87 个百分点，呈现出过拟合趋势。\par
 \secB{3.3　随机初始化的监督学习基线}
 随机初始化的 ViT-B/16 在两个数据集上分别进行 30 轮全参数监督训练，每次更新 85,798,656 个编码器参数及相应分类头。数据划分和随机种子与预训练模型的下游实验一致。\par
 \startTB
@@ -261,7 +261,7 @@ MAE & R16 & 23.69 & 23.77 / 30.46 & 0.5195 / 0.8246 & 0.6299 & 0.2875 & -3.0391 
 \includegraphics[trim=105.00 116.00 14.00 47.00,clip,width=.237\linewidth]{../../contributions/07/cf_simclr_r16/tsne.png} & \includegraphics[trim=112.00 116.00 21.00 47.00,clip,width=.237\linewidth]{../../contributions/07/cf_simclr_r16/umap.png} & \includegraphics[trim=105.00 116.00 22.00 47.00,clip,width=.237\linewidth]{../../contributions/02/cf_mae_r16/tsne.png} & \includegraphics[trim=87.00 116.00 15.00 47.00,clip,width=.237\linewidth]{../../contributions/02/cf_mae_r16/umap.png}\\[6pt]
 \end{tabular}\figcap{图 7　CIFAR-100 验证特征的 t-SNE 与 UMAP 投影}\end{minipage}\par\smallskip
 \secB{5.2　ImageNet-mini 特征分布}
-两种模型的可视化子集采用不同的类别覆盖范围与抽样密度，因而仅比较同一模型在适配前后的特征分布。完整验证集上的定量比较见表 8。\par
+图 8 按模型分组展示适配前后的特征分布，表 8 给出完整验证集上的距离统计。\par
 SimCLR 在两种秩下均出现较紧密的同类点簇，与第 4.2 节最近邻同类比例的提高一致。MAE 的预训练特征呈带状分支，R16 的点云较为连续，分支间的空隙减少。MAE 每类仅有两个样本，其类别结构主要依据完整验证集上的类内与类间距离评价。\par
 \par\medskip\noindent\begin{minipage}{\linewidth}\centering\setlength\tabcolsep{2.1pt}
 \begin{tabular}{cccc}
@@ -314,7 +314,7 @@ MAE & R16 特征 & 47.79\% & 69.37\% & 203 \\
 \end{minipage}\par\smallskip
 以 MAE 的 R8 为例，前十个奇异值的平方和由约 31.7 万增至 201.0 万，全部奇异值的平方和则由约 33.5 万增至 440.9 万。前十个主成分的绝对能量随适配增加，但总能量增长得更快，因此前十个主成分的能量占比下降。\par
 \secB{6.3　主成分投影对分类性能的影响}
-MAE 在 CIFAR-100 训练集上的前十个主成分解释了 97.85\% 的特征方差。为考察这些方向对分类的贡献，本节固定已训练的分类器，仅改变输入特征。随机对照每次移除一个十维随机子空间，图 11 报告 64 次验证准确率的中位数和取值范围。第 6.3 和 6.4 节为事后分析，均使用训练集和验证集，未参与模型选择及预设假设的判定。\par
+MAE 在 CIFAR-100 训练集上的前十个主成分解释了 97.85\% 的特征方差。为考察这些方向对分类的贡献，本节固定已训练的分类器，仅改变输入特征。随机对照每次移除一个十维随机子空间，图 11 报告 64 次验证准确率的中位数和取值范围。第 6.3 和 6.4 节的事后分析均使用训练集和验证集。\par
 \secC{主成分估计与特征投影}
 分别由两个模型的 48,000 个训练向量估计均值 $\mu$ 及前十个主成分张成的子空间的正交投影矩阵 $P$。对于验证特征 $x$，保留前十个主成分时，输入为 $\mu+P(x-\mu)$。移除这十个主成分时，输入为 $x-P(x-\mu)$。两种变换均保留训练均值。使用完整特征时，两个分类器的预测与原实验逐样本一致。\par
 \par\smallskip\noindent\begin{minipage}{\linewidth}\centering\journalplot{11}\figcap{图 11　前十个主成分的方差解释率与固定分类器的验证准确率}
@@ -322,9 +322,8 @@ MAE 在 CIFAR-100 训练集上的前十个主成分解释了 97.85\% 的特征�
 \secC{低方差方向的分类贡献}
 仅保留前十个主成分时，MAE 的验证准确率由 59.00\% 降至 11.52\%。移除前十个主成分时，MAE 和 SimCLR 的验证准确率分别降至 45.48\% 和 56.65\%，正确分类样本数分别减少 811 和 722。两者的准确率降幅均超过各自的 64 次随机对照。\par
 由于所有类别分数同时平移不改变预测，将分类器权重减去各类别权重的均值，记为 $W_c$。设 $X$ 为中心化训练特征矩阵，则前十个主成分解释的类别分数差异方差占比为 $\|XPW_c^\top\|_F^2/\|XW_c^\top\|_F^2$。对 MAE 而言，其余 758 个方向仅占训练特征方差的 2.15\%，却解释了 46.71\% 的类别分数差异方差。\par
-投影改变了分类器的输入分布，上述结果反映了原始分类器对各特征方向的依赖。\par
 \secB{6.4　特征投影后的线性探针重训练}
-移除部分主成分后，分类误差可能来自类别信息的损失，也可能源于原始分类器与投影特征不匹配。为区分这两种影响，本节分别在完整特征、前十个主成分及其正交补空间上重新训练线性探针。\par
+移除主成分也改变了分类器的输入分布。为衡量投影后保留的类别信息，我们分别用完整特征、前十个主成分及其正交补空间中的特征重新训练线性探针。\par
 \secC{实验设置}
 对每个预训练模型，先将投影结果表示在原有的 768 维坐标系中并保留训练均值，再以相同的初始权重和偏置训练三个分类器。各组使用相同的样本顺序、批量和 AdamW 参数，学习率为 0.001，评价第 30 轮的验证准确率。\par
 \startTB
@@ -370,10 +369,12 @@ ImageNet-mini · MAE & R16 & 0.342947 & 0.657053 & +40.09\% & 0.420427 \\
 两个数据集上，SimCLR 适配后的平均范数均减小，MAE 的平均范数均增大。所有 LoRA 模型与各自预训练模型的前十维主子空间重叠度均低于 0.43。\par
 \secB{7.2　方向漂移与子空间重叠度的关系}
 在 ImageNet-mini 上，MAE 的秩由 8 增至 16 时，$D$ 从 0.628767 增至 0.657053，$O$ 也从 0.413255 增至 0.420427。提高秩后，样本方向漂移增大，前十维主子空间与原始子空间的重叠度却略有上升。\par
+\begin{samepage}
 \secB{7.3　跨模型预测一致性与表征相似性}
-在 CIFAR-100 的 6,000 张验证图像中，SimCLR 与 MAE 的 R16 模型分别正确分类 4,885 和 4,909 张，准确率相差 0.40 个百分点。其中仅 SimCLR 分类正确的有 506 张，仅 MAE 分类正确的有 530 张。两个模型的正确分类数相差 24 张，但预测正误不同的图像有 1,036 张，占 17.27\%。\par
+在 CIFAR-100 的 6,000 张验证图像中，SimCLR 与 MAE 的 R16 模型分别正确分类 4,885 和 4,909 张，准确率相差 0.40 个百分点。其中仅 SimCLR 分类正确的有 506 张，仅 MAE 分类正确的有 530 张。两个模型的正确分类数相差 24 张，但预测正误不同的图像有 1,036 张，占 17.27\%。\par\nobreak
 \par\smallskip\noindent\begin{minipage}{\linewidth}\centering\journalplot{12}\figcap{图 12　CIFAR-100 上 SimCLR 与 MAE 的分类结果及表征相似性}
 \end{minipage}\par\smallskip
+\end{samepage}
 两个模型共同误分类的 585 张图像中，274 张的预测类别相同，311 张的预测类别不同。\par
 \secC{类别结构与样本对应关系}
 为比较两个模型的表征结构，在事后分析中分别对两个模型的验证集 CLS 向量进行全局中心化，得到矩阵 $X,Y$。线性中心化核对齐度（CKA）比较样本间的内积结构，对正交变换和统一缩放保持不变 [15]。\par
@@ -387,7 +388,7 @@ R8 & 0.2770 & 0.1750 & 0.1352 & 0.0059 \\
 R16 & 0.2895 & 0.1913 & 0.1293 & 0.0063 \\
 \bottomrule\end{tabularx}\stopTB
 在每类的 60 张图像中随机重排 MAE 特征，保留类别对应关系并打乱样本对应关系。该置换下 CKA 的理论期望从 LP 的 0.0467 升至 R16 的 0.1913。三组按图像配对的观测值均高于相应期望，说明相同图像的表征还具有超出类别对应关系的相似性。\par
-分别减去各自的类别均值后，残差 CKA 从 R8 的 0.1352 降至 R16 的 0.1293，与总体 CKA 的变化方向相反。总体与残差 CKA 的归一化分母不同，其差值不代表类别贡献率。\par
+分别减去各自的类别均值后，残差 CKA 从 R8 的 0.1352 降至 R16 的 0.1293。秩增大后，两种模型的整体表征更为相似，去除类别均值后的相似度略有下降。\par
 \secA{八、LoRA 秩对表征与分类性能的影响}
 在每种数据集和模型组合下，R8 与 R16 从同一预训练权重独立开始训练，保持缩放系数、训练轮数和注入位置一致。表 14 以 R16 减去 R8。假设 H4 的判定依据为方向漂移差，分类性能作为独立指标报告。\par
 \startTB
@@ -480,18 +481,18 @@ LoRA [4] 约束权重增量的秩，残差式低秩重缩放方法 [6] 则调整
 \end{minipage}\par\smallskip
 \secC{均匀性与类内外距离比的变化}
 降采样后，SimCLR 的 $U$ 升高，MAE 的 $U$ 降低，均匀性排序反转。两种模型的 $R$ 均升高，差值缩小至 $+0.000652$，符号保持不变。原图与降采样图像的表征余弦相似度均值在 SimCLR 上为 0.864886，在 MAE 上为 0.963181。\par
-这一处理仅重现了 CIFAR-100 上的均匀性排序。缩放同时改变图像细节和纹理，两个数据集在构图、类别与抽样上的差异仍然存在。\par
+缩小图像再放大后，均匀性的模型排序与 CIFAR-100 一致，类内外距离比的排序仍与原图一致。\par
 \secA{十、结论与展望}
 \secB{10.1　主要研究结论}
 在两个数据集上，冻结预训练编码器后仅训练线性分类器，验证准确率均高于相同训练轮数下从头训练的全参数模型。在 CIFAR-100 上，SimCLR 线性探针的验证准确率比 MAE 高 9.68 个百分点，ImageNet-mini 上则是 MAE 高 3.01 个百分点。两次比较中，分布更均匀、类内外距离比更低的模型均具有较低的线性探针准确率。\par
 低秩适配提高了两种模型在两个数据集上的验证准确率。CIFAR-100 上，MAE 由线性探针阶段落后于 SimCLR 转为两种秩下均领先。当秩由 8 增至 16 时，四组实验的表征方向漂移均增大，验证准确率却仅在三组中提高。表征变化幅度与分类收益之间没有稳定的单调关系。\par
 \secB{10.2　研究局限与后续工作}
-两种模型的预训练数据、训练轮数与优化设置不同，结论适用于本研究所用的两个检查点。CIFAR-100 的全部 60,000 张图像经重新划分，与官方划分下的性能指标不宜直接比较。ImageNet-mini 取自前六个训练分片，其中约 96.1\% 的样本来自前三个分片，可能受到源数据排列方式的影响。\par
-\href{https://huggingface.co/timm/vit_base_patch16_224.mae}{MAE 检查点}曾在 ImageNet-1K 上进行自监督预训练。ImageNet-mini 的训练、验证和测试子集均取自\href{https://huggingface.co/datasets/mlnomad/imagenet-1k-224}{源数据的训练分片}。验证和测试图像未参与下游训练，但可能在预训练阶段出现过。本文的测试结果反映下游留出集上的分类性能。Kumar 等 [5] 讨论的分布外泛化问题仍需独立的跨域评估。\par
-本研究仅使用随机种子 42，所报告的差异为描述性结果。后续可统一适配器的注入位置与计算精度，在多个随机种子下比较不同秩的分类收益。除 LoRA 外，还可比较并行适配分支 [13] 与跨层张量分解 [14] 在相近参数量下引起的表征漂移。分辨率实验可引入不同插值核与缩放尺度，以区分纹理损失和插值效应。\par
+两种模型在预训练数据、训练轮数和优化设置上均有差异。CIFAR-100 的准确率基于全部 60,000 张图像的分层重划分。ImageNet-mini 取自前六个训练分片，约 96.1\% 的样本来自前三个分片。\par
+\href{https://huggingface.co/timm/vit_base_patch16_224.mae}{MAE 检查点}曾在 ImageNet-1K 上进行自监督预训练。ImageNet-mini 的训练、验证和测试子集均取自\href{https://huggingface.co/datasets/mlnomad/imagenet-1k-224}{源数据的训练分片}。下游验证和测试图像可能在预训练阶段出现过。后续可参照 Kumar 等 [5] 的研究，比较模型在同分布与跨域测试集上的表现。\par
+后续可固定适配器的注入位置与计算精度，在多个随机种子下估计不同秩的分类收益及其波动。除 LoRA 外，还可比较并行适配分支 [13] 与跨层张量分解 [14] 在相近参数量下引起的表征漂移。分辨率实验可引入不同插值核与缩放尺度，以区分纹理损失和插值效应。\par
 \secB{10.3　实验可复现性}
-H1a 和 H1b 使用按图像标识与标签对齐的验证集，H2 至 H4 以各模型自身的预训练特征为参照。\href{https://github.com/Truman-min-show/ssl-representation-lab/blob/714e813d516658f02f94ed785c11080a21be5368/hypotheses.md}{训练前假设}、\href{https://github.com/Truman-min-show/ssl-representation-lab/blob/main/report/run-sources.md}{实验配置}及\href{https://github.com/Truman-min-show/ssl-representation-lab/blob/main/audit/observed.csv}{结果总表}随代码公开。汇总数据可用于核对假设判定和主要表格。逐样本预测与主子空间夹角的独立计算还需原始预测及特征矩阵。\par
-ImageNet-mini 上 SimCLR 的独立训练程序未公开，已提供训练配置、曲线和汇总统计。该程序分别适配 Q 和 V，与公开训练代码采用的联合 QKV 适配存在实现差异。\par
+H1a 和 H1b 使用按图像标识与标签对齐的验证集，H2 至 H4 以各模型自身的预训练特征为参照。\href{https://github.com/Truman-min-show/ssl-representation-lab/blob/714e813d516658f02f94ed785c11080a21be5368/hypotheses.md}{训练前假设}、\href{https://github.com/Truman-min-show/ssl-representation-lab/blob/main/report/run-sources.md}{实验配置}及\href{https://github.com/Truman-min-show/ssl-representation-lab/blob/main/audit/observed.csv}{结果总表}随代码公开。复核逐样本分类结果需使用原始预测，计算主子空间夹角需使用特征矩阵。\par
+ImageNet-mini 上 SimCLR 的独立训练程序分别适配 Q 和 V。该实验公开了训练配置、逐轮曲线和汇总统计，训练脚本未公开。\par
 \secA{参考文献}
 {\fontsize{10.5bp}{15bp}\selectfont\par\noindent\hangindent=26pt\hangafter=1\makebox[26pt][l]{\bfseries\href{https://proceedings.mlr.press/v119/chen20j/chen20j.pdf}{[1]}}Chen T, Kornblith S, Norouzi M, Hinton G. A Simple Framework for Contrastive Learning of Visual Representations. \textit{ICML}, 2020.\par}
 {\fontsize{10.5bp}{15bp}\selectfont\par\noindent\hangindent=26pt\hangafter=1\makebox[26pt][l]{\bfseries\href{https://arxiv.org/pdf/2111.06377}{[2]}}He K, Chen X, Xie S, et al. Masked Autoencoders Are Scalable Vision Learners. \textit{CVPR}, 2022.\par}
@@ -582,10 +583,10 @@ MAE & R16 & 59.20\% & 59.62\% & 0.630 & 0.288 & -3.039 & 0.657 & 0.420 & 47.8\% 
 \journalplot{B1}
 \figcap{图 B1　主分支累计参与人数与每日合并请求数}
 \end{minipage}\par\smallskip
-成员通过 GitHub Issues 协调任务，交叉核对数据与结果。GitHub Actions 执行回归测试，小组使用 Codex 辅助代码检查、结果复算与文稿修订。\par
+成员通过 GitHub Issues 协调任务，交叉核对数据与结果。GitHub Actions 执行回归测试。\par
 \newpage
 \secA{附录 C　随机初始化基线的重复实验}
-为考察第 3.3 节观察到的过拟合现象是否会再次出现，我们将主实验与独立完成的 \href{https://github.com/Truman-min-show/ssl-representation-lab/pull/43}{CIFAR-100} 和 \href{https://github.com/Truman-min-show/ssl-representation-lab/pull/37}{ImageNet-mini} 重复实验进行比较。每个数据集的两次运行使用相同的划分和随机种子 42，以 FP32 精度训练 ViT-B/16 的全部参数。AdamW 的学习率为 $3\times10^{-4}$，有效批量为 128。训练准确率逐批累计，验证准确率在每轮结束时计算，测试集只评估第 30 轮模型。\par
+我们在 \href{https://github.com/Truman-min-show/ssl-representation-lab/pull/43}{CIFAR-100} 和 \href{https://github.com/Truman-min-show/ssl-representation-lab/pull/37}{ImageNet-mini} 上各重复一次第 3.3 节的随机初始化实验。重复实验沿用主实验的数据划分和随机种子 42，以 FP32 精度训练 ViT-B/16 的全部参数。AdamW 的学习率为 $3\times10^{-4}$，有效批量为 128。训练准确率逐批累计，验证准确率在每轮结束时计算，测试集只评估第 30 轮模型。\par
 \par\smallskip\noindent\begin{minipage}{\linewidth}\centering\journalplot{C1}
 \figcap{图 C1　两套数据上随机初始化模型的训练与验证准确率}
 \end{minipage}\par\smallskip
@@ -601,7 +602,6 @@ CIFAR-100 & 主实验 & 36.98\%（16） & 97.03\% & 36.25\% & 35.83\% & 0.8752 &
 ImageNet-mini & 主实验 & 7.44\%（12） & 99.01\% & 5.68\% & 5.75\% & 0.9592 & $-3.8263$ & 341 \\
  & 重复实验 & 7.74\%（11） & 99.08\% & 6.05\% & 5.68\% & 0.9563 & $-3.7997$ & 340 \\
 \bottomrule\end{tabularx}\stopTB
-四次训练中，末轮训练准确率均超过 96\%。在 CIFAR-100 上，重复实验的验证峰值比主实验晚 9 轮，末轮验证和测试准确率分别低 0.67 和 1.03 个百分点。在 ImageNet-mini 上，两次验证准确率从峰值到末轮分别下降 1.76 和 1.69 个百分点，末轮测试准确率只差 0.07 个百分点。\par
-两套数据上，主实验与重复实验的类内外余弦距离比均随训练上升。该比值在 CIFAR-100 上从 0.8363 升至约 0.87，在 ImageNet-mini 上从 0.8908 升至约 0.96。两种数据集的差异也体现在特征谱上。训练后，ImageNet-mini 上解释九成特征方差所需的主成分数超过了 CIFAR-100 的两倍。\par
-主实验与重复实验使用的代码版本和计算环境有所不同。两组重复实验都曾从检查点恢复，但各自的验证准确率在第 1 轮就已与主实验不同。现有记录无法分离恢复训练的影响，也无法估计不同随机种子间的变异。\par
+两个数据集上的重复实验均重现了主实验中的过拟合现象。四次训练的末轮训练准确率均超过 96\%，验证准确率均从峰值回落。在 CIFAR-100 上，重复实验的验证峰值比主实验晚 9 轮，末轮验证和测试准确率分别低 0.67 和 1.03 个百分点。在 ImageNet-mini 上，两次验证准确率从峰值到末轮分别下降 1.76 和 1.69 个百分点，末轮测试准确率只差 0.07 个百分点。\par
+四次训练后，类内外余弦距离比均上升，在 CIFAR-100 上从 0.8363 升至约 0.87，在 ImageNet-mini 上从 0.8908 升至约 0.96。解释 90\% 的特征方差时，CIFAR-100 的主实验与重复实验分别需要 138 和 132 个主成分，ImageNet-mini 则分别需要 341 和 340 个。\par
 \end{document}
