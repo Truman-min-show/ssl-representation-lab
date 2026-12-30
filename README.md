@@ -2,6 +2,12 @@
 
 在同一批图像上比较 SimCLR 和 MAE，检验线性探针与两种秩的 LoRA 如何影响分类表现和表征几何。
 
+**[下载匿名提交包（ZIP，约 33 MiB）](https://github.com/Truman-min-show/ssl-representation-lab/releases/download/v1.0.0/ssl-representation-lab-v1.0.0-public.zip)** · [v1.0.0 发布说明](https://github.com/Truman-min-show/ssl-representation-lab/releases/tag/v1.0.0) · [SHA-256 校验值](https://github.com/Truman-min-show/ssl-representation-lab/releases/download/v1.0.0/SHA256SUMS.txt)
+
+**单独下载 PDF**　[文献综述（9 页）](https://github.com/Truman-min-show/ssl-representation-lab/releases/download/v1.0.0/literature.pdf) · [实验报告（26 页）](https://github.com/Truman-min-show/ssl-representation-lab/releases/download/v1.0.0/experiment.pdf) · [实验假设校验（2 页）](https://github.com/Truman-min-show/ssl-representation-lab/releases/download/v1.0.0/validation.pdf)
+
+实验报告附录 A 汇总 18 项实验，附录 B 记录全组的 GitHub 协作过程。提交包还包含代码、实验结果、[LaTeX 源码](report/latex/README.md)和配图，解压后请先阅读 `00_阅读与复现说明.txt`。
+
 [检查与汇总](../../actions/workflows/check.yml) · [待合并任务](../../pulls) · [实验协议](docs/protocol.md) · [数据和权重](docs/resources.md) · [交接格式](docs/submit.md)
 
 **项目协作统一在 GitHub。** [Issues](https://github.com/Truman-min-show/ssl-representation-lab/issues) 记录分工确认、调整、问题与决定，[Pull Requests](https://github.com/Truman-min-show/ssl-representation-lab/pulls) 提交所有文件并跟进修改。微信群只发入口和提醒，不收作业、进度或截图。先读 [提交步骤](docs/github.md)，再点下方编号。
