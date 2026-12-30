@@ -2,7 +2,6 @@
 \usepackage[textwidth=164mm,textheight=246mm,centering,headheight=30pt,headsep=13pt,footskip=25pt]{geometry}
 \usepackage{amsmath,amssymb,booktabs,tabularx,array,fancyhdr,graphicx}
 \usepackage[table]{xcolor}
-\usepackage{tikz}
 \usepackage[unicode,hidelinks,bookmarksnumbered,bookmarksopen]{hyperref}
 \setmainfont{Times New Roman}
 \setsansfont{Times New Roman}
@@ -13,9 +12,6 @@
 \newfontfamily\repoface{Latin Modern Mono}
 \newCJKfontfamily\authorface{FangSong}
 \hypersetup{pdftitle={训练前假设校验},pdfauthor={项目一第一小组},pdfsubject={模式识别课程项目一 · 假设校验},pdfpagemode=UseOutlines}
-\definecolor{marine}{gray}{0.04}
-\definecolor{teal}{gray}{0.04}
-\definecolor{dust}{gray}{0.17}
 \definecolor{ice}{gray}{0.945}
 \definecolor{line}{gray}{0.21}
 \newcommand{\hfont}{\normalfont\fontsize{9bp}{12bp}\selectfont}
@@ -43,14 +39,8 @@
  {\sffamily\bfseries\fontsize{14bp}{19bp}\selectfont #1\par}\nobreak\vspace{4pt}}
 \newcommand{\secB}[1]{\par\addvspace{6pt}\noindent
  {\sffamily\bfseries\fontsize{11.5bp}{16bp}\selectfont #1\par}\nobreak\vspace{1.8pt}}
-\newcommand{\captext}[1]{\par\begingroup\fontsize{9bp}{13.6bp}\selectfont\color{dust}\noindent #1\par\endgroup}
-\newcommand{\frontsummary}[1]{\par\begingroup\leftskip=1em\rightskip=1em\fontsize{9.5bp}{14.2bp}\selectfont\noindent #1\par\endgroup}
-\newcommand{\tablecap}[1]{\par\begingroup\centering\sffamily\bfseries\fontsize{9.5bp}{13.2bp}\selectfont #1\par\endgroup\nobreak\vspace{3pt}}
-\let\RaggedRight\raggedright
-\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\newcommand{\tablecap}[1]{\par\begingroup\centering\fontsize{10.5bp}{15bp}\selectfont\sffamily\bfseries #1\par\endgroup\nobreak\vspace{3pt}}
 \newcolumntype{R}{>{\raggedleft\arraybackslash}X}
-\newcolumntype{L}{>{\raggedright\arraybackslash}X}
-\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
 \newcommand{\startTB}{\par\medskip\noindent\begin{minipage}{\linewidth}\setlength{\tabcolsep}{5pt}\arrayrulecolor{line}\renewcommand{\arraystretch}{1.29}\fontsize{9.5bp}{13.4bp}\selectfont}
 \newcommand{\stopTB}{\end{minipage}\par\medskip}
 \linespread{1}
@@ -67,16 +57,16 @@
 {\centering\fontsize{9.6bp}{13bp}\selectfont\color[HTML]{184678}%
 GitHub 公开仓库\quad\href{https://github.com/Truman-min-show/ssl-representation-lab}{\repoface https://github.com/Truman-min-show/ssl-representation-lab}\par}\smallskip
 \secA{一、原始表征的均匀性与类内外距离比}
-我们比较了采用对比学习（SimCLR）和掩码自编码器（MAE）预训练的两种 ViT-B/16 模型。\href{https://github.com/Truman-min-show/ssl-representation-lab/blob/714e813d516658f02f94ed785c11080a21be5368/hypotheses.md}{训练前的假设}是，相较于 MAE，SimCLR 的表征在单位球面上分布更均匀（H1a），同类图像与异类图像的平均余弦距离之比更小（H1b）。\par
+我们比较了采用对比学习（SimCLR）和掩码自编码器（MAE）预训练的两种 ViT-B/16 模型。根据\href{https://github.com/Truman-min-show/ssl-representation-lab/blob/714e813d516658f02f94ed785c11080a21be5368/hypotheses.md}{训练前提出的假设}，SimCLR 的表征应比 MAE 在单位球面上分布更均匀（H1a），同类与异类图像的平均余弦距离之比更小（H1b）。\par
 \secB{评价指标与判定标准}
 对相同的 $n$ 幅验证图像，分别提取两个模型末层分类标记（CLS）的 768 维特征。记归一化后的单位向量为 $z_i$。用 $\bar d_{\mathrm{intra}}$ 和 $\bar d_{\mathrm{inter}}$ 表示同类和异类图像对的平均余弦距离，计算均匀性指标 $U$ 和距离比 $R$。\par
 \[
   U=\ln\!\left(\frac{2}{n(n-1)}\sum_{i<j}\exp\bigl(-2\lVert z_i-z_j\rVert_2^2\bigr)\right),\qquad
   R=\frac{\bar d_{\mathrm{intra}}}{\bar d_{\mathrm{inter}}}.
 \]
-$U$ 越低，分布越均匀。$R$ 越低，同类特征相对越集中。以 MAE 减 SimCLR 的未舍入差值判定。差值大于 $10^{-6}$ 时支持相应假设，小于 $-10^{-6}$ 时反驳，其余情形证据不足。\par
+$U$ 越低，分布越均匀。$R$ 越低，同类特征相对越集中。$\Delta U$ 和 $\Delta R$ 均按 MAE 减 SimCLR 计算。未舍入的差值大于 $10^{-6}$ 时支持相应假设，小于 $-10^{-6}$ 时反驳，其余情形证据不足。\par
 \startTB
-\tablecap{表 1　两种预训练模型在验证集上的原始表征}
+\tablecap{表 1　两种预训练模型的均匀性与类内外余弦距离}
 \begin{tabularx}{\linewidth}{llRRRR}\toprule\rowcolor{ice}
 验证集 & 模型 & 均匀性 $U$ & 类内距离 & 类间距离 & 距离比 $R$ \\
 CIFAR-100 & SimCLR & $-0.398185$ & 0.074991 & 0.101266 & 0.740534 \\
@@ -110,11 +100,11 @@ $\varepsilon_D=\max(10^{-6},2d_0)$ 和 $\varepsilon_N=\max(10^{-6},2n_0)$。四�
 训练结束后重新提取验证特征，四组实验的方向漂移和平均范数相对误差均为 0，支持 H2。\par
 \secB{H3 与 H4　低秩适配及其秩对表征漂移的影响}
 低秩适配（LoRA）在骨干网络中引入可训练的权重增量。H3 预期秩为 8 和 16 时的方向漂移均大于线性探针。在 H2 获得支持的前提下，分别检验两种秩配置。H4 预期秩为 16 时的漂移大于秩为 8 时的漂移。两种配置从相同的预训练权重出发，独立训练，保持注入位置、缩放系数和训练预算一致。\par
-表 3 中，$D_8$ 和 $D_{16}$ 分别表示两种秩下的方向漂移。差值大于 $\varepsilon_D$ 时支持相应假设，小于 $-\varepsilon_D$ 时反驳，其余情形证据不足。验证准确率的变化按秩 16 减秩 8 计算，单位为百分点。\par
+记秩为 8 和 16 时的方向漂移为 $D_8$ 和 $D_{16}$。漂移差大于 $\varepsilon_D$ 时支持相应假设，小于 $-\varepsilon_D$ 时反驳，其余情形证据不足。表 3 同时列出秩从 8 提高至 16 时验证准确率的变化。\par
 \startTB
-\tablecap{表 3　低秩适配相对线性探针的方向漂移差及不同秩下的分类性能变化}
-\begin{tabularx}{\linewidth}{llRRRR}\toprule\rowcolor{ice}
-验证集 & 模型 & $D_8-D_{\mathrm{LP}}$ & $D_{16}-D_{\mathrm{LP}}$ & $D_{16}-D_8$ & 准确率差 \\
+\tablecap{表 3　不同适配方式下的方向漂移差与验证准确率变化}
+\begin{tabularx}{\linewidth}{llRRRr}\toprule\rowcolor{ice}
+验证集 & 模型 & $D_8-D_{\mathrm{LP}}$ & $D_{16}-D_{\mathrm{LP}}$ & $D_{16}-D_8$ & 准确率差（百分点） \\
 CIFAR-100 & SimCLR & $+0.436997$ & $+0.489700$ & $+0.052704$ & $+2.23$ \\
 & MAE & $+0.527155$ & $+0.535677$ & $+0.008522$ & $+1.57$ \\
 \midrule
