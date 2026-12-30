@@ -37,6 +37,7 @@ def analyze_run(job, run_id, stage):
     meta = verify_completed(job, run_id)
     method = run_id.split("_")[-1]
     require(meta["id"] == run_id and meta["lock_sha256"] == fingerprint(job.lock)
+            and meta["mode"] == job.mode and meta["release_commit"] == job.release_commit
             and meta["synthetic"] == job.synthetic and meta["operator"] == job.operator,
             "metadata or provenance mismatch")
     reference = None
@@ -89,6 +90,7 @@ def node_check(stage, packet=None):
 
 def stage_packet(job, stage):
     """Stage under a temporary root. No writes to the checkout by this function."""
+    require(job.mode == "run", "trial results belong in the private review directory")
     require(stage.resolve() != ROOT, "a private staging area is required")
     require(re.fullmatch(r"0[1-9]|1[01]", job.operator), "invalid operator")
     document = dict(packet=job.packet, operator=job.operator, lock=job.lock,
@@ -103,6 +105,7 @@ def stage_packet(job, stage):
 def transfer(job, stage, root):
     """Publish only a previously checked packet. Do not overwrite edits or unrelated evidence."""
     require(not job.synthetic, "synthetic evidence cannot leave the temporary directory")
+    require(job.mode == "run", "trial results cannot be transferred to inbox")
     result = Path("inbox") / f"{job.packet}.json"
     proofs = Path("evidence") / job.packet
     for rel in (result, proofs):

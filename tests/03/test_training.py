@@ -234,7 +234,7 @@ class TrainingTests(unittest.TestCase):
 
     def test_transfer_is_repeatable_and_preserves_edits(self):
         # Minimal filesystem fixture, with no metrics, model, or actual checkout.
-        job = SimpleNamespace(packet="cf_mae", synthetic=False)
+        job = SimpleNamespace(packet="cf_mae", synthetic=False, mode="run")
         with tempfile.TemporaryDirectory() as folder, patch("training.export.subprocess.run") as node:
             base = Path(folder).resolve()
             root, stage = base / "checkout", base / "stage"

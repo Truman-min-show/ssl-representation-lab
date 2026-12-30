@@ -1,0 +1,59 @@
+{
+  "source_commit": "770b6f39f6352ea1118c7901088764db3b5e1572",
+  "operator": "01",
+  "mode": "trial",
+  "split_sha256": "f45462086d69ec8931bb4c91c64684e1043e20621731f74d098c98e04ed634dc",
+  "n_val": 6000,
+  "n_test": 6000,
+  "seed": 42,
+  "cf_mae_lp": {
+    "epochs": 30,
+    "validation": {
+      "top1": 0.59,
+      "auc": 0.9802671997755331,
+      "f1": 0.5857299640968656
+    },
+    "test": {
+      "top1": 0.5858333333333333,
+      "auc": 0.9813764870931536,
+      "f1": 0.58253959587434
+    },
+    "lp_check": {
+      "drift": 0,
+      "relative_norm": 0,
+      "within_tolerance": true
+    },
+    "calibration": {
+      "d0": 0,
+      "epsilon_D": 0.000001,
+      "epsilon_N": 0.000001,
+      "n0": 0
+    },
+    "identical_to_raw": true
+  },
+  "cf_simclr_lp": {
+    "epochs": 30,
+    "validation": {
+      "top1": 0.6868333333333333,
+      "auc": 0.9918467171717171,
+      "f1": 0.6851023553311089
+    },
+    "test": {
+      "top1": 0.689,
+      "auc": 0.9919809203142538,
+      "f1": 0.6850663855566702
+    },
+    "lp_check": {
+      "drift": 0,
+      "relative_norm": 0,
+      "within_tolerance": true
+    },
+    "calibration": {
+      "d0": 0,
+      "epsilon_D": 0.000001,
+      "epsilon_N": 0.000001,
+      "n0": 0
+    },
+    "identical_to_raw": true
+  }
+}

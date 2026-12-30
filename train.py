@@ -6,7 +6,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from training.protocol import (ROOT, archives, check_node, load, plan, published_lock, require,
+from training.protocol import (ROOT, archives, check_node, load, local_lock, plan, published_lock, require,
                                settings, source_gaps, versions)
 
 
@@ -16,6 +16,7 @@ def parse(argv=None):
     for name, help_text in (
         ("list", "show all packet IDs, owners and run order (stdlib only)"),
         ("digests", "compute archive hashes without issuing a lock"),
+        ("verify-lock", "compare local sources and registry with lock.json (stdlib only)"),
         ("audit-cf", "check CIFAR IDs, label-bearing records and pixel overlap (stdlib only)"),
         ("smoke", "temporary synthetic end-to-end test, default all five packets"),
         ("device", "one synthetic step per method on a full-size ViT-B/16"),
@@ -33,7 +34,7 @@ def parse(argv=None):
             sub.add_argument("--workers", type=int, default=0)
         if name in ("trial", "run", "export", "preflight", "candidate", "audit-cf"):
             sub.add_argument("--private", type=Path, default=ROOT / "private")
-        if name not in ("list", "digests", "audit-cf"):
+        if name not in ("list", "digests", "verify-lock", "audit-cf"):
             sub.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
         if name in ("trial", "run"):
             sub.add_argument("--resume", action="store_true", help="continue from the latest saved epoch")
@@ -52,6 +53,11 @@ def main(argv=None):
         return
     if args.action == "digests":
         print(archives())
+        return
+    if args.action == "verify-lock":
+        lock = local_lock()
+        print("Local files and registry match lock.json:", lock["release_sha256"])
+        print("No check of publication on main or private inputs. No training.")
         return
     if hasattr(args, "private"):
         args.private = args.private.resolve()

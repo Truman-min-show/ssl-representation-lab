@@ -1,0 +1,50 @@
+{
+  "analysis": {
+    "block_size": 512,
+    "tsne_perplexity": 30,
+    "umap_min_dist": 0.1,
+    "umap_neighbors": 15
+  },
+  "batch_size": 128,
+  "epochs": 30,
+  "eval_batch": 16,
+  "feature_dim": 768,
+  "final_test": {
+    "auc": 0.9869806006006006,
+    "f1": 0.4793489498112765,
+    "top1": 0.4847
+  },
+  "id": "im_mae_lp",
+  "last_train_loss": 1.8740984375,
+  "last_train_top1": 0.6253625,
+  "lora": null,
+  "lp_check": {
+    "drift": 0.0,
+    "relative_norm": 0.0,
+    "within_tolerance": true
+  },
+  "lr": 0.001,
+  "micro_batch": 128,
+  "mode": "trial",
+  "n_classes": 1000,
+  "n_test": 10000,
+  "n_val": 10000,
+  "operator": "01",
+  "optimizer": "AdamW",
+  "parameters": {
+    "backbone_frozen": 85798656,
+    "backbone_trainable": 0,
+    "head_trainable": 769000
+  },
+  "plot_per_class": 2,
+  "precision": "fp32",
+  "reference": "im_mae_raw",
+  "resumed": false,
+  "seed": 42,
+  "selection": "last",
+  "synthetic": false,
+  "validation_top1": 0.4827,
+  "weight_decay": 0.01,
+  "manifest_sha256": "05bcba42d621a1c20db4b56258cedb0533254a68d4b3ef41c9a8aa24f43adf48",
+  "code_version": "archive-ffa13f6e815d1fe82440886179e6925773ea091755e849897ce6d87d59779c5f"
+}

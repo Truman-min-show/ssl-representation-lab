@@ -1,6 +1,10 @@
 # 03 · 统一训练、提取和交接
 
-**按包推进。** 请先看[协调表和最新回复](https://github.com/Truman-min-show/ssl-representation-lab/issues/13#issuecomment-8174194735)。已有实验直接按[独立成果](submit.md#独立成果)提交。仅检查环境和输入用 `preflight`。新实验按本人授权用 `trial`，无需等全组锁。`run` 和 `export` 专供发布统一锁后的汇总包。
+**按包推进。** 先看[协调表和最新回复](https://github.com/Truman-min-show/ssl-representation-lab/issues/13#issuecomment-8174194735)。仅检查环境和输入用 `preflight`。单包独立实验用 `trial`，按[独立成果](submit.md#独立成果)提交。`run` 和 `export` 专供小组 main 发布[同一把锁](../lock.json)后的统一汇总包。[03 复核记录](../status/03.md)列出了适用范围和已有结果的用法。
+
+**已经开始的实验保留原版本。** 例如在 `b561d96` 开始的 `trial` 保留原工作目录与私有目录，另开干净目录查看新版。不要给历史结果补锁、把 `trial` 改成 `run` 续跑，或为了对齐目录重复训练。下文命令中的编号是示例，各包主责和实际执行者可能不同，先查[运行来源表](../report/run-sources.md)与 [#13 的交接记录](https://github.com/Truman-min-show/ssl-representation-lab/issues/13)。
+
+**恢复前先确认原进程已停。** 同一目录一次只允许一个恢复进程。`--resume` 会检查运行记录，不提供进程互斥。`trial` 在 Git 仓库中记录当前提交，在无法取得提交的源码归档中记录 `archive-<release_sha256>`。即使源码内容一致，这两种标识也不同。恢复时保留原来的运行方式，不要改写绑定记录。只需核对指标时直接读取原始证据。
 
 ## 先跑小样例
 
@@ -20,6 +24,7 @@ python train.py smoke --packet-id cf_mae
 | 命令 | 通过意味着什么 |
 |---|---|
 | `python train.py list` | 按 [packets.json](../packets.json) 核对 5 包 18 行，打印编号、顺序与未核实资源。只需标准库。 |
+| `python train.py verify-lock` | 只用标准库，重建两份代码归档的摘要并比对本地 `lock.json` 全部字段。可在 PR 中复核。不会访问网络、读取私有数据或确认上游已发布。 |
 | `python train.py smoke` | 32×32 合成输入、单层小型 ViT、768 维 CLS，每个训练设置只跑 1 轮。用真实优化、09 的分析与绘图、Node 单包和五包汇总检查 18 行与 4 个秩差。加 `--packet-id` 时只检查一包。临时文件自动清理。 |
 | `python train.py device --device cuda` | 用随机初始化的完整 ViT-B/16、两张合成图验证 224×224 前向、重复推理、LP、两秩 LoRA 和全参更新。训练模式各走一个优化步，不访问真实数据。 |
 | `python train.py preflight --packet-id cf_mae --device cuda` | 重新扫描真实输入和索引，用 08 加载候选骨干，检查整图与两视图、首批验证 CLS、初始 LoRA 恒等性与参数数目。在本地私有目录临时导出首批 NPZ，用 09 的读取器核对 ID、标签与全部向量后清理。没有优化步骤，不产生正式指标。 |
@@ -54,7 +59,7 @@ python -c "from training.protocol import versions; versions(allow_compat=True)"
 | `cf_simclr`、`im_simclr` | 将 [Meta 纯 SimCLR 文件](https://dl.fbaipublicfiles.com/slip/simclr_base_25ep.pt) 存为 `private/simclr_base_25ep.pt`。加载器按固定摘要、模型标记和参数严格匹配。 |
 | `random` | 需要两份数据，无需下载预训练权重。从随机状态开始监督训练。 |
 
-按 [#15 的评审意见](https://github.com/Truman-min-show/ssl-representation-lab/pull/15#issuecomment-8161053681)，02、07、10 请勿各自调整划分。08、03 在同版代码上分别从原始压缩包重建索引，比较 `audit-cf` 输出。须有 60,000 个不同 ID、100 类，`per_class` 的训练、验证、测试数依次为 480、60、60。`pixels.across` 和 `train_only_feasibility.same_label_exchanges` 都应为 0，前者检查跨集重复，后者检查是否仍有重复组成员留在验证集或测试集。01 已在两个环境重建相同索引。08、03 复核时直接对照 `config/sources.json` 标注的摘要。只在 GitHub 记录摘要和计数。
+02、07、10 请对照 [08 的新版复核](https://github.com/Truman-min-show/ssl-representation-lab/pull/19)和 [03 的独立重建](../status/03.md)，不要各自调整划分。CIFAR 须有 60,000 个不同 ID、100 类，每类训练、验证、测试为 480、60、60。`pixels.across` 和 `train_only_feasibility.same_label_exchanges` 均为 0，所有重复像素组只在训练集。锁使用新版 `cf.json`（`f4546208…`）以及 04 原划分适配后的 `im.json`（`988fc2da…`）。旧 CIFAR 预览版（`113f8611…`）和 04 原始 CSV（`4dde23f1…`）均不能代填。核对[完整摘要](../config/sources.json)，只在 GitHub 记录摘要和计数。
 
 ## 单包独立实验
 
@@ -76,7 +81,14 @@ python train.py trial --packet-id cf_mae --operator 02 --device cuda
 
 **仅在主分支有正式锁且获得运行授权后使用。** 从小组仓库克隆时先 `git fetch origin main`。从个人 fork 克隆时，首次用 `git remote add upstream https://github.com/Truman-min-show/ssl-representation-lab.git`，再 `git fetch upstream main`。从该小组 main 的最新提交新建个人任务分支。脚本离线核对本地的上游跟踪分支，不会代替你联网获取最新版本。
 
-| 负责人 | 一条命令跑完整包 | 运行顺序 |
+准备新工作目录时，先在仓库根目录执行以下两条只读命令。第一条检查当前工程和资源登记，第二条额外核对小组主分支的锁并打印 `release_commit`。两条命令均不加载私有图像或模型，也不会启动训练。`pr1-v1` 首次发布时该提交以 `3439a3a` 开头，区别于源码提交 `8c0a4f2` 与合并提交 `770b6f3`。[版本与实际用法](../status/03.md#版本与报告对应关系)
+
+```sh
+python train.py verify-lock
+python -c "from training.protocol import published_lock; print(published_lock()[1])"
+```
+
+| 主责 | 整包命令示例（执行前核对实际 `--operator`） | 运行顺序 |
 |---|---|---|
 | 02 | `python train.py run --packet-id cf_mae --operator 02 --device cuda` | raw、LP、r8、r16 |
 | 04 | `python train.py run --packet-id im_simclr --operator 04 --device cuda` | raw、LP、r8、r16 |
@@ -84,7 +96,9 @@ python train.py trial --packet-id cf_mae --operator 02 --device cuda
 | 07 | `python train.py run --packet-id cf_simclr --operator 07 --device cuda` | raw、LP、r8、r16 |
 | 10 | `python train.py run --packet-id random --operator 10 --device cuda` | im_random、cf_random |
 
-`--operator` 填实际执行者的两位编号。初次运行不带 `--resume`。中断后在同一环境、设备和输入上给原命令加 `--resume`。程序跳过已核验的完成项，从最近一次完整保存的轮次继续，中途未完成的轮次重算。只重建图表、JSON 和交接目录时把 `run` 换成 `export`，保留包、执行者、设备与本地目录参数。现有公开文件有差异时停止，先核对差异并自行保留旧版，避免覆盖。
+`--operator` 填实际执行者的两位编号。初次运行不带 `--resume`。中断后在同一环境、设备和输入上给原命令加 `--resume`。程序先核对整包已有的运行记录与完成文件摘要，跳过完整项，从最近一次保存的轮次继续，中途未完成的轮次重算。如果提示 `no matching run`，先查原版本、运行模式、`--private` 路径和 [#13](https://github.com/Truman-min-show/ssl-representation-lab/issues/13) 交接记录，避免删掉参数后误开新任务。
+
+只重建图表、JSON 和交接目录时把 `run` 换成 `export`，保留包、执行者、设备与本地目录参数。现有公开文件有差异时停止，先核对差异并保留旧版。`trial` 的独立证据只在私有目录分析，不能借 `export` 转入 `inbox/`。
 
 以 02 为例，下面两条命令分别用于中断恢复和已完成包的重新导出。按情况选用，正常跑完会自动导出。
 
@@ -95,7 +109,7 @@ python train.py export --packet-id cf_mae --operator 02 --device cuda
 
 ## 方法和输出
 
-[训练配置](../config/experiment.json) 是待冻结方案。所有组 seed 42，使用 08 的分层 8∶1∶1 划分、RGB 整图双三次缩放和 ImageNet 归一化。常规训练与评估输入确定，MAE 无掩码。分类头前取最后归一化的 768 维 CLS。双增强仅供 Alignment，沿用 08 按种子、相对 ID 和视图名固定裁剪与翻转的方法。
+统一包使用 [pr1-v1 的训练配置](../config/experiment.json)，seed 42，按上述两个索引分层 8∶1∶1 划分，RGB 整图双三次缩放和 ImageNet 归一化。常规训练与评估输入确定，MAE 无掩码。分类头前取最后归一化的 768 维 CLS。双增强仅供 Alignment，沿用 08 按种子、相对 ID 和视图名固定裁剪与翻转的方法。
 
 | 设置 | 更新参数 | 轮数与优化 |
 |---|---|---|
@@ -112,12 +126,12 @@ python train.py export --packet-id cf_mae --operator 02 --device cuda
 - 各行的 `analysis_private/` 保存诊断图，训练组另有训练与验证 Top-1 曲线 `curve.png`，配对组还保留余弦矩阵与 ID 顺序。每个万样本配对矩阵约占 381 MiB。随机基线需为全模型和优化器的原子替换预留额外空间。
 - 通过单包检查后，公开候选只有 `inbox/<包名>.json`、`evidence/<包名>/<运行编号>/` 的指定小表、`run.json` 与两张嵌入图。执行者自行核对图表、校准值和训练日志，补 `findings/XX.md` 的 100～200 字解读，再跑 `node merge.mjs --only cf_mae`（替换包名）和 `node check.mjs`。按[提交说明](github.md)将三部分一起发 PR。结构检查无法证明实验来源。
 
-## 03 如何准备发布
+## 复核与重新发布
 
-`python train.py digests` 只计算两个摘要。`training/protocol.py` 以 UTF-8 源文件字节为基础，将 CRLF 统一成 LF，按相对路径排序，以固定元数据写入无压缩 USTAR。`formula.tar` 包含训练、配置、数据模型、分析绘图、依赖、假设、协议、包与模板、合表程序。`release.tar` 另含回收检查和测试。`lock.json`、运行文档、进度、个人短稿和结果均不参与，避免自引用及其他组提交改变锁。
+本版归档的源码提交为 [`8c0a4f2e647f292d934c0f1f697c0b9310d28576`](https://github.com/Truman-min-show/ssl-representation-lab/commit/8c0a4f2e647f292d934c0f1f697c0b9310d28576)。后续提交单独放入锁和说明。复核完整发布版时请检出含 `lock.json` 的版本，先执行 `python train.py verify-lock`。训练记录中的 `release_commit` 取自小组 main 最近引入该锁的提交，与上面用于重建归档的源码提交分开记录。
 
-先复核数据摘要与权重的来源、版本、使用条件和加载结果。原作者直链可以直接登记。候选和运行均会核查实际输入。04 的 CSV 摘要用于验收归档，统一版本锁填写适配后 im.json 的实测摘要。
+`python train.py digests` 只计算两个摘要。[归档程序](../training/protocol.py)将 CRLF 统一成 LF，按相对路径排序，以固定元数据写入无压缩 USTAR。`formula.tar` 包含训练、配置、数据模型、04 重建脚本与依赖、分析绘图、假设、协议、包与模板、合表程序。`release.tar` 另含 Python 和 Node 测试、回收检查、测试所需的 `.gitignore` 与 04 的 Windows 入口。`lock.json`、本页、README、进度、个人短稿和实验结果不参与。改动任一归档成员后都要复核摘要，包括检查脚本和测试。
 
-所有条件满足后，`python train.py candidate --device cuda` 才会逐包检查输入并在 `private/candidate/` 写出两个归档与候选锁。复核归档和代码提交号，把正式源提交号补到本文，再以 PR 交 `lock.json`。训练端验证本地摘要、组内主分支锁和实际使用文件。更改算法、数据、配置或权重必须重新核对版本和已收结果。
+重新发布时，由 03 在干净源码上核对数据与权重的来源、使用条件、版本和实际文件。运行 `python train.py candidate --device cuda` 逐包检查输入，全部通过后在 `private/candidate/` 写出两个归档和候选锁。对照 Git 文件内容、[锁模板](../lock.example.json)和真实摘要，由 PR 提交根目录的 `lock.json` 和说明。审核后同步小组 main，`run` 和 `export` 才能通过发布校验。算法、数据、配置或权重有变化时，先复核已收结果的适用范围。
 
-维护者可运行 `python -m unittest discover -s tests/03 -v`、`python -m unittest discover -s tests/08 -v`、`python -m unittest discover -s tests/09 -v`、`node --test tests/aggregate.test.mjs` 和 `node check.mjs`。08 的本地额外测试开关见[来源说明](sources.md)。
+维护者可运行 `python -m unittest discover -s tests/03 -v`、`python -m unittest discover -s tests/08 -v`、`python -m unittest discover -s tests/09 -v`、`node --test tests/aggregate.test.mjs` 和 `node check.mjs`。08 的真实测试开关见[来源说明](sources.md)。仓库 `private/` 下已有 im04 三件套与 `im.json` 时，设置环境变量 `CHECK_IM04=1` 后运行 03 测试，可逐张解码并核对 100,000 条内容及 RGB 摘要、标签、划分、绘图配额。此项只做数据完整性检查。

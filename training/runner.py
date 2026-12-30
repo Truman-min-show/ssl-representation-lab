@@ -34,6 +34,10 @@ class Job:
     def folder(self):
         return self.private / "runs" / fingerprint(self.lock)[:16] / self.packet
 
+    @property
+    def mode(self):
+        return "trial" if self.lock.get("mode") == "trial" else "run"
+
     def binding(self, run_id):
         # Machine-dependent fields remain private. Recheck before reusing a completed run.
         device = (torch.cuda.get_device_name(self.device) if self.device.type == "cuda"
@@ -57,7 +61,7 @@ def describe(job, run_id, model, data):
     method = model.method
     cfg = job.cfg
     recipe = None if method == "raw" else cfg["lora" if model.lora else method]
-    action = "trial" if job.lock.get("mode") == "trial" else "run"
+    action = job.mode
     command = (f"python train.py {action} --packet-id {job.packet} --operator {job.operator}"
                f" --device {job.device.type} --workers {job.workers}")
     return dict(id=run_id, synthetic=job.synthetic, operator=job.operator, mode=action,
@@ -167,18 +171,42 @@ def execute(job, run_id, data, backbone):
     dump(run / "complete.json", {"binding": binding, "files": files})
 
 
+def check_resume(job):
+    """Validate the entire previous packet before doing any more work."""
+    completed = set()
+    found = False
+    for run_id in job.runs:
+        run = job.folder / run_id
+        if not run.exists():
+            continue
+        marker = run / "binding.json"
+        if not marker.is_file():
+            require(not any(run.iterdir()), f"{run_id}: unidentified run directory")
+            continue
+        require(load(marker) == job.binding(run_id), f"{run_id}: incompatible partial run")
+        found = True
+        if (run / "complete.json").exists():
+            verify_completed(job, run_id)
+            completed.add(run_id)
+    require(found, "no matching run to resume, check the original version, mode and private directory")
+    return completed
+
+
 def run_packet(job, resume=False):
     require(resume or not job.folder.exists(), "private packet already exists, inspect or use --resume")
+    completed = check_resume(job) if resume else set()
     for ds, source in resources(job.packet):
-        relevant = [i for i in job.runs if i.startswith(ds + "_")]
+        relevant = [i for i in job.runs if i.startswith(ds + "_") and i not in completed]
+        if not relevant:
+            continue
         if job.synthetic:
             from .smoke import sample_inputs, tiny_backbone
             data = sample_inputs(ds)
         else:
             data = load_inputs(ds, job.private, job.lock)
         for run_id in relevant:
-            run = job.folder / run_id
-            if (run / "complete.json").exists():
+            # Another worker may have finished this row during a long input scan.
+            if (job.folder / run_id / "complete.json").exists():
                 verify_completed(job, run_id)
                 continue
             print("Starting", run_id, "(SYNTHETIC)" if job.synthetic else "", flush=True)
@@ -186,6 +214,9 @@ def run_packet(job, resume=False):
                 backbone = tiny_backbone(source)
             else:
                 backbone = assets.load_backbone(source, local_config(job.private, job.lock))
+            if not resume:
+                # A fresh invocation must never take over a partial row created meanwhile.
+                (job.folder / run_id).mkdir(parents=True, exist_ok=False)
             execute(job, run_id, data, backbone)
             del backbone
         del data

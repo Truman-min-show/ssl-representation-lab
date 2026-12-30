@@ -1,0 +1,97 @@
+{
+  "operator": "01",
+  "split_sha256": "f45462086d69ec8931bb4c91c64684e1043e20621731f74d098c98e04ed634dc",
+  "manifests": {
+    "cf_simclr": "cda6d894fa418a2a1a2293cbc19de5aa12472844b464aa1ae522a40edd1f6a65",
+    "cf_mae": "968e9336fdab10dd09fcf38b5eb7ad90255c32e7dae6689db525b3652800300b"
+  },
+  "n_val": 6000,
+  "classes": 100,
+  "per_class": 60,
+  "purpose": "post_hoc_validation_only",
+  "features": "CLS, centered without unit normalization",
+  "raw_equals_lp": true,
+  "runs": {
+    "lp": {
+      "counts": {
+        "both": 3056,
+        "simclr_only": 1065,
+        "mae_only": 484,
+        "neither": 1395,
+        "both_wrong_same": 494,
+        "same_prediction": 3550,
+        "classes_simclr": 73,
+        "classes_tied": 3,
+        "classes_mae": 24
+      },
+      "geometry": {
+        "cka": 0.1297817453384175,
+        "matched_class_null": 0.046658691176578296,
+        "residual_cka": 0.10875495246985975,
+        "residual_null": 0.001582190679744767,
+        "xy": 7684399807.765603,
+        "xx": 62498129337.17602,
+        "yy": 56095195474.96735,
+        "rxry": 2472896812.240452,
+        "rxrx": 21816514551.10494,
+        "ryry": 23698918941.850388,
+        "centroid_term": 2726693013.311451,
+        "residual_expectation": 35976240.15680317
+      }
+    },
+    "r8": {
+      "counts": {
+        "both": 4233,
+        "simclr_only": 518,
+        "mae_only": 582,
+        "neither": 667,
+        "both_wrong_same": 289,
+        "same_prediction": 4522,
+        "classes_simclr": 45,
+        "classes_tied": 9,
+        "classes_mae": 46
+      },
+      "geometry": {
+        "cka": 0.276975446518055,
+        "matched_class_null": 0.17500008053065044,
+        "residual_cka": 0.13521153122435314,
+        "residual_null": 0.005925587485654124,
+        "xy": 282590844744.55206,
+        "xx": 428719449772.264,
+        "yy": 2428065769047.149,
+        "rxry": 27683007133.076584,
+        "rxrx": 82018841769.13547,
+        "ryry": 511075938776.42175,
+        "centroid_term": 177334834975.3717,
+        "residual_expectation": 1213195939.337808
+      }
+    },
+    "r16": {
+      "counts": {
+        "both": 4379,
+        "simclr_only": 506,
+        "mae_only": 530,
+        "neither": 585,
+        "both_wrong_same": 274,
+        "same_prediction": 4653,
+        "classes_simclr": 46,
+        "classes_tied": 9,
+        "classes_mae": 45
+      },
+      "geometry": {
+        "cka": 0.28947481803891684,
+        "matched_class_null": 0.19128838293063752,
+        "residual_cka": 0.12927901876117603,
+        "residual_null": 0.006337330544213848,
+        "xy": 283690768009.2548,
+        "xx": 455354935617.04407,
+        "yy": 2109204933775.3235,
+        "rxry": 23193785786.38522,
+        "rxrx": 82091710514.95486,
+        "ryry": 392091912447.7271,
+        "centroid_term": 186329241787.95413,
+        "residual_expectation": 1136972484.0776238
+      }
+    }
+  }
+}

@@ -1,0 +1,72 @@
+\documentclass[UTF8,fontset=none,zihao=5,a4paper]{ctexart}
+\usepackage[textwidth=164mm,textheight=246mm,centering,headheight=30pt,headsep=13pt,footskip=25pt]{geometry}
+\usepackage{graphicx,fancyhdr,xcolor}
+\usepackage[unicode,hidelinks,bookmarksopen]{hyperref}
+\setmainfont{Times New Roman}
+\setsansfont{Times New Roman}
+\setmonofont{Latin Modern Mono}
+\setCJKmainfont[BoldFont=SimHei,ItalicFont=KaiTi]{SimSun}
+\setCJKsansfont[BoldFont=SimHei]{SimHei}
+\setCJKmonofont{FangSong}
+\newCJKfontfamily\authorface{FangSong}
+\definecolor{blueink}{HTML}{184678}
+\definecolor{tealink}{HTML}{00776A}
+\definecolor{muted}{HTML}{455D70}
+\definecolor{line}{HTML}{C7D5DE}
+\definecolor{wash}{HTML}{EFF5F8}
+\hypersetup{pdftitle={项目导读 · 自监督视觉表征在低秩适配中的保留与变化},pdfauthor={项目一第一小组},pdfsubject={模式识别课程项目一 · 阅读与复核}}
+\newcommand{\repo}{https://github.com/Truman-min-show/ssl-representation-lab}
+\newcommand{\linkto}[2]{\href{\repo#1}{\textcolor{blueink}{#2}}}
+\newcommand{\thinrule}{\par\nointerlineskip{\color{line}\hrule height .45pt}}
+\newcommand{\heading}[1]{\par{\sffamily\bfseries\fontsize{14bp}{19bp}\selectfont #1\par}\vspace{5bp}}
+\newcommand{\entry}[4]{\vspace{8bp}\noindent
+  \begin{minipage}[t]{.295\linewidth}\raggedright
+    {\sffamily\bfseries\fontsize{11.5bp}{16bp}\selectfont\linkto{#3}{#1\quad #2}\par}
+    {\fontsize{9bp}{13bp}\selectfont\color{muted}#1\_#2.pdf\par}
+  \end{minipage}\hfill%
+  \begin{minipage}[t]{.694\linewidth}\fontsize{10.5bp}{16.5bp}\selectfont #4\par\end{minipage}\par\vspace{8bp}\thinrule}
+\newcommand{\hfont}{\normalfont\fontsize{9bp}{12bp}\selectfont}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\hfont\shortstack[l]{项目导读\\[-1pt]Project Guide}}
+\fancyhead[C]{\hfont\shortstack[c]{\fontsize{10.5bp}{12bp}\selectfont 模\enspace 式\enspace 识\enspace 别\\[-1pt]\fontsize{8bp}{10bp}\selectfont PATTERN RECOGNITION}}
+\fancyhead[R]{\hfont\shortstack[r]{2026 年 12 月\\[-1pt]Dec. 2026}}
+\renewcommand{\headrule}{\hrule height 0.65pt width\headwidth\vskip1.3pt\hrule height0.35pt width\headwidth}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\begin{document}
+\pdfbookmark[1]{项目导读与公开仓库}{guide}
+\fontsize{10.5bp}{17.2bp}\selectfont
+{\centering\vspace*{5pt}
+ {\sffamily\fontsize{21bp}{26bp}\selectfont 自监督视觉表征在低秩适配中的保留与变化\par}\vspace{7pt}
+ {\authorface\fontsize{15bp}{19.5bp}\selectfont 项目一第一小组\par}}
+\vspace{13bp}
+本研究在 CIFAR-100 和 ImageNet-mini 上比较 SimCLR 与掩码自编码器（MAE）。与线性探针相比，八组低秩适配（LoRA）实验的验证准确率均有提高。将秩从 8 增至 16 后，四组模型的平均方向漂移均增大，验证准确率在三组中提高，在 ImageNet-mini 的 SimCLR 实验中下降 0.21 个百分点。\par
+\vspace{13bp}
+\begingroup\setlength{\fboxsep}{10bp}
+\colorbox{wash}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+{\sffamily\bfseries\fontsize{11bp}{15bp}\selectfont GitHub 公开仓库}\hfill{\fontsize{9.5bp}{14bp}\selectfont\linkto{/releases}{下载公开版材料}}\par
+\vspace{4bp}
+\href{\repo}{\textcolor{blueink}{\ttfamily\fontsize{12bp}{15bp}\selectfont\repo}}
+\end{minipage}}\par\endgroup
+\vfill
+\heading{研究内容}
+\vspace{6bp}\thinrule
+\entry{01}{文献综述}{/blob/main/review/literature.md}{梳理对比学习与掩码重建的预训练目标，分析微调对视觉表征的影响及其几何度量方法。}
+\entry{02}{实验报告}{/blob/main/report/experiment.md}{比较线性探针、低秩适配与随机初始化模型的分类性能，分析特征分布、主子空间与样本预测的变化。附录 A 汇总 18 项实验，附录 C 比较随机初始化模型的两次训练。}
+\entry{03}{实验假设校验}{/blob/main/audit/validation.md}{依据训练前确定的判据，分别检验原始特征的几何性质、线性探针的稳定性及不同秩下的表征漂移。}
+\vfill
+\heading{项目协作}
+\noindent\begin{minipage}[c]{.328\linewidth}
+\href{\repo}{\includegraphics[width=\linewidth]{../../contributions/01/team/contributors/stats.png}}\par
+\centering\fontsize{9bp}{13bp}\selectfont\color{muted}仓库首页的贡献者列表
+\end{minipage}\hfill%
+\begin{minipage}[c]{.632\linewidth}
+\fontsize{10.5bp}{17.2bp}\selectfont
+全组 11 名成员均通过 GitHub 提交了研究成果。组长统筹实验设计与进度，成员通过\linkto{/issues/13}{任务记录}与\linkto{/pulls?q=is\%3Apr+is\%3Amerged}{合并请求}交叉核验数据和分析结果。在 CIFAR-100 的初次划分中，成员发现 9 组相同图像分属不同子集。调整后经独立复验，各类样本数保持不变，跨集合重复已消除。
+\end{minipage}\par
+\vfill
+\heading{数据与代码}
+“04\_代码与实验结果”收录训练代码、\linkto{/blob/main/report/run-sources.md}{实验配置}和\linkto{/blob/main/audit/observed.csv}{统计结果}，复核方法见《阅读与复现说明》。\par
+“05\_LaTeX源码”收录排版源文件、配图和编译说明。\par
+\end{document}

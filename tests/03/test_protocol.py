@@ -83,9 +83,33 @@ class ProtocolTests(unittest.TestCase):
                                          for n in names))
                     self.assertNotIn("lock.json", names)
                     for n in ("training/model.py", "assets.py", "analysis.py", "hypotheses.md",
-                              "config/experiment.json", "plots/visualize.py", "merge.mjs"):
+                              "config/experiment.json", "plots/visualize.py", "merge.mjs",
+                              "tools/im04/fetch_train.py", "tools/im04/pack04.py",
+                              "tools/im04/reproduce.py", "tools/im04/requirements.txt"):
                         self.assertIn(n, names)
+                    for n in (".gitignore", "tests/aggregate.test.mjs", "tools/im04/reproduce.cmd"):
+                        self.assertEqual(n in names, name == "release")
                     self.assertTrue(all(m.mtime == 0 for m in tar))
+
+    def test_verify_lock_is_offline_and_detects_changed_code(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder).resolve()
+            lock = p.expected_lock(root)
+            # Rebuild from the exact bytes in the freshly generated local archive.
+            with tarfile.open(root / "release.tar") as tar:
+                for member in tar:
+                    path = root / member.name
+                    self.assertTrue(path.resolve().is_relative_to(root))
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_bytes(tar.extractfile(member).read())
+            p.dump(root / "lock.json", lock)
+            with patch.object(p, "ROOT", root), patch.object(p, "git", side_effect=AssertionError), \
+                    contextlib.redirect_stdout(io.StringIO()) as out:
+                train.main(["verify-lock"])
+                self.assertIn(lock["release_sha256"], out.getvalue())
+                (root / "tools/im04/pack04.py").write_bytes(b"changed")
+                with self.assertRaisesRegex(ValueError, "local code"):
+                    train.main(["verify-lock"])
 
     def test_no_local_lock_no_training(self):
         with tempfile.TemporaryDirectory() as folder, patch.object(p, "ROOT", Path(folder)):

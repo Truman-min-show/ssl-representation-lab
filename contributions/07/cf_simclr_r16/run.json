@@ -1,0 +1,53 @@
+{
+  "id": "cf_simclr_r16",
+  "operator": "01",
+  "mode": "trial",
+  "seed": 42,
+  "synthetic": false,
+  "precision": "fp32",
+  "eval_batch": 16,
+  "feature_dim": 768,
+  "n_classes": 100,
+  "n_val": 6000,
+  "plot_per_class": 20,
+  "analysis": {
+    "block_size": 512,
+    "tsne_perplexity": 30,
+    "umap_min_dist": 0.1,
+    "umap_neighbors": 15
+  },
+  "optimizer": "AdamW",
+  "selection": "last",
+  "batch_size": 128,
+  "weight_decay": 0.01,
+  "lr": 0.0005,
+  "epochs": 20,
+  "micro_batch": 8,
+  "parameters": {
+    "backbone_frozen": 85798656,
+    "backbone_trainable": 589824,
+    "head_trainable": 76900
+  },
+  "lora": {
+    "alpha": 16,
+    "bias": "none",
+    "dropout": 0.0,
+    "layers": 12,
+    "rank": 16,
+    "scale": 1.0,
+    "target": "attn.qkv"
+  },
+  "resumed": false,
+  "manifest_sha256": "cda6d894fa418a2a1a2293cbc19de5aa12472844b464aa1ae522a40edd1f6a65",
+  "code_version": "archive-44cb7ec2a5fdb161661ec8adb37217f8098100e544aea8261b3fbbca241ed992",
+  "reference": "cf_simclr_raw",
+  "n_test": 6000,
+  "final_test": {
+    "auc": 0.9963263047138048,
+    "f1": 0.804305951415935,
+    "top1": 0.8048333333333333
+  },
+  "validation_top1": 0.8141666666666667,
+  "last_train_top1": 0.9994791666666667,
+  "last_train_loss": 0.0063524112701416014
+}

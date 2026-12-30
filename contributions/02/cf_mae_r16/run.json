@@ -1,0 +1,53 @@
+{
+  "id": "cf_mae_r16",
+  "operator": "01",
+  "mode": "trial",
+  "seed": 42,
+  "synthetic": false,
+  "precision": "fp32",
+  "eval_batch": 16,
+  "feature_dim": 768,
+  "n_classes": 100,
+  "n_val": 6000,
+  "plot_per_class": 20,
+  "analysis": {
+    "block_size": 512,
+    "tsne_perplexity": 30,
+    "umap_min_dist": 0.1,
+    "umap_neighbors": 15
+  },
+  "optimizer": "AdamW",
+  "selection": "last",
+  "batch_size": 128,
+  "weight_decay": 0.01,
+  "lr": 0.0005,
+  "epochs": 20,
+  "micro_batch": 8,
+  "parameters": {
+    "backbone_frozen": 85798656,
+    "backbone_trainable": 589824,
+    "head_trainable": 76900
+  },
+  "lora": {
+    "alpha": 16,
+    "bias": "none",
+    "dropout": 0.0,
+    "layers": 12,
+    "rank": 16,
+    "scale": 1.0,
+    "target": "attn.qkv"
+  },
+  "resumed": false,
+  "manifest_sha256": "968e9336fdab10dd09fcf38b5eb7ad90255c32e7dae6689db525b3652800300b",
+  "code_version": "archive-44cb7ec2a5fdb161661ec8adb37217f8098100e544aea8261b3fbbca241ed992",
+  "reference": "cf_mae_raw",
+  "n_test": 6000,
+  "final_test": {
+    "auc": 0.9958056397306397,
+    "f1": 0.8164895641515234,
+    "top1": 0.816
+  },
+  "validation_top1": 0.8181666666666667,
+  "last_train_top1": 0.9938333333333333,
+  "last_train_loss": 0.02585552469889323
+}

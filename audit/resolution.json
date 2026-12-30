@@ -1,0 +1,71 @@
+{
+  "purpose": "post_hoc_validation_only",
+  "operator": "01",
+  "release_sha256": "44cb7ec2a5fdb161661ec8adb37217f8098100e544aea8261b3fbbca241ed992",
+  "split_sha256": "988fc2da4f156d5c4d5fdb15a299e2040fadf8c5be4c8279fba6c8403056ccdc",
+  "weights": {
+    "mae": "78f46071f3e02ef39b9686a54c69b2f36c9d7f2c57f3ea5ca9ffc2d62ce4c3ba",
+    "simclr": "c597f769357088924f8f88718c7964084e66495d0045eff1adc0b018007397c4"
+  },
+  "resize": "RGB/Pillow bicubic 224-32-224",
+  "n_val": 10000,
+  "seed": 42,
+  "precision": "fp32",
+  "eval_batch": 16,
+  "pillow": "11.3.0",
+  "torch": "2.10.0+cu128",
+  "results": {
+    "simclr": {
+      "native": {
+        "norm_mean": 47.347917254363736,
+        "intra_l2": 22.521483098714743,
+        "inter_l2": 27.287792287347738,
+        "intra_cos": 0.11555523431880853,
+        "inter_cos": 0.16801646468744003,
+        "uniformity": -0.6609027846710823,
+        "ratio_cos": 0.6877613722784562
+      },
+      "via32": {
+        "norm_mean": 46.30157094815407,
+        "intra_l2": 18.06733662639262,
+        "inter_l2": 20.48848898421331,
+        "intra_cos": 0.07786245731871537,
+        "inter_cos": 0.09946899055421234,
+        "uniformity": -0.39222474450053263,
+        "ratio_cos": 0.7827812153806766
+      },
+      "mean_paired_cos": 0.8648858264434751
+    },
+    "mae": {
+      "native": {
+        "norm_mean": 16.909926204172663,
+        "intra_l2": 6.351984884091427,
+        "inter_l2": 7.277303677487576,
+        "intra_cos": 0.08231555982125381,
+        "inter_cos": 0.10555897045187042,
+        "uniformity": -0.3577393401794919,
+        "ratio_cos": 0.7798063913363532
+      },
+      "via32": {
+        "norm_mean": 15.913377202678472,
+        "intra_l2": 7.2240683044083225,
+        "inter_l2": 8.249563426372251,
+        "intra_cos": 0.11594710920514323,
+        "inter_cos": 0.14799862523383653,
+        "uniformity": -0.4813075571420648,
+        "ratio_cos": 0.7834336908329237
+      },
+      "mean_paired_cos": 0.9631807154061469
+    }
+  },
+  "mae_minus_simclr": {
+    "native": {
+      "uniformity": 0.30316344449159044,
+      "ratio_cos": 0.09204501905789697
+    },
+    "via32": {
+      "uniformity": -0.08908281264153217,
+      "ratio_cos": 0.0006524754522471143
+    }
+  }
+}

@@ -89,9 +89,10 @@ def archives(destination=None):
     """Hash deterministic, uncompressed USTAR files. No self-referential lock or Git metadata."""
     core = {"train.py", "requirements.txt", "assets.py", "analysis.py", "hypotheses.md",
             "packets.json", "packet.example.json", "lock.example.json", "merge.mjs",
-            "docs/protocol.md", "docs/sources.md", "docs/metrics.md", "docs/submit.md"}
+            "docs/protocol.md", "docs/sources.md", "docs/metrics.md", "docs/submit.md",
+            "tools/im04/requirements.txt"}
     for folder, pattern in (("training", "*.py"), ("plots", "*.py"),
-                            ("sources", "*.py"), ("config", "*.json")):
+                            ("sources", "*.py"), ("config", "*.json"), ("tools/im04", "*.py")):
         core.update(p.relative_to(ROOT).as_posix() for p in (ROOT / folder).glob(pattern))
     tests = {p.relative_to(ROOT).as_posix() for p in (ROOT / "tests").rglob("*.py")}
 
@@ -110,8 +111,9 @@ def archives(destination=None):
             (destination / f"{name}.tar").write_bytes(stream.getvalue())
         return hashlib.sha256(stream.getvalue()).hexdigest()
 
+    checks = {".gitignore", "check.mjs", "tests/aggregate.test.mjs", "tools/im04/reproduce.cmd"}
     return {"formula_sha256": archive("formula", core),
-            "release_sha256": archive("release", core | tests | {"check.mjs", "tests/aggregate.test.mjs"})}
+            "release_sha256": archive("release", core | tests | checks)}
 
 
 def source_gaps(sources):
@@ -147,12 +149,18 @@ def git(*args):
                                    encoding="utf-8", stderr=subprocess.PIPE).strip()
 
 
-def published_lock():
-    """A local candidate alone must never unlock training."""
+def local_lock():
+    """Check the release contents offline, including in a PR or an unpacked archive."""
     path = ROOT / "lock.json"
-    require(path.is_file(), "no official lock.json on main. See #13 and #15, use smoke or preflight")
+    require(path.is_file(), "no official lock.json in this checkout. See #13, use smoke or preflight")
     lock = load(path)
     require(lock == expected_lock(), "local code, formula or resource registry differs from lock")
+    return lock
+
+
+def published_lock():
+    """A local candidate alone must never unlock training."""
+    lock = local_lock()
     for remote in git("remote").splitlines():
         url = git("remote", "get-url", remote).removesuffix(".git")
         ssh = url.removeprefix("ssh://").removeprefix("git@")

@@ -1,0 +1,20 @@
+{
+  "datasets": {
+    "cf": {
+      "n_val": 6000,
+      "split_sha256": "f45462086d69ec8931bb4c91c64684e1043e20621731f74d098c98e04ed634dc"
+    },
+    "im": {
+      "n_val": 10000,
+      "split_sha256": "988fc2da4f156d5c4d5fdb15a299e2040fadf8c5be4c8279fba6c8403056ccdc"
+    }
+  },
+  "formula_sha256": "31f575166265c22fde7e2147ce0b2acd4d8409c24a5535cf2c30af4aef5a4e4f",
+  "protocol": "pr1-v1",
+  "release_sha256": "44cb7ec2a5fdb161661ec8adb37217f8098100e544aea8261b3fbbca241ed992",
+  "seed": 42,
+  "weights": {
+    "mae": "78f46071f3e02ef39b9686a54c69b2f36c9d7f2c57f3ea5ca9ffc2d62ce4c3ba",
+    "simclr": "c597f769357088924f8f88718c7964084e66495d0045eff1adc0b018007397c4"
+  }
+}
