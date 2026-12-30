@@ -22,14 +22,14 @@
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\hfont 模式识别\quad 假设校验}
-\fancyhead[R]{\hfont 项目一第一小组\quad 训练前预测与验证集观察}
+\fancyhead[R]{\hfont 项目一第一小组\quad 自监督视觉表征与低秩适配}
 \fancyfoot[C]{\fontsize{10.5bp}{12bp}\selectfont\thepage}
 \renewcommand{\headrulewidth}{0.5pt}
 \renewcommand{\footrulewidth}{0pt}
 \fancypagestyle{opening}{%
  \fancyhf{}%
  \fancyfoot[C]{\fontsize{10.5bp}{12bp}\selectfont\thepage}%
- \fancyhead[L]{\hfont\shortstack[l]{假设校验\\[-1pt]Hypothesis Tests}}%
+ \fancyhead[L]{\hfont\shortstack[l]{假设校验\\[-1pt]Hypothesis Evaluation}}%
  \fancyhead[C]{\hfont\shortstack[c]{\fontsize{10.5bp}{12bp}\selectfont 模\enspace 式\enspace 识\enspace 别\\[-1pt]\fontsize{8bp}{10bp}\selectfont PATTERN RECOGNITION}}%
  \fancyhead[R]{\hfont\shortstack[r]{2026 年 12 月\\[-1pt]Dec. 2026}}%
  \renewcommand{\headrule}{\hrule height 0.65pt width\headwidth\vskip1.3pt\hrule height0.35pt width\headwidth}}
@@ -45,12 +45,13 @@
  {\sffamily\bfseries\fontsize{11.5bp}{16bp}\selectfont #1\par}\nobreak\vspace{1.8pt}}
 \newcommand{\captext}[1]{\par\begingroup\fontsize{9bp}{13.6bp}\selectfont\color{dust}\noindent #1\par\endgroup}
 \newcommand{\frontsummary}[1]{\par\begingroup\leftskip=1em\rightskip=1em\fontsize{9.5bp}{14.2bp}\selectfont\noindent #1\par\endgroup}
-\newcommand{\tablecap}[1]{\par\begingroup\centering\sffamily\bfseries\fontsize{9.4bp}{13bp}\selectfont #1\par\endgroup\nobreak\vspace{3pt}}
+\newcommand{\tablecap}[1]{\par\begingroup\centering\sffamily\bfseries\fontsize{9.5bp}{13.2bp}\selectfont #1\par\endgroup\nobreak\vspace{3pt}}
 \let\RaggedRight\raggedright
 \newcolumntype{Y}{>{\centering\arraybackslash}X}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}
 \newcolumntype{L}{>{\raggedright\arraybackslash}X}
 \newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
-\newcommand{\startTB}{\par\medskip\noindent\begin{minipage}{\linewidth}\setlength{\tabcolsep}{5pt}\arrayrulecolor{line}\renewcommand{\arraystretch}{1.29}\fontsize{9.6bp}{13.4bp}\selectfont}
+\newcommand{\startTB}{\par\medskip\noindent\begin{minipage}{\linewidth}\setlength{\tabcolsep}{5pt}\arrayrulecolor{line}\renewcommand{\arraystretch}{1.29}\fontsize{9.5bp}{13.4bp}\selectfont}
 \newcommand{\stopTB}{\end{minipage}\par\medskip}
 \linespread{1}
 \setlength{\parindent}{2em}
@@ -61,70 +62,67 @@
 \begin{document}
 \thispagestyle{opening}
 \body
-\pdfbookmark[1]{H1 · 冻结检查点}{page1}
+\pdfbookmark[1]{H1a 与 H1b　原始表征的均匀性与类内外距离比}{page1}
 \mainTitle{训练前假设校验}
 {\centering\fontsize{9.6bp}{13bp}\selectfont\color[HTML]{184678}%
 GitHub 公开仓库\quad\href{https://github.com/Truman-min-show/ssl-representation-lab}{\repoface https://github.com/Truman-min-show/ssl-representation-lab}\par}\smallskip
-\secA{一、原始表征的两项预测}
-我们预期 SimCLR 的原始特征在单位球上更均匀（H1a），同类图像间的余弦距离相对类间也更小（H1b）。在两个数据集上分别取两个检查点的整图 CLS，按相同验证图像与标签对齐。每一对图像只计算一次，且排除图像与自身的配对。\par
-均匀性 $U$ 是所有不同图像单位向量的 $\exp(-2\|z_i-z_j\|^2)$ 的均值再取自然对数，越低越均匀。距离比 $R$ 为类内平均余弦距离除以类间平均余弦距离，越低表示同类相对越紧。两项预测都要求 MAE 减 SimCLR 的差值为正。\par
+\secA{一、原始表征的均匀性与类内外距离比}
+我们比较了采用对比学习（SimCLR）和掩码自编码器（MAE）预训练的两种 ViT-B/16 模型。\href{https://github.com/Truman-min-show/ssl-representation-lab/blob/714e813d516658f02f94ed785c11080a21be5368/hypotheses.md}{训练前的假设}是，相较于 MAE，SimCLR 的表征在单位球面上分布更均匀（H1a），同类图像与异类图像的平均余弦距离之比更小（H1b）。\par
+\secB{评价指标与判定标准}
+对相同的 $n$ 幅验证图像，分别提取两个模型末层分类标记（CLS）的 768 维特征。记归一化后的单位向量为 $z_i$。用 $\bar d_{\mathrm{intra}}$ 和 $\bar d_{\mathrm{inter}}$ 表示同类和异类图像对的平均余弦距离，计算均匀性指标 $U$ 和距离比 $R$。\par
+\[
+  U=\ln\!\left(\frac{2}{n(n-1)}\sum_{i<j}\exp\bigl(-2\lVert z_i-z_j\rVert_2^2\bigr)\right),\qquad
+  R=\frac{\bar d_{\mathrm{intra}}}{\bar d_{\mathrm{inter}}}.
+\]
+$U$ 越低，分布越均匀。$R$ 越低，同类特征相对越集中。以 MAE 减 SimCLR 的未舍入差值判定。差值大于 $10^{-6}$ 时支持相应假设，小于 $-10^{-6}$ 时反驳，其余情形证据不足。\par
 \startTB
-\tablecap{表 1　冻结检查点的同输入复核}
-\fontsize{10.4bp}{13.3bp}\selectfont
-\begin{tabularx}{\linewidth}{P{3.4cm}YYYY}\toprule\rowcolor{ice}
-验证集与检查点 & 均匀性 U & 类内距离 & 类间距离 & 距离比 R \\
-CIFAR · SimCLR & -0.398185 & 0.074991 & 0.101266 & 0.740534 \\
-CIFAR · MAE & -0.551011 & 0.124300 & 0.173496 & 0.716440 \\
+\tablecap{表 1　两种预训练模型在验证集上的原始表征}
+\begin{tabularx}{\linewidth}{llRRRR}\toprule\rowcolor{ice}
+验证集 & 模型 & 均匀性 $U$ & 类内距离 & 类间距离 & 距离比 $R$ \\
+CIFAR-100 & SimCLR & $-0.398185$ & 0.074991 & 0.101266 & 0.740534 \\
+& MAE & $-0.551011$ & 0.124300 & 0.173496 & 0.716440 \\
 \midrule
-ImageNet · SimCLR & -0.660903 & 0.115555 & 0.168017 & 0.687761 \\
-ImageNet · MAE & -0.357739 & 0.082316 & 0.105559 & 0.779806 \\
+ImageNet-mini & SimCLR & $-0.660903$ & 0.115555 & 0.168017 & 0.687761 \\
+& MAE & $-0.357739$ & 0.082316 & 0.105559 & 0.779806 \\
 \bottomrule\end{tabularx}\stopTB
-\captext{下文 CIFAR 指 CIFAR-100，ImageNet 指固定的 ImageNet-mini 千类子集。特征维数均为 768。}
 \startTB
-\tablecap{表 2　按验证集独立判定}
-\fontsize{10.15bp}{13.0bp}\selectfont
-\begin{tabularx}{\linewidth}{P{2.95cm}YYYYY}\toprule\rowcolor{ice}
-验证集 & 同类对 & 异类对 & H1a · \(\Delta\)U & H1b · \(\Delta\)R & 判定 \\
-CIFAR-100 & 177,000 & 17,820,000 & -0.152826 & -0.024095 & 均反驳 \\
-ImageNet-mini & 45,000 & 49,950,000 & +0.303164 & +0.092045 & 均支持 \\
+\tablecap{表 2　验证集图像对数量及 H1a、H1b 的判定结果}
+\begin{tabularx}{\linewidth}{lRRRRc}\toprule\rowcolor{ice}
+验证集 & 同类对 & 异类对 & H1a $\Delta U$ & H1b $\Delta R$ & 判定 \\
+CIFAR-100 & 177,000 & 17,820,000 & $-0.152826$ & $-0.024095$ & 均反驳 \\
+ImageNet-mini & 45,000 & 49,950,000 & $+0.303164$ & $+0.092045$ & 均支持 \\
 \bottomrule\end{tabularx}\stopTB
-两项预测均在 ImageNet-mini 得到支持，在 CIFAR-100 上同时被反驳。两个数据集中，距离比更低的检查点都有更大的类内绝对距离，但类间距离的相对增幅更大。单独看类内距离会漏掉后一个变化。\par
-这两项排序也没有预测线性探针的高低。CIFAR-100 上 SimCLR 的验证 Top-1 高 9.68 个百分点，ImageNet-mini 上 MAE 高 3.01 个百分点。两套检查点的预训练来源和预算不同，不能把反转单独归因于损失函数。\par
-\secB{判定边界}
-H1 的正负界限为 $\pm 10^{-6}$。下页 H3 与 H4 使用各包方向容差。正向超过界限时支持，反向超过时反驳，落在界限内或边界上时证据不足。判定取未舍入数值。数值容差只用于排除重复推理误差。单种子对照无法估计跨次训练的波动。\par
-\captext{复核依据　\href{https://github.com/Truman-min-show/ssl-representation-lab/blob/714e813d516658f02f94ed785c11080a21be5368/hypotheses.md}{训练前原文}　·　\href{https://github.com/Truman-min-show/ssl-representation-lab/blob/main/audit/cf-raw.json}{CIFAR-100 冻结复核}　·　\href{https://github.com/Truman-min-show/ssl-representation-lab/blob/main/audit/im04-raw.json}{ImageNet-mini 冻结复核}}
+\secB{几何特性与线性分类性能}
+SimCLR 的 $U$ 和 $R$ 在 ImageNet-mini 上均低于 MAE，在 CIFAR-100 上均高于 MAE。在两个数据集上，$R$ 较低的模型均具有更大的类内距离，但类间距离的相对增幅更大（表 1）。\par
+两项指标较低的模型在线性探针（LP）下的验证准确率也较低。CIFAR-100 上 MAE 比 SimCLR 低 9.68 个百分点，ImageNet-mini 上 SimCLR 比 MAE 低 3.01 个百分点。\par
 \newpage
-\pdfbookmark[1]{H2–H4 · 线性探针与低秩适配}{page2}
-\secA{二、同一检查点内的表征变化}
-每个实验包按相同验证图像，将末轮特征与本包原始特征配对。方向漂移 $D$ 等于 1 减去平均配对余弦相似度。$N$ 表示原始尺度上的平均范数。令两次冻结推理的方向与相对范数误差为 $d_0$ 和 $n_0$，相应容差取 $10^{-6}$ 和两倍实测误差中的较大值。\par
-\secB{H2　冻结骨干后是否保持稳定}
+\pdfbookmark[1]{H2–H4　线性探针与低秩适配的表征变化}{page2}
+\secA{二、线性探针与低秩适配的表征变化}
+对每个数据集和预训练模型，分别比较同一幅验证图像在训练前后的特征。记第 $i$ 幅图像的原始特征为 $h_i^0$，最后一轮训练后的特征为 $h_i$。以平均方向漂移 $D$ 衡量特征方向的变化，以平均范数 $N$ 衡量归一化前的特征尺度。\par
+\[
+ D=1-\frac{1}{n}\sum_{i=1}^{n}\frac{(h_i^0)^\top h_i}{\lVert h_i^0\rVert_2\,\lVert h_i\rVert_2},
+ \qquad N=\frac{1}{n}\sum_{i=1}^{n}\lVert h_i\rVert_2.
+\]
+\secB{H2　冻结骨干网络后的表征稳定性}
+线性探针仅更新分类头，预期骨干网络的输出保持稳定。用两次独立的冻结推理估计方向误差 $d_0$ 和平均范数的相对误差 $n_0$。两项容差分别为
+$\varepsilon_D=\max(10^{-6},2d_0)$ 和 $\varepsilon_N=\max(10^{-6},2n_0)$。四组实验中 $d_0$ 最大为 $2.22\times10^{-16}$，$n_0$ 均为 0，故两项容差均为 $10^{-6}$。\par
+设原始特征的平均范数为 $N_0$。若 $D_{\mathrm{LP}}\leq\varepsilon_D$ 且 $|N_{\mathrm{LP}}/N_0-1|\leq\varepsilon_N$，则支持 H2。若超出容差，需在排除输入和推理过程差异后独立复测，仍超限时反驳 H2，其余情形证据不足。\par
+训练结束后重新提取验证特征，四组实验的方向漂移和平均范数相对误差均为 0，支持 H2。\par
+\secB{H3 与 H4　低秩适配及其秩对表征漂移的影响}
+低秩适配（LoRA）在骨干网络中引入可训练的权重增量。H3 预期秩为 8 和 16 时的方向漂移均大于线性探针。在 H2 获得支持的前提下，分别检验两种秩配置。H4 预期秩为 16 时的漂移大于秩为 8 时的漂移。两种配置从相同的预训练权重出发，独立训练，保持注入位置、缩放系数和训练预算一致。\par
+表 3 中，$D_8$ 和 $D_{16}$ 分别表示两种秩下的方向漂移。差值大于 $\varepsilon_D$ 时支持相应假设，小于 $-\varepsilon_D$ 时反驳，其余情形证据不足。验证准确率的变化按秩 16 减秩 8 计算，单位为百分点。\par
 \startTB
-\tablecap{表 3　独立重提的 LP 特征与同源 raw 对照}
-\fontsize{9.6bp}{12.3bp}\selectfont
-\begin{tabularx}{\linewidth}{P{3.4cm}YYrYY}\toprule\rowcolor{ice}
-实验包 & $d_0$ & $n_0$ & LP 漂移 & 相对范数误差 & H2 \\
-CIFAR · SimCLR & 0 & 0 & 0.000000 & 0.000000 & 支持 \\
-CIFAR · MAE & 0 & 0 & 0.000000 & 0.000000 & 支持 \\
+\tablecap{表 3　低秩适配相对线性探针的方向漂移差及不同秩下的分类性能变化}
+\begin{tabularx}{\linewidth}{llRRRR}\toprule\rowcolor{ice}
+验证集 & 模型 & $D_8-D_{\mathrm{LP}}$ & $D_{16}-D_{\mathrm{LP}}$ & $D_{16}-D_8$ & 准确率差 \\
+CIFAR-100 & SimCLR & $+0.436997$ & $+0.489700$ & $+0.052704$ & $+2.23$ \\
+& MAE & $+0.527155$ & $+0.535677$ & $+0.008522$ & $+1.57$ \\
 \midrule
-ImageNet · SimCLR & 2.22e-16 & 0 & 0.000000 & 0.000000 & 支持 \\
-ImageNet · MAE & 0 & 0 & 0.000000 & 0.000000 & 支持 \\
+ImageNet-mini & SimCLR & $+0.417276$ & $+0.431992$ & $+0.014716$ & $-0.21$ \\
+& MAE & $+0.628767$ & $+0.657053$ & $+0.028286$ & $+0.90$ \\
 \bottomrule\end{tabularx}\stopTB
-四组线性探针只训练分类头，末轮独立提取验证特征。方向漂移和平均范数的相对误差均在容差内。两项均值达标本身不能证明每个样本都未改变。\par
-\secB{H3 与 H4　低秩适配是否改变表征，更高的秩是否改变得更多}
-\startTB
-\tablecap{表 4　漂移差及按秩分列的判定}
-\fontsize{9.6bp}{12.3bp}\selectfont
-\begin{tabularx}{\linewidth}{P{3.4cm}YYYYY}\toprule\rowcolor{ice}
-实验包 & R8 \(-\) LP & R16 \(-\) LP & H3 & R16 \(-\) R8 & H4 \\
-CIFAR · SimCLR & +0.436997 & +0.489700 & 均支持 & +0.052704 & 支持 \\
-CIFAR · MAE & +0.527155 & +0.535677 & 均支持 & +0.008522 & 支持 \\
-\midrule
-ImageNet · SimCLR & +0.417276 & +0.431992 & 均支持 & +0.014716 & 支持 \\
-ImageNet · MAE & +0.628767 & +0.657053 & 均支持 & +0.028286 & 支持 \\
-\bottomrule\end{tabularx}\stopTB
-H3 要求同包 H2 通过，并分别检验两个秩的漂移是否超过 LP。八个对照均支持。H4 比较同一注入位置、缩放和预算下的 R16 与 R8，两个秩各自独立训练。\par
-四个对照的漂移差均为正，对应 H4 获得支持。CIFAR-100 的 SimCLR 差值最大，达到 +0.052704。该数据集的 MAE 差值最小，为 +0.008522。ImageNet-mini 的 SimCLR 虽多漂移 0.014716，末轮验证准确率却低 0.21 个百分点。漂移的方向判据与分类得分的变化须分别解释。\par
-\secB{证据范围}
-判定只使用验证集。测试集、验证峰值和二维投影均不参与。ImageNet-mini 的 SimCLR 使用 Q、V 分别注入及 FP16 混合精度，其余三包使用联合 QKV 和 FP32。各包保留实际设置，随机初始化监督基线没有预训练参照，不参与判定。\par
-\captext{复算　\href{https://github.com/Truman-min-show/ssl-representation-lab/blob/main/audit/validation.md}{公开核验记录}　·　\href{https://github.com/Truman-min-show/ssl-representation-lab/blob/main/report/run-sources.md}{逐项来源}　·　\href{https://github.com/Truman-min-show/ssl-representation-lab/blob/main/audit/rank.csv}{四组秩差}}
+八组 LoRA 实验的漂移均大于线性探针，支持 H3。秩从 8 提高到 16 后，四组实验的漂移均增大，支持 H4。验证准确率在其中三组提高，在 ImageNet-mini 的 SimCLR 实验中下降了 0.21 个百分点。更大的方向漂移并不总是伴随分类性能的提升。\par
+\secB{实验条件与适用范围}
+ImageNet-mini 上的 SimCLR 分别对查询和值的投影（Q、V）进行低秩适配，采用 FP16 混合精度训练。其余三组均对查询、键和值的联合投影（QKV）进行适配，采用 FP32 训练。两种模型的预训练数据和预算也不同，跨模型差异无法单独归因于预训练目标。\par
+各项\href{https://github.com/Truman-min-show/ssl-representation-lab/blob/main/audit/validation.md}{判定结果}均基于验证集。数值容差用于控制重复推理误差。各组仅使用一个随机种子，无法估计多次独立训练的波动。\par
 \end{document}
