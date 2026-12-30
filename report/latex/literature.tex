@@ -10,6 +10,7 @@
 \setCJKmainfont[BoldFont=SimHei,ItalicFont=KaiTi]{SimSun}
 \setCJKsansfont[BoldFont=SimHei]{SimHei}
 \setCJKmonofont{FangSong}
+\newfontfamily\repoface{Latin Modern Mono}
 \newCJKfontfamily\authorface{FangSong}
 \hypersetup{pdftitle={自监督视觉表征在微调中的保留与变化},pdfauthor={项目一第一小组},pdfsubject={模式识别课程项目一 · 文献综述},pdfpagemode=UseOutlines}
 \definecolor{marine}{gray}{0.04}
@@ -33,17 +34,17 @@
  \fancyhead[R]{\hfont\shortstack[r]{2026 年 12 月\\[-1pt]Dec. 2026}}%
  \renewcommand{\headrule}{\hrule height 0.65pt width\headwidth\vskip1.3pt\hrule height0.35pt width\headwidth}}
 \newcommand{\body}{\fontsize{10.5bp}{17.2bp}\selectfont}
-\newcommand{\mainTitle}[1]{\begingroup\centering\vspace*{5pt}
- {\sffamily\fontsize{21bp}{26bp}\selectfont #1\par}\vspace{7pt}
+\newcommand{\mainTitle}[1]{\begingroup\centering\vspace*{0pt}
+ {\sffamily\fontsize{21bp}{26bp}\selectfont #1\par}\vspace{4pt}
  {\authorface\fontsize{15bp}{19.5bp}\selectfont 项目一第一小组\par}
 
- \endgroup\par\vspace{7pt}}
+ \endgroup\par\vspace{3pt}}
 \newcommand{\secA}[1]{\par\addvspace{10pt}\noindent
  {\sffamily\bfseries\fontsize{14bp}{19bp}\selectfont #1\par}\nobreak\vspace{4pt}}
 \newcommand{\secB}[1]{\par\addvspace{6pt}\noindent
  {\sffamily\bfseries\fontsize{11.5bp}{16bp}\selectfont #1\par}\nobreak\vspace{1.8pt}}
 \newcommand{\captext}[1]{\par\begingroup\fontsize{9bp}{13.6bp}\selectfont\color{dust}\noindent #1\par\endgroup}
-\newcommand{\frontsummary}[1]{\par\begingroup\leftskip=1em\rightskip=1em\fontsize{9.5bp}{14.2bp}\selectfont\noindent #1\par\endgroup}
+\newcommand{\frontsummary}[1]{\par\begingroup\leftskip=1em\rightskip=1em\fontsize{9.5bp}{13.5bp}\selectfont\noindent #1\par\endgroup}
 \newcommand{\tablecap}[1]{\par\begingroup\centering\sffamily\bfseries\fontsize{9.4bp}{13bp}\selectfont #1\par\endgroup\nobreak\vspace{3pt}}
 \let\RaggedRight\raggedright
 \newcolumntype{Y}{>{\centering\arraybackslash}X}
@@ -62,6 +63,8 @@
 \body
 \pdfbookmark[1]{摘要与引言}{page1}
 \mainTitle{自监督视觉表征在微调中的保留与变化}
+{\centering\fontsize{9.6bp}{13bp}\selectfont\color[HTML]{184678}%
+GitHub 公开仓库\quad\href{https://github.com/Truman-min-show/ssl-representation-lab}{\repoface https://github.com/Truman-min-show/ssl-representation-lab}\par}\smallskip
 \frontsummary{\textbf{摘\quad 要}\quad 下游分类准确率相近的两个模型，其内部表征如何组织、分类器能读出哪些信息，可能有很大差别。在掩码自编码器（MAE）的消融实验中，将预训练解码器由一层加深至八层，冻结骨干的线性探针准确率提高 8.0 个百分点，全参数微调后的差距却只有 0.1 个百分点 [2，表 1a]。本文围绕这种差异，梳理自监督视觉表征、微调扰动和几何诊断三个方向的研究。对比学习改变同一图像不同增强视图之间的距离，掩码重建要求模型从可见图块推断缺失内容。两种任务在训练时约束的输出与下游分类读取的特征有所不同。低秩适配（LoRA）限制了单层权重增量的秩，却未直接规定末层特征的移动幅度。要判断微调保留了哪些结构，可以从同一图像的方向与范数、整批样本的主子空间以及样本间的相对关系分别入手，并与线性分类和适配后的表现对照。}
 \smallskip\frontsummary{\textbf{关键词}\quad 自监督视觉表征、线性探针、低秩适配、特征漂移、主子空间}
 \medskip{\centering\bfseries\fontsize{13.5bp}{16.5bp}\selectfont What Changes When Self-Supervised Visual Features Are Adapted?\par}

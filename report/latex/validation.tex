@@ -10,6 +10,7 @@
 \setCJKmainfont[BoldFont=SimHei,ItalicFont=KaiTi]{SimSun}
 \setCJKsansfont[BoldFont=SimHei]{SimHei}
 \setCJKmonofont{FangSong}
+\newfontfamily\repoface{Latin Modern Mono}
 \newCJKfontfamily\authorface{FangSong}
 \hypersetup{pdftitle={训练前假设校验},pdfauthor={项目一第一小组},pdfsubject={模式识别课程项目一 · 假设校验},pdfpagemode=UseOutlines}
 \definecolor{marine}{gray}{0.04}
@@ -62,6 +63,8 @@
 \body
 \pdfbookmark[1]{H1 · 冻结检查点}{page1}
 \mainTitle{训练前假设校验}
+{\centering\fontsize{9.6bp}{13bp}\selectfont\color[HTML]{184678}%
+GitHub 公开仓库\quad\href{https://github.com/Truman-min-show/ssl-representation-lab}{\repoface https://github.com/Truman-min-show/ssl-representation-lab}\par}\smallskip
 \secA{一、原始表征的两项预测}
 我们预期 SimCLR 的原始特征在单位球上更均匀（H1a），同类图像间的余弦距离相对类间也更小（H1b）。在两个数据集上分别取两个检查点的整图 CLS，按相同验证图像与标签对齐。每一对图像只计算一次，且排除图像与自身的配对。\par
 均匀性 $U$ 是所有不同图像单位向量的 $\exp(-2\|z_i-z_j\|^2)$ 的均值再取自然对数，越低越均匀。距离比 $R$ 为类内平均余弦距离除以类间平均余弦距离，越低表示同类相对越紧。两项预测都要求 MAE 减 SimCLR 的差值为正。\par
