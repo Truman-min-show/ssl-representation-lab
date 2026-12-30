@@ -25,4 +25,8 @@
 
 `im04` 统一索引摘要以 `988fc2da` 开头，修订 `cf` 摘要以 `f4546208` 开头。04 独立实验使用原 CSV 划分，事后重建的统一索引用于验证样本一致性。03 的统一配置已入库，既有独立结果以实际执行版本为准。[版本锁](../lock.json) · [04 数据记录](../contributions/04/summary.json) · [03 交接记录](../status/03.md)
 
-CIFAR-100 两个 raw 的 01 复核提供 H1 证据，01 负责两包计算与证据，02 可补充独立复核，07 已交[双视图与分类错误分析](../contributions/07/review07.md)。ImageNet-mini 的 H1 使用 01 按同一输入复核的两个 raw，04 和 06 的 H2–H4 分别按实际配置在包内判定。两个随机基线用于收敛、分类与训练前后特征几何对照。本表采用 01 交回的[两个基线](../contributions/10/README.md)。保留 [10 的原启动记录](https://github.com/Truman-min-show/ssl-representation-lab/issues/13#issuecomment-8176113993)，不据此推断任务已停止。[接手后的结果 #33](https://github.com/Truman-min-show/ssl-representation-lab/pull/33)已按第 30 轮核验并合入。同一编号只统计一次。[CIFAR-100 阶段复核](../audit/cf-stage.md) · [ImageNet-mini 阶段复核](../audit/im04-stage.md) · [06 包内复核](../contributions/06/README.md) · [02 包内复核](../contributions/02/README.md) · [07 包内复核](../contributions/07/README.md)
+CIFAR-100 两个 raw 的 01 复核提供 H1 证据，01 负责两包计算与证据，02 可补充独立复核，07 已交[双视图与分类错误分析](../contributions/07/review07.md)。ImageNet-mini 的 H1 使用 01 按同一输入复核的两个 raw，04 和 06 的 H2–H4 分别按实际配置在包内判定。两个随机基线用于收敛、分类与训练前后特征几何对照。本表采用 01 交回的[两个基线](../contributions/10/README.md)。[接手后的结果 #33](https://github.com/Truman-min-show/ssl-representation-lab/pull/33)已按第 30 轮核验并合入。同一编号只统计一次。[CIFAR-100 阶段复核](../audit/cf-stage.md) · [ImageNet-mini 阶段复核](../audit/im04-stage.md) · [06 包内复核](../contributions/06/README.md) · [02 包内复核](../contributions/02/README.md) · [07 包内复核](../contributions/07/README.md)
+
+## ImageNet-mini 随机初始化重复实验
+
+附录 C 将主表的 `im_random`（01 执行，`770b6f3`）与[10 独立执行的重复实验](../contributions/10/im_random_operator10/README.md)（`b561d96`，[PR #37](https://github.com/Truman-min-show/ssl-representation-lab/pull/37)）并列比较。两次均使用 `im04` 和种子 42。后者在第 9、13 轮后暂停并从检查点恢复。两份记录分别保存，18 项主表及预设假设的检验沿用原记录。运行 `python audit/verify_repetition.py` 可核对划分、训练配置、逐轮记录、测试指标和特征谱。
